@@ -29,6 +29,7 @@ All content lives in `src/data/`:
 | `pictures.json` | Pictures page (scrapbook lookbook): chapters, each with a title, a handwritten note and its photos. Add `name.jpg` (1600px wide) and `name-sm.jpg` (900px wide) to `public/images/pictures/`, then list them here. Photos are 3:2 unless you add `w` and `h`. |
 | `community.json` | Community support page: the ways the church helps, the steps to ask, trusted local services and FAQs. Items with `"confirm": true` show "Details to follow". |
 | `impact.json` | Our impact page: intro, figures, the five areas of impact and the year ribbon. Figures with `"show": false` stay hidden until you enter a real number and set `show` to `true`. |
+| `governance.json` | Governance policies page: charity details, how the church is run and policy summaries. Policies show "Draft" until you set `"status": "adopted"` and a `reviewed` date. Add `"pdf"` to offer the full policy as a download. |
 | `testimonies.json` | Approved testimonies shown on the Testimonies page |
 | `news/*.md` | News stories. Add a new `.md` file with `title`, `date`, `summary` and optionally `image`. |
 

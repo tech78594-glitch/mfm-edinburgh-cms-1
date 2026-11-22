@@ -8,9 +8,14 @@
       "channel_id": "UC1s9pVF23PCw5VrhTAuHJiQ",
       "items": [
         {
+          "id": "SbxfA0pBV7o",
+          "title": "Sunday Service | 22nd Nov, 2026",
+          "live": true
+        },
+        {
           "id": "f7vnTwE7K1Y",
           "title": "Sunday Service | 15th Nov, 2026",
-          "live": true
+          "length": "2:39:05"
         },
         {
           "id": "lvgB-H0cSVI",
@@ -61,11 +66,6 @@
           "id": "uELz1Yg8Pvg",
           "title": "Sunday Service | 27th September, 2026",
           "length": "49:21"
-        },
-        {
-          "id": "l273oCaLDms",
-          "title": "20th September Sunday 2026",
-          "length": "20:35"
         }
       ]
     },
@@ -75,6 +75,36 @@
       "url": "https://www.youtube.com/@MFMMinistries",
       "channel_id": "UCMd5fYoenMlMJQ6-Bt6gsRw",
       "items": [
+        {
+          "id": "EZzvk20BKnA",
+          "title": "THE MYSTERY OF THE RAGING SPIRITS - MFM SUNDAY WORSHIP SERVICE 22-11-2026 DR D.K. OLUKOYA",
+          "length": "4:14:17"
+        },
+        {
+          "id": "4Phf2bRrX5Q",
+          "title": "MFM GREAT PHYSICIAN HOUR 21-11-2026 MINISTERING: DR D. K. OLUKOYA",
+          "length": "1:01:24"
+        },
+        {
+          "id": "1tu6mYzAAwQ",
+          "title": "PRAYER RAIN SERVICE AT PRAYER CITY 20-11-2026",
+          "length": "3:48:10"
+        },
+        {
+          "id": "pn7_G79rclU",
+          "title": "MFM MANNA WATER 18-11-2026 DR D.K. OLUKOYA",
+          "length": "4:11:01"
+        },
+        {
+          "id": "G2hB8jMfF-E",
+          "title": "MFM REVIVAL HOUR - 16-11-2026 MINISTERING: DR D.K. OLUKOYA",
+          "length": "51:29"
+        },
+        {
+          "id": "RasN8u4zs2w",
+          "title": "FINDING YOUR WAY IN THE MARKET SQUARE OF LIFE. - MFM - THE EAGLE HOUR SUNDAY 15-11-2026",
+          "length": "36:33"
+        },
         {
           "id": "OWgZuWIhYaM",
           "title": "WHEN PRAYER BECOMES LIMITED - MFM SUNDAY WORSHIP SERVICE 15-11-2026 DR D.K. OLUKOYA",
@@ -104,40 +134,10 @@
           "id": "dZB-IVQX7kE",
           "title": "PRAYER RAIN SERVICE AT PRAYER CITY 13-11-2026",
           "length": "4:07:44"
-        },
-        {
-          "id": "5Y_XIqV7tH8",
-          "title": "THE MOST POWERFUL STRONGHOLD - MFM MANNA WATER 11-11-2026 DR D.K. OLUKOYA",
-          "length": "4:26:33"
-        },
-        {
-          "id": "Ulw7D7R694Y",
-          "title": "MFM REVIVAL HOUR - 09-11-2026 MINISTERING: DR D.K. OLUKOYA",
-          "length": "54:38"
-        },
-        {
-          "id": "WwJ1qQg_vxk",
-          "title": "HOW TO HEAR THE HOLY SPIRIT - MFM - THE EAGLE HOUR SUNDAY 08-11-2026",
-          "length": "45:22"
-        },
-        {
-          "id": "DmEPhIcqr-E",
-          "title": "THE DEEP SECRETS OF FAILURE - MFM SUNDAY WORSHIP SERVICE 08-11-2026 DR D.K. OLUKOYA",
-          "length": "4:45:04"
-        },
-        {
-          "id": "dZJd7XVjP5E",
-          "title": "MFM GREAT PHYSICIAN HOUR 07-11-2026 MINISTERING: DR D. K. OLUKOYA",
-          "length": "59:51"
-        },
-        {
-          "id": "Wq0eJX91XXA",
-          "title": "POWER AGAINST THE RAGE OF DARKNESS - MFM PMCH November 2026 PMCH - Dr D. K Olukoya",
-          "length": "5:25:39"
         }
       ]
     }
   },
-  "updated": "2026-11-15",
-  "checked": "2026-11-15T11:51:26.173Z"
+  "updated": "2026-11-22",
+  "checked": "2026-11-22T10:48:45.650Z"
 }

@@ -1,0 +1,240 @@
+# Content editor settings (Sveltia CMS) for the MFM Edinburgh website.
+# Open https://<your site>/admin/ to edit the Home slideshow, Videos, Pictures, Gallery and Testimonies
+# without touching any code. Each save is committed to GitHub and the site rebuilds itself.
+#
+# When this template moves to the main website, change "repo" below (and in index.html) to the new repository.
+
+backend:
+  name: github
+  repo: tech78594-glitch/mfm-edinburgh-cms-1
+  branch: main
+  commit_messages:
+    update: 'Update {{collection}} “{{slug}}” (content editor)'
+    uploadMedia: 'Upload “{{path}}” (content editor)'
+    deleteMedia: 'Delete “{{path}}” (content editor)'
+
+# Uploaded files go into public/images/uploads/... and are served from /images/uploads/...
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+
+collections:
+  - name: pages
+    label: Website pages
+    description: Edit the parts of the website that change often. The layout, colours and code stay as they are.
+    editor:
+      preview: false
+    files:
+
+      # ───────────────────────── Home slideshow ─────────────────────────
+      - name: hero
+        label: Home slideshow
+        file: src/data/hero.json
+        media_folder: /public/images/uploads/hero
+        public_folder: /images/uploads/hero
+        fields:
+          - { name: _help, widget: hidden }
+          - name: seconds_per_slide
+            label: Seconds per slide
+            widget: number
+            value_type: int
+            min: 4
+            max: 20
+            default: 7
+          - name: slides
+            label: Slides
+            label_singular: slide
+            widget: list
+            collapsed: true
+            summary: '{{fields.title}}'
+            hint: Drag slides to change their order. The first slide shows first.
+            fields:
+              - name: image
+                label: Poster or photo
+                widget: image
+                hint: Wide images work best (about 1600 × 900). JPG or PNG, not HEIC.
+              - name: alt
+                label: Describe the image
+                widget: text
+                hint: For people who can’t see the picture. Type out any words that appear on the poster.
+              - { name: badge, label: Small label (optional), widget: string, required: false, hint: 'e.g. “2026 · Year of Great Deliverance & Fresh Glory”' }
+              - { name: eyebrow, label: Line above the title (optional), widget: string, required: false }
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text (optional), widget: text, required: false }
+              - { name: button_text, label: Main button text (optional), widget: string, required: false }
+              - { name: button_link, label: Main button link, widget: string, required: false, hint: 'A page such as /services/ or a full https:// address' }
+              - { name: button2_text, label: Second button text (optional), widget: string, required: false }
+              - { name: button2_link, label: Second button link, widget: string, required: false }
+              - { name: show, label: Show this slide, widget: boolean, default: true, required: false }
+              - { name: from, label: Show from (optional), widget: datetime, format: YYYY-MM-DD, time_format: false, required: false, hint: 'Leave empty to show straight away.' }
+              - { name: until, label: Show until (optional), widget: datetime, format: YYYY-MM-DD, time_format: false, required: false, hint: 'The slide disappears the day after this date.' }
+
+      # ───────────────────────── Social media & uploaded videos ─────────────────────────
+      - name: media
+        label: Social media & uploaded videos
+        file: src/data/media.json
+        media_folder: /public/images/uploads/media
+        public_folder: /images/uploads/media
+        fields:
+          - { name: _help, widget: hidden }
+          - name: items
+            label: Posts and videos
+            label_singular: post or video
+            widget: list
+            collapsed: true
+            summary: '{{fields.title}} · {{fields.date}}'
+            hint: Shown on the Gallery page, and videos also on the Videos page (Clips & social tab). Newest date first. YouTube services and live streams appear on the Videos page automatically, so you don’t need to add them here.
+            fields:
+              - { name: title, label: Title, widget: string }
+              - name: url
+                label: Link to the post
+                widget: string
+                required: false
+                hint: 'Copy the link from YouTube, TikTok, Facebook or Instagram (for example https://www.tiktok.com/@mfmedinburgh/video/123…). Leave empty if you upload a video below.'
+              - name: video
+                label: Or upload a short video (MP4)
+                widget: file
+                required: false
+                media_folder: /public/images/uploads/videos
+                public_folder: /images/uploads/videos
+                hint: MP4 under 25 MB (about 1–2 minutes). Put longer videos on YouTube and paste the link above instead.
+              - name: image
+                label: Cover picture (optional)
+                widget: image
+                required: false
+                hint: Shown before the video plays. YouTube links get one automatically. For TikTok, Facebook and Instagram, add a screenshot to make the card look its best.
+              - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, time_format: false, required: false }
+              - { name: tall, label: Portrait (tall) video, widget: boolean, default: false, required: false, hint: 'TikTok, Instagram and Reels are tall automatically. Tick for a tall uploaded video or a YouTube Short.' }
+              - { name: on_videos, label: Show on the Videos page, widget: boolean, default: true, required: false }
+              - { name: on_gallery, label: Show on the Gallery page, widget: boolean, default: true, required: false }
+              - { name: show, label: Show this post, widget: boolean, default: true, required: false }
+              - { name: from, label: Show from (optional), widget: datetime, format: YYYY-MM-DD, time_format: false, required: false }
+              - { name: until, label: Show until (optional), widget: datetime, format: YYYY-MM-DD, time_format: false, required: false }
+
+      # ───────────────────────── Pictures page ─────────────────────────
+      - name: pictures
+        label: Pictures page
+        file: src/data/pictures.json
+        media_folder: /public/images/uploads/pictures
+        public_folder: /images/uploads/pictures
+        fields:
+          - { name: _help, widget: hidden }
+          - name: opening
+            label: Opening photos
+            label_singular: opening photo
+            widget: list
+            collapsed: true
+            max: 6
+            summary: '{{fields.title}}'
+            hint: The six photos that burst open around the page title.
+            fields: &photo
+              - { name: image, label: Photo, widget: image, hint: 'Any size. Landscape photos look best. JPG or PNG, not HEIC.' }
+              - { name: title, label: Title, widget: string, hint: 'A short heading, e.g. “Voices Lifted”.' }
+              - { name: caption, label: Caption, widget: string, hint: 'One sentence describing the photo (also read out to people who can’t see it).' }
+              - { name: w, widget: hidden }
+              - { name: h, widget: hidden }
+          - name: chapters
+            label: Chapters
+            label_singular: chapter
+            widget: list
+            collapsed: true
+            summary: '{{fields.title}} · {{fields.style}}'
+            hint: Drag chapters to change their order. Use the dates to show seasonal chapters (Christmas, Easter, Thanksgiving…) only at that time of year.
+            fields:
+              - { name: id, widget: hidden }
+              - { name: title, label: Chapter title, widget: string }
+              - { name: word, label: Big spread word, widget: string, required: false, hint: 'One word in capitals, e.g. PRAISE. Leave empty to use the title.' }
+              - name: style
+                label: Scroll animation
+                widget: select
+                default: window
+                options:
+                  - { label: 'Window – a photo grows to full screen, then a collage', value: window }
+                  - { label: 'Horizontal – the page scrolls sideways', value: horizontal }
+                  - { label: 'Stack – photos stack like cards', value: stack }
+                  - { label: 'Columns – three columns at different speeds', value: columns }
+                  - { label: 'Crossfade – full-screen photos dissolve into each other', value: crossfade }
+                  - { label: 'Split – two photos slide in from each side', value: split }
+              - { name: tag, label: Handwritten note, widget: string, required: false, hint: 'e.g. “a lamp unto my feet”' }
+              - { name: text, label: Short introduction, widget: text, required: false }
+              - { name: colour, label: Chapter colour, widget: color, required: false, hint: 'Leave empty for an automatic colour.' }
+              - { name: show, label: Show this chapter, widget: boolean, default: true, required: false }
+              - { name: from, label: Show from (optional), widget: datetime, format: YYYY-MM-DD, time_format: false, required: false }
+              - { name: until, label: Show until (optional), widget: datetime, format: YYYY-MM-DD, time_format: false, required: false }
+              - name: items
+                label: Photos
+                label_singular: photo
+                widget: list
+                collapsed: true
+                summary: '{{fields.title}}'
+                hint: The first photo is the large feature. Use each photo only once on the page.
+                fields: *photo
+
+      # ───────────────────────── Gallery page ─────────────────────────
+      - name: gallery
+        label: Gallery page
+        file: src/data/gallery.json
+        media_folder: /public/images/uploads/gallery
+        public_folder: /images/uploads/gallery
+        fields:
+          - { name: _help, widget: hidden }
+          - name: include_pictures
+            label: Also show the Pictures page photos in the Gallery
+            widget: boolean
+            default: true
+            required: false
+          - { name: pictures_album_title, label: Name of that album, widget: string, default: Picture lookbook, required: false }
+          - name: albums
+            label: Albums
+            label_singular: album
+            widget: list
+            collapsed: true
+            summary: '{{fields.title}}'
+            hint: Each album becomes a filter button on the Gallery page. Social media posts are edited under “Social media & uploaded videos”.
+            fields:
+              - { name: title, label: Album name, widget: string }
+              - { name: slug, widget: hidden }
+              - { name: show, label: Show this album, widget: boolean, default: true, required: false }
+              - name: items
+                label: Photos
+                label_singular: photo
+                widget: list
+                collapsed: true
+                summary: '{{fields.alt}}'
+                fields:
+                  - { name: src, label: Photo, widget: image, hint: 'Any size. JPG or PNG, not HEIC.' }
+                  - { name: alt, label: Caption, widget: string, hint: 'Describe the photo in one sentence.' }
+                  - { name: w, widget: hidden }
+                  - { name: h, widget: hidden }
+
+      # ───────────────────────── Testimonies ─────────────────────────
+      - name: testimonies
+        label: Testimonies
+        file: src/data/testimonies.json
+        media_folder: /public/images/uploads/testimonies
+        public_folder: /images/uploads/testimonies
+        fields:
+          - { name: _help, widget: hidden }
+          - name: items
+            label: Testimonies
+            label_singular: testimony
+            widget: list
+            collapsed: true
+            summary: '{{fields.month}} · {{fields.name}} · {{fields.title}}'
+            hint: The page leads with this month’s testimonies; earlier months move to an archive. You can add next month’s testimonies early – they appear when the month starts.
+            fields:
+              - name: month
+                label: Month
+                widget: string
+                pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Write the month as year-month, e.g. 2026-12']
+                hint: Year and month, e.g. 2026-12 for December 2026.
+              - { name: title, label: Heading (optional), widget: string, required: false, hint: 'e.g. “Healed after 10 years”' }
+              - { name: text, label: Testimony, widget: text }
+              - { name: name, label: Name shown, widget: string, required: false, hint: 'As the person agreed, e.g. “Sister Grace” or initials. Leave empty to stay anonymous.' }
+              - { name: photo, label: Photo (optional), widget: image, required: false, hint: 'Only with the person’s permission.' }
+              - name: consent
+                label: The person agreed to share this on the website
+                widget: boolean
+                default: false
+                hint: The testimony stays hidden until this is ticked.
+              - { name: show, label: Show this testimony, widget: boolean, default: true, required: false }

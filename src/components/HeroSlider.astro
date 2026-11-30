@@ -8,7 +8,13 @@
 import hero from '../data/hero.json';
 import Icon from './Icon.astro';
 import { safeUrl } from '../lib/format.js';
-const slides = (hero.slides || []).filter((s) => s.title && safeUrl(s.image));
+import { img, inSeason } from '../lib/images.js';
+// Slides are edited in the admin page (or src/data/hero.json). A slide shows when "show" isn't switched off
+// and today is between its optional "from" and "until" dates (the site rebuilds every day).
+const slides = (hero.slides || []).filter((s) => s.title && safeUrl(s.image) && inSeason(s))
+  .map((s) => ({ ...s, image: img(s.image)?.src || s.image }));
+// Never leave the home page without a slideshow: if every slide is out of season, show the first one
+if (!slides.length && hero.slides?.[0]) slides.push(hero.slides[0]);
 const seconds = Math.max(4, Number(hero.seconds_per_slide) || 7);
 ---
 <section class="hero-slider on-dark" data-hero-slider data-interval={seconds} aria-roledescription="carousel" aria-label="Highlights" style={`--slide-ms:${seconds * 1000}ms`}>
@@ -19,7 +25,7 @@ const seconds = Math.max(4, Number(hero.seconds_per_slide) || 7);
         <img class="hero-slide__bg" src={s.image} alt="" aria-hidden="true" loading={i ? 'lazy' : 'eager'} />
         <div class="container hero-slide__inner">
           <div class="hero-slide__copy">
-            {i === 0 && <span class="tag">2026 · Year of Great Deliverance &amp; Fresh Glory</span>}
+            {s.badge && <span class="tag">{s.badge}</span>}
             {s.eyebrow && <span class="eyebrow">{s.eyebrow}</span>}
             <h2 class="h1 hero-slide__title">{s.title}</h2>
             {s.text && <p class="lead">{s.text}</p>}

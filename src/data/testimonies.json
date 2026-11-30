@@ -1,4 +1,4 @@
 {
-  "_help": "Only publish testimonies the person agreed to share. Newest first.",
+  "_help": "Testimonies, edited in the admin page (/admin/ \u2192 Testimonies). Only publish a testimony the person agreed to share: tick 'consent'. 'month' (YYYY-MM) decides which month it belongs to; the page leads with the current month and keeps earlier months in an archive.",
   "items": []
 }

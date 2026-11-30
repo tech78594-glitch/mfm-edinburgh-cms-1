@@ -16,9 +16,10 @@ import Icon from '../components/Icon.astro';
 import MediaSwitch from '../components/MediaSwitch.astro';
 import data from '../data/pictures.json';
 
-const prep = (p) => ({ ...p, w: p.w ?? 1600, h: p.h ?? 1067, lg: `/images/pictures/${p.file}.jpg`, sm: `/images/pictures/${p.file}-sm.jpg` });
-const opening = data.opening.map(prep);
-const chapters = data.chapters.map((c) => ({ ...c, items: c.items.map(prep) }));
+import { picturesData } from '../lib/pictures.js';
+// All content comes from src/data/pictures.json (edited in the admin page). See src/lib/pictures.js for the defaults
+// that fill in anything an editor leaves out (chapter number, spread word, colour, parallax style, photo sizes).
+const { opening, chapters } = picturesData(data);
 let n = 0;
 opening.forEach((p) => { p.no = n++; });
 chapters.forEach((c) => c.items.forEach((p, i) => { p.no = n++; p.cn = i; })); // p.cn: number within its chapter

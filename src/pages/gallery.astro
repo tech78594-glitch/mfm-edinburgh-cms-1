@@ -9,12 +9,31 @@ import VideoCard from '../components/VideoCard.astro';
 import { prettyTitle } from '../lib/videos.js';
 import MediaSwitch from '../components/MediaSwitch.astro';
 import pictures from '../data/pictures.json';
-const picPreview = ['congregation-rejoicing', 'family-celebration', 'praise-team-joyful-noise'];
+import media from '../data/media.json';
+import SocialCard from '../components/SocialCard.astro';
+import { img } from '../lib/images.js';
+import { picturesData } from '../lib/pictures.js';
+import { mediaFor } from '../lib/social.js';
+// Content: albums in src/data/gallery.json, photos from the Pictures page (src/data/pictures.json) and
+// social media / uploaded videos (src/data/media.json). All three are edited in the admin page.
+const pics = picturesData(pictures);
+const picPhotos = [...pics.opening, ...pics.chapters.flatMap((c) => c.items)];
+const picPreview = pics.chapters.slice(0, 3).map((c) => c.items[0]).filter(Boolean);
 // Skip any service whose thumbnail is already in the photo albums above, so no image appears twice
 const inAlbums = new Set(JSON.stringify(gallery).match(/vi\/([\w-]{11})\//g)?.map((m) => m.slice(3, -1)) ?? []);
-const latest = videos.channels.edinburgh.items.filter((v) => !inAlbums.has(v.id)).slice(0, 3);
-const albums = gallery.albums || [];
+const latest = videos.channels.edinburgh.items.filter((v) => !v.live && !inAlbums.has(v.id)).slice(0, 3);
+const albums = (gallery.albums || []).filter((a) => a.show !== false && (a.items || []).length).map((a) => ({
+  ...a,
+  slug: a.slug || a.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+  items: a.items.filter((p) => p.src && p.show !== false).map((p) => { const i = img(p.src, p); return { ...p, src: i.sm, full: i.lg, w: i.w, h: i.h }; }),
+}));
+// Photos from the Pictures page appear as their own album (switch off with "include_pictures": false)
+if (gallery.include_pictures !== false && picPhotos.length) {
+  const used = new Set(albums.flatMap((a) => a.items.map((p) => p.full)));
+  albums.push({ title: gallery.pictures_album_title || 'Picture lookbook', slug: 'lookbook', items: picPhotos.filter((p) => !used.has(p.lg)).map((p) => ({ src: p.sm, full: p.lg, alt: p.caption, w: p.w, h: p.h })) });
+}
 const photos = albums.flatMap((a) => a.items.map((p) => ({ ...p, album: a.slug, albumTitle: a.title })));
+const social = mediaFor(media, 'gallery');
 ---
 <Base title="Gallery" description="Photos from the life of MFM Edinburgh — services, programmes and the church family." dark>
   <div class="gal on-dark">
@@ -38,7 +57,7 @@ const photos = albums.flatMap((a) => a.items.map((p) => ({ ...p, album: a.slug, 
       <ul role="list" class="masonry">
         {photos.map((p, i) => (
           <li data-album={p.album}>
-            <button type="button" class="tile" data-index={i} data-src={p.src} data-alt={p.alt}>
+            <button type="button" class="tile" data-index={i} data-src={p.full || p.src} data-alt={p.alt}>
               <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading={i < 6 ? 'eager' : 'lazy'} />
             </button>
             <p class="tile__cap">{p.alt}</p>
@@ -47,16 +66,29 @@ const photos = albums.flatMap((a) => a.items.map((p) => ({ ...p, album: a.slug, 
       </ul>
     </section>
 
+    {social.length > 0 && (
+      <section class="container gal-social" aria-labelledby="gal-social-title">
+        <div class="stack" style="--gap:8px">
+          <span class="eyebrow eyebrow--gold">Social media</span>
+          <h2 class="h2" id="gal-social-title">From our social media</h2>
+          <p class="lead">Clips, photos and moments shared on YouTube, TikTok, Facebook and Instagram.</p>
+        </div>
+        <ul role="list" class="social-grid">
+          {social.map((m) => <li class:list={[{ tall: m.tall }]}><SocialCard item={m} /></li>)}
+        </ul>
+      </section>
+    )}
+
     <section class="gal-pics" aria-labelledby="gal-pics-title">
       <div class="container gal-pics__inner">
         <div class="stack gal-pics__copy" style="--gap:14px">
           <span class="eyebrow eyebrow--gold">New · The Picture Lookbook</span>
           <h2 class="h2" id="gal-pics-title">Scroll through our story in pictures</h2>
-          <p class="lead">Photographs of praise, prayer, the Word and church family, told in {pictures.chapters.length} chapters.</p>
+          <p class="lead">Photographs of praise, prayer, the Word and church family, told in {pics.chapters.length} chapters.</p>
           <a class="btn btn--accent" href="/pictures/">Open the Picture Gallery <Icon name="arrow" size={20} /></a>
         </div>
         <a class="gal-pics__frames" href="/pictures/" tabindex="-1" aria-hidden="true">
-          {picPreview.map((f, i) => <span class:list={['gal-pics__frame', `gal-pics__frame--${i}`]}><span><img src={`/images/pictures/${f}-sm.jpg`} alt="" width="900" height="600" loading="lazy" /></span></span>)}
+          {picPreview.map((p, i) => <span class:list={['gal-pics__frame', `gal-pics__frame--${i}`]}><span><img src={p.sm} alt="" width={p.w} height={p.h} loading="lazy" /></span></span>)}
         </a>
       </div>
     </section>
@@ -109,6 +141,11 @@ const photos = albums.flatMap((a) => a.items.map((p) => ({ ...p, album: a.slug, 
   .gal-pics__frames:hover .gal-pics__frame--0 { transform: rotate(0deg) scale(1.04); }
   @media (max-width: 900px) { .gal-pics__inner { grid-template-columns: minmax(0, 1fr); } }
   @media (prefers-reduced-motion: reduce) { .gal-pics__frame { transition: none; } }
+  .gal-social { padding-block: var(--space-l); border-top: 1px solid rgba(255, 255, 255, .12); display: flex; flex-direction: column; gap: var(--space-m); }
+  .gal-social .lead { color: var(--line); }
+  .social-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 28px 20px; align-items: start; }
+  .social-grid li:not(.tall) { grid-column: span 2; }
+  @media (max-width: 560px) { .social-grid li:not(.tall) { grid-column: auto; } }
   .gal-videos { padding-block: var(--space-l); border-top: 1px solid rgba(255, 255, 255, .12); }
   .gal-videos__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: var(--space-m); }
   .gal-hero { padding-block: clamp(48px, 1.5rem + 3vw, 96px) 32px; display: flex; flex-direction: column; gap: 24px; }

@@ -11,6 +11,12 @@ import MediaSwitch from '../components/MediaSwitch.astro';
 import videos from '../data/videos.json';
 import services from '../data/services.json';
 import { prettyTitle, latestMessage } from '../lib/videos.js';
+import media from '../data/media.json';
+import SocialCard from '../components/SocialCard.astro';
+import { mediaFor } from '../lib/social.js';
+// Clips from TikTok, Facebook, Instagram and YouTube, and uploaded videos (src/data/media.json, edited in the admin page)
+const clips = mediaFor(media, 'videos');
+const api = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/youtube`;
 const ed = videos.channels.edinburgh, ww = videos.channels.worldwide;
 // A stream that was live when YouTube was last checked, and the latest finished service
 const liveNow = ed.items.find((v) => v.live) || ww.items.find((v) => v.live);
@@ -33,7 +39,7 @@ const SHOW = 6;
       <h1 class="visually-hidden" id="page-title">Videos</h1>
 
       <!-- Live now: shown while a stream is on (from the last YouTube check, or during Sunday service hours) -->
-      <section class="live" data-live data-checked={videos.checked} data-windows={JSON.stringify(sundayWindows)} data-known={liveNow ? '1' : ''} data-channel-live={liveEmbed} hidden={!liveNow} aria-labelledby="live-title">
+      <section class="live" data-live data-api={api} data-checked={videos.checked} data-windows={JSON.stringify(sundayWindows)} data-known={liveNow ? '1' : ''} data-channel-live={liveEmbed} hidden={!liveNow} aria-labelledby="live-title">
         <div class="live__player">
           {liveNow
             ? <VideoCard id={liveNow.id} title={prettyTitle(liveNow.title)} large live />
@@ -78,6 +84,7 @@ const SHOW = 6;
       <div class="tabs" role="tablist" aria-label="Channel">
         <button role="tab" id="tab-ed" aria-controls="panel-ed" aria-selected="true" type="button">MFM Edinburgh</button>
         <button role="tab" id="tab-ww" aria-controls="panel-ww" aria-selected="false" tabindex="-1" type="button">MFM Worldwide</button>
+        {clips.length > 0 && <button role="tab" id="tab-clips" aria-controls="panel-clips" aria-selected="false" tabindex="-1" type="button">Clips &amp; social</button>}
       </div>
       {[[ed, 'ed', 'MFM Edinburgh', ed.items.filter((v) => !v.live && v.id !== featured?.id)], [ww, 'ww', 'Dr D. K. Olukoya · MFM Ministries', ww.items.filter((v) => !v.live && v.id !== message?.id)]].map(([ch, key, meta, list], i) => (
         <div role="tabpanel" id={`panel-${key}`} aria-labelledby={`tab-${key}`} hidden={i !== 0} tabindex="0">
@@ -90,6 +97,13 @@ const SHOW = 6;
           </div>
         </div>
       ))}
+      {clips.length > 0 && (
+        <div role="tabpanel" id="panel-clips" aria-labelledby="tab-clips" hidden tabindex="0">
+          <ul role="list" class="clips">
+            {clips.map((m) => <li class:list={[{ tall: m.tall }]}><SocialCard item={m} /></li>)}
+          </ul>
+        </div>
+      )}
     </section>
   </div>
 </Base>
@@ -126,6 +140,9 @@ const SHOW = 6;
   .tabs button[aria-selected="true"] { color: var(--white); border-bottom-color: var(--fire-yellow); }
   .tabs button:hover { color: var(--white); }
   .vgrid li[hidden] { display: none; }
+  .clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 32px 20px; align-items: start; }
+  .clips li:not(.tall) { grid-column: span 2; }
+  @media (max-width: 560px) { .clips li:not(.tall) { grid-column: auto; } }
   .library__more { margin-top: 40px; }
   @media (max-width: 960px) { .stage__grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
@@ -150,8 +167,57 @@ const SHOW = 6;
         live.querySelector('#live-title').textContent = 'Sunday Service';
       }
     };
+    // When the site runs on Cloudflare, /api/youtube asks YouTube directly whether the channel is live
+    // (checked at most once a minute) and which videos are newest. If it isn't there (e.g. on GitHub Pages)
+    // or YouTube can't be reached, the timing rules above are used instead.
+    let apiOk = false;
+    const card = () => live.querySelector('.video-card');
+    const showLive = (v, from) => {
+      const c = card();
+      if (c && c.tagName === 'BUTTON' && c.getAttribute('data-yt') !== v.id) {
+        c.setAttribute('data-yt', v.id); c.removeAttribute('data-embed'); c.setAttribute('data-title', v.title);
+        const im = c.querySelector('img'); if (im) { im.dataset.fb = ''; im.src = `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`; }
+      }
+      live.querySelector('#live-title').textContent = v.title;
+      const a = live.querySelector('.live__info a'); if (a && from) a.href = `${from}/live`;
+      live.hidden = false;
+    };
+    const addNew = (latest) => {
+      const grid = document.querySelector('#panel-ed .vgrid');
+      const model = grid?.querySelector('li:not([hidden]) .video-card');
+      if (!grid || !model) return;
+      const have = new Set([...document.querySelectorAll('[data-yt]')].map((b) => b.getAttribute('data-yt')));
+      latest.filter((v) => !v.live && !have.has(v.id)).reverse().forEach((v) => {
+        const li = document.createElement('li');
+        const b = model.cloneNode(true);
+        b.setAttribute('data-yt', v.id); b.setAttribute('data-title', v.title);
+        b.querySelector('img').src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+        b.querySelector('.video-card__title').textContent = v.title;
+        b.querySelector('.video-card__meta').textContent = 'MFM Edinburgh · New';
+        b.querySelector('.visually-hidden').textContent = `Play video: ${v.title}`;
+        li.appendChild(b); grid.prepend(li);
+      });
+    };
+    const poll = async () => {
+      if (document.hidden) return;
+      try {
+        const r = await fetch(live.dataset.api, { headers: { Accept: 'application/json' } });
+        if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw 0;
+        const d = await r.json();
+        if (d.error) throw 0;
+        apiOk = true;
+        const ed = d.channels?.edinburgh, ww = d.channels?.worldwide;
+        if (ed?.live) showLive(ed.live, ed.url);
+        else if (ww?.live) showLive(ww.live, ww.url);
+        else if (!live.querySelector('iframe')) live.hidden = true;
+        if (ed?.latest?.length) addNew(ed.latest);
+      } catch { apiOk = false; }
+    };
+    const tick = () => { if (!apiOk) update(); poll(); };
     update();
-    setInterval(update, 60 * 1000);
+    poll();
+    setInterval(tick, 60 * 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
   }
 
   // Tabs (arrow keys move between channels)

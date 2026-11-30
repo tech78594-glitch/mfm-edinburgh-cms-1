@@ -34,10 +34,7 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
-      - name: Fetch the latest YouTube videos
-        run: npm run videos
-        continue-on-error: true
-      - name: Build
+      - name: Build (also fetches the latest YouTube videos)
         run: npm run build
         env:
           # Sub-folder the site is served from (empty when a custom domain is used)

@@ -1,10 +1,11 @@
 {
-  "_help": "Home page slideshow. Images go in public/images/hero/. Always describe the picture in 'alt', typing out any words on it.",
+  "_help": "Home page slideshow. Easiest to edit in the admin page (/admin/ → Home slideshow). Each slide needs an image, a title and 'alt' text describing the picture (type out any words on it). Optional: 'badge' (small label), 'show' false to hide it, and 'from'/'until' dates (YYYY-MM-DD) to show it only for a season.",
   "seconds_per_slide": 7,
   "slides": [
     {
       "image": "/images/hero/2026-theme-banner.jpg",
       "alt": "MFM 2026 theme banner: My Year of Great Deliverance and Fresh Glory, with a golden crown. Genesis 45:7, 1 Chronicles 11:14, Psalm 18:50, Job 29:20, Luke 4:18–19.",
+      "badge": "2026 · Year of Great Deliverance & Fresh Glory",
       "eyebrow": "Welcome to MFM Edinburgh",
       "title": "A house of prayer in the heart of Leith",
       "text": "Spirit-filled worship, sound Bible teaching and prayer that changes things. Whoever you are and whatever you are facing, you are welcome here.",

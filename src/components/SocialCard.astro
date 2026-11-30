@@ -1,0 +1,69 @@
+---
+// A social media post or uploaded video. Nothing loads from TikTok, Facebook, Instagram or YouTube until
+// the visitor presses play (no tracking scripts or cookies before then). Uploaded videos play in place.
+import Icon from './Icon.astro';
+import { PLATFORMS } from '../lib/social.js';
+const { item, meta = '' } = Astro.props;
+const p = PLATFORMS[item.platform];
+const shape = item.tall ? 'tall' : 'wide';
+const label = item.kind === 'photo' ? 'View post' : 'Play video';
+---
+<figure class:list={['social', `social--${shape}`]} style={`--brand:${p.colour}`}>
+  {item.platform === 'upload' ? (
+    <div class="social__frame">
+      <video controls preload="none" playsinline poster={item.poster || undefined} src={item.file}>
+        <a href={item.file}>Download the video</a>
+      </video>
+    </div>
+  ) : (
+    <button type="button" class="social__frame" data-social-embed={item.embed} data-title={item.title}>
+      {item.poster
+        ? <img src={item.poster} alt="" loading="lazy" decoding="async" />
+        : <span class="social__blank" aria-hidden="true"><span>{p.name}</span></span>}
+      <span class="social__play" aria-hidden="true"><Icon name={item.kind === 'photo' ? 'image' : 'play'} size={26} /></span>
+      <span class="social__badge">{p.name}</span>
+      <span class="visually-hidden">{label}: {item.title}</span>
+    </button>
+  )}
+  <figcaption>
+    <span class="social__title">{item.title}</span>
+    <span class="social__meta">{meta || p.name}{item.platform !== 'upload' && item.link && <> · <a href={item.link} rel="noopener" target="_blank">Open on {p.name}<span class="visually-hidden"> (opens in a new tab)</span></a></>}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .social { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+  .social__frame { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #000; cursor: pointer; color: #fff; }
+  .social--wide .social__frame { aspect-ratio: 16 / 9; }
+  .social--tall .social__frame { aspect-ratio: 9 / 16; max-height: 640px; }
+  .social__frame img, .social__frame video, .social__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .social__frame video { object-fit: contain; background: #000; }
+  .social__blank { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 18px; background: radial-gradient(120% 90% at 20% 0%, var(--brand), #1D1B20 75%); font-family: var(--font-serif); font-size: 1.5rem; }
+  .social__play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.55); border: 2px solid rgba(255,255,255,.85); transition: transform .2s; }
+  .social__frame:hover .social__play { transform: scale(1.08); }
+  .social__badge { position: absolute; left: 12px; top: 12px; padding: 4px 10px; border-radius: 6px; background: var(--brand); color: #fff; font-size: .8125rem; font-weight: 700; }
+  .social figcaption { display: flex; flex-direction: column; gap: 2px; }
+  .social__title { font-weight: 700; }
+  .social__meta { font-size: .9375rem; opacity: .8; }
+  .social__meta a { color: inherit; text-decoration: underline; }
+</style>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const btn = e.target instanceof Element ? e.target.closest('[data-social-embed]') : null;
+    if (!btn) return;
+    const frame = document.createElement('iframe');
+    frame.src = btn.getAttribute('data-social-embed');
+    frame.title = btn.getAttribute('data-title') || 'Social media post';
+    frame.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen';
+    frame.allowFullscreen = true;
+    frame.setAttribute('scrolling', 'no');
+    const box = document.createElement('div');
+    // keep the scoped-style attributes so the player keeps its shape
+    for (const a of btn.attributes) if (a.name === 'class' || a.name.startsWith('data-astro')) box.setAttribute(a.name, a.value);
+    for (const a of btn.attributes) if (a.name.startsWith('data-astro')) frame.setAttribute(a.name, '');
+    box.appendChild(frame);
+    btn.replaceWith(box);
+    frame.focus();
+  });
+</script>

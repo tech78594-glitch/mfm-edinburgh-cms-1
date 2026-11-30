@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>MFM Edinburgh · Content editor</title>
+  <link rel="icon" href="../favicon-32.png" />
+</head>
+<body>
+  <!-- Content editor (Sveltia CMS). Settings are in config.yml next to this file.
+       Saving in the editor commits the change to GitHub, and the site rebuilds by itself a minute or two later. -->
+  <script>
+    window.CMS_MANUAL_INIT = true;
+  </script>
+  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <script>
+    // On Cloudflare the site's own Worker provides "Sign in with GitHub" (/oauth/auth).
+    // On GitHub Pages there is no Worker, so sign in with a GitHub access token instead.
+    const onCloudflare = !/\.github\.io$/.test(location.hostname) && location.hostname !== 'localhost';
+    const home = location.href.replace(/admin\/.*$/, '');
+    const config = { site_url: home, display_url: home };
+    if (onCloudflare) config.backend = { name: 'github', repo: 'tech78594-glitch/mfm-edinburgh-cms-1', branch: 'main', base_url: location.origin, auth_endpoint: 'oauth/auth' };
+    CMS.init({ config });
+  </script>
+</body>
+</html>

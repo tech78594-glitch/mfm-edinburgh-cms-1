@@ -1,13 +1,15 @@
 # MFM Edinburgh website
 
-A fast static website built with [Astro](https://astro.build). There is no admin login, no Netlify and no database. You edit simple data files, build, and upload the `dist/` folder to any static host.
+A fast static website built with [Astro](https://astro.build), hosted on Cloudflare. There's no database.
+Content lives in simple data files, edited either in the browser at **`/admin/`** (a free Git-based editor called Sveltia CMS) or by hand.
+A small Cloudflare Worker adds the live YouTube check. **See [EDITING.md](EDITING.md)** for how to update content and how it's set up.
 
 ## Quick start
 
 ```bash
 npm install
 npm run dev      # preview at http://localhost:4321 while editing
-npm run build    # produce the finished site in dist/
+npm run build    # produce the finished site in dist/ (also makes web copies of uploaded photos)
 npm run videos   # refresh the video lists from both YouTube channels (the GitHub workflow also does this daily)
 ```
 
@@ -22,15 +24,16 @@ All content lives in `src/data/`:
 | `site.json` | Name, address, phones, emails, minister numbers, top announcement bar, testimony form settings |
 | `services.json` | Weekly services and monthly programmes. The "Next service" countdown updates itself. |
 | `events.json` | Special events. Past events move to "Past events" automatically, with no rebuild needed. |
-| `hero.json` | Home page slideshow: the posters, their text and buttons, and seconds per slide |
+| `hero.json` | Home page slideshow: the posters, their text and buttons, seconds per slide, and optional show-from and show-until dates (editable at /admin/) |
 | `videos.json` | Video lists for MFM Edinburgh and MFM Worldwide. Update with `npm run videos`. |
 | `give.json` | **Bank details: currently PLACEHOLDER numbers.** Replace them before going live. |
-| `gallery.json` | Photo albums. Each photo needs `src`, `alt`, `w` and `h`. |
-| `pictures.json` | Pictures page (scrapbook lookbook): chapters, each with a title, a handwritten note and its photos. Add `name.jpg` (1600px wide) and `name-sm.jpg` (900px wide) to `public/images/pictures/`, then list them here. Photos are 3:2 unless you add `w` and `h`. |
+| `gallery.json` | Photo albums (editable at /admin/). Each photo needs `src` and `alt`; sizes are measured automatically. |
+| `media.json` | Social media posts (YouTube, TikTok, Facebook, Instagram) and uploaded videos for the Gallery and Videos pages (editable at /admin/) |
+| `pictures.json` | Pictures page lookbook (editable at /admin/): opening photos and chapters, each with a scroll animation style, optional dates for seasonal chapters, and photos uploaded at any size |
 | `community.json` | Community support page: the ways the church helps, the steps to ask, trusted local services and FAQs. Items with `"confirm": true` show "Details to follow". |
 | `impact.json` | Our impact page: intro, figures, the five areas of impact and the year ribbon. Figures with `"show": false` stay hidden until you enter a real number and set `show` to `true`. |
 | `governance.json` | Governance policies page: charity details, how the church is run and policy summaries. Policies show "Draft" until you set `"status": "adopted"` and a `reviewed` date. Add `"pdf"` to offer the full policy as a download. |
-| `testimonies.json` | Approved testimonies shown on the Testimonies page |
+| `testimonies.json` | Testimonies by month; only those with `"consent": true` show (editable at /admin/) |
 | `news/*.md` | News stories. Add a new `.md` file with `title`, `date`, `summary` and optionally `image`. |
 
 Images go in `public/images/`. Hero posters go in `public/images/hero/`.

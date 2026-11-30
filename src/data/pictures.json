@@ -1,33 +1,33 @@
 {
-  "_help": "Pictures page (scrapbook lookbook with parallax). 'opening' holds the six photos in the opening stack; each chapter has a spread-letter 'word', a parallax 'style' (window, horizontal, stack, columns, crossfade or split), a handwritten 'tag', and its photos: the first is the full-screen feature, the rest form the parallax collage. Every photo should appear only once. Put photos in public/images/pictures/ as name.jpg (1600px wide) and name-sm.jpg (900px wide). Photos are 3:2 unless you add \"w\" and \"h\".",
+  "_help": "Pictures page (scrapbook lookbook with parallax). Easiest to edit in the admin page (/admin/ → Pictures page). 'opening' holds up to six photos in the opening stack. Each chapter has a title, a spread-letter 'word', a parallax 'style' (window, horizontal, stack, columns, crossfade or split), a handwritten 'tag', a short 'text' and its photos: the first is the full-screen feature, the rest form the parallax collage. Chapters can be switched off ('show': false) or shown only between 'from' and 'until' dates (YYYY-MM-DD) for seasonal pictures. Upload photos at any size: web copies and sizes are made automatically when the site builds. Every photo should appear only once.",
   "opening": [
     {
-      "file": "youth-singers",
+      "image": "/images/pictures/youth-singers.jpg",
       "title": "Voices Lifted",
       "caption": "Young singers lead praise during a service."
     },
     {
-      "file": "praise-leader",
+      "image": "/images/pictures/praise-leader.jpg",
       "title": "Make It Loud",
       "caption": "A praise leader calls the congregation to rejoice."
     },
     {
-      "file": "word-of-exhortation",
+      "image": "/images/pictures/word-of-exhortation.jpg",
       "title": "A Word of Exhortation",
       "caption": "A minister encourages the church from the lectern."
     },
     {
-      "file": "guests-taking-notes",
+      "image": "/images/pictures/guests-taking-notes.jpg",
       "title": "Taking Notes",
       "caption": "Guests and members take notes during the teaching."
     },
     {
-      "file": "standing-in-prayer",
+      "image": "/images/pictures/standing-in-prayer.jpg",
       "title": "Ask, Believing",
       "caption": "Members pray with Matthew 21:22 on the screen."
     },
     {
-      "file": "congregation-and-guests",
+      "image": "/images/pictures/congregation-and-guests.jpg",
       "title": "One Congregation",
       "caption": "Members and guests sit together during a special programme."
     }
@@ -35,44 +35,43 @@
   "chapters": [
     {
       "id": "joyful-noise",
-      "numeral": "01",
       "title": "Joyful Noise",
       "tag": "make a joyful noise!",
       "text": "Songs of thanksgiving that fill the house at 13 Bangor Road.",
       "colour": "#570B75",
       "items": [
         {
-          "file": "joyful-noise-concert",
+          "image": "/images/pictures/joyful-noise-concert.jpg",
           "title": "A Joyful Noise",
           "caption": "The choir leads the church in “Yahweh, the mighty God” at the Joyful Noise concert."
         },
         {
-          "file": "praise-team-joyful-noise",
+          "image": "/images/pictures/praise-team-joyful-noise.jpg",
           "title": "Lift Your Voice",
           "caption": "The praise team ministers in front of the Joyful Noise flower wall."
         },
         {
-          "file": "we-thank-you-lord",
+          "image": "/images/pictures/we-thank-you-lord.jpg",
           "title": "We Thank You, Lord",
           "caption": "The choir and band lead the song of thanksgiving."
         },
         {
-          "file": "worship-leader-choir",
+          "image": "/images/pictures/worship-leader-choir.jpg",
           "title": "With All Our Hearts",
           "caption": "A worship leader sings out with the choir behind him."
         },
         {
-          "file": "choir-ministration",
+          "image": "/images/pictures/choir-ministration.jpg",
           "title": "Robed in White",
           "caption": "The choir ministers in song while a minister leads from the lectern."
         },
         {
-          "file": "choir-rehearsal",
+          "image": "/images/pictures/choir-rehearsal.jpg",
           "title": "Before the Downbeat",
           "caption": "The choir director gives the cue to the choir in white and green."
         },
         {
-          "file": "worship-leader",
+          "image": "/images/pictures/worship-leader.jpg",
           "title": "Deep Worship",
           "caption": "A worship leader sings with eyes closed beneath the purple drapes."
         }
@@ -82,29 +81,28 @@
     },
     {
       "id": "rejoice",
-      "numeral": "02",
       "title": "Rejoice",
       "tag": "dancing before the Lord",
       "text": "Dancing, singing and children’s laughter: the church at its happiest.",
       "colour": "#C8005F",
       "items": [
         {
-          "file": "congregation-rejoicing",
+          "image": "/images/pictures/congregation-rejoicing.jpg",
           "title": "Rejoice!",
           "caption": "Members on their feet, singing and clapping in praise."
         },
         {
-          "file": "dancing-in-the-aisle",
+          "image": "/images/pictures/dancing-in-the-aisle.jpg",
           "title": "Dancing in the Aisle",
           "caption": "Members dance with joy along the red carpet."
         },
         {
-          "file": "joyful-song",
+          "image": "/images/pictures/joyful-song.jpg",
           "title": "Joyful Song",
           "caption": "A minister of song worships in front of the “Joyful” floral display."
         },
         {
-          "file": "children-praise",
+          "image": "/images/pictures/children-praise.jpg",
           "title": "Children’s Praise",
           "caption": "Children dance and sing along with the praise leader."
         }
@@ -114,39 +112,38 @@
     },
     {
       "id": "the-word",
-      "numeral": "03",
       "title": "The Word",
       "tag": "a lamp unto my feet",
       "text": "Teaching and preaching that sends us home strengthened.",
       "colour": "#1D1B20",
       "items": [
         {
-          "file": "preaching-with-fire",
+          "image": "/images/pictures/preaching-with-fire.jpg",
           "title": "Preaching with Fire",
           "caption": "Our Regional Overseer brings the word with passion from the pulpit."
         },
         {
-          "file": "preaching-daniel",
+          "image": "/images/pictures/preaching-daniel.jpg",
           "title": "Daniel 10:13",
           "caption": "Our Regional Overseer teaches from the book of Daniel."
         },
         {
-          "file": "teaching-revelation",
+          "image": "/images/pictures/teaching-revelation.jpg",
           "title": "The Holy City",
           "caption": "A teacher shares from Revelation 21 as the church follows along."
         },
         {
-          "file": "congregation-listening",
+          "image": "/images/pictures/congregation-listening.jpg",
           "title": "All Ears",
           "caption": "The congregation follows the message, Bibles open."
         },
         {
-          "file": "minister-at-lectern",
+          "image": "/images/pictures/minister-at-lectern.jpg",
           "title": "From the Lectern",
           "caption": "Our Regional Overseer addresses the church from the pulpit."
         },
         {
-          "file": "minister-in-prayer",
+          "image": "/images/pictures/minister-in-prayer.jpg",
           "title": "In Prayer",
           "caption": "Our Regional Overseer prays over the tithes and offerings."
         }
@@ -156,34 +153,33 @@
     },
     {
       "id": "prayer",
-      "numeral": "04",
       "title": "Mountain Moving Prayers",
       "tag": "ask, believing",
       "text": "A house of prayer, where everyone learns to pray for themselves.",
       "colour": "#891CB5",
       "items": [
         {
-          "file": "mountain-moving-prayers",
+          "image": "/images/pictures/mountain-moving-prayers.jpg",
           "title": "Mountain Moving Prayers",
           "caption": "The whole church stands for ten minutes of mountain-moving prayer."
         },
         {
-          "file": "standing-together",
+          "image": "/images/pictures/standing-together.jpg",
           "title": "Standing Together",
           "caption": "Guests and members stand side by side in prayer."
         },
         {
-          "file": "young-men-praying",
+          "image": "/images/pictures/young-men-praying.jpg",
           "title": "Young Men at Prayer",
           "caption": "Two young men pray with open hands."
         },
         {
-          "file": "young-prayer-leader",
+          "image": "/images/pictures/young-prayer-leader.jpg",
           "title": "Leading in Prayer",
           "caption": "A young member leads the church in prayer."
         },
         {
-          "file": "youth-at-lectern",
+          "image": "/images/pictures/youth-at-lectern.jpg",
           "title": "A Young Voice",
           "caption": "A young member speaks from the lectern."
         }
@@ -193,41 +189,40 @@
     },
     {
       "id": "dedication",
-      "numeral": "05",
       "title": "Testimonies & Dedication",
       "tag": "dedicated to the Lord",
       "text": "Testimonies, dedications and the friends who stand with us.",
       "colour": "#8A6420",
       "items": [
         {
-          "file": "family-celebration",
+          "image": "/images/pictures/family-celebration.jpg",
           "title": "Dedication Day",
           "caption": "Family and friends gather in matching blue to dedicate a little one to the Lord.",
           "w": 1600,
           "h": 1200
         },
         {
-          "file": "testimony-time",
+          "image": "/images/pictures/testimony-time.jpg",
           "title": "Testimony Time",
           "caption": "A sister shares what God has done, with a minister beside her."
         },
         {
-          "file": "sharing-testimony",
+          "image": "/images/pictures/sharing-testimony.jpg",
           "title": "Thanks Be to God",
           "caption": "Another testimony of God’s goodness."
         },
         {
-          "file": "youth-fellowship",
+          "image": "/images/pictures/youth-fellowship.jpg",
           "title": "After the Service",
           "caption": "A minister with young men of the church after service."
         },
         {
-          "file": "community-guests",
+          "image": "/images/pictures/community-guests.jpg",
           "title": "Friends from the Community",
           "caption": "Guests from the wider Edinburgh community share a word with the church."
         },
         {
-          "file": "front-row",
+          "image": "/images/pictures/front-row.jpg",
           "title": "The Front Row",
           "caption": "Ministers and mothers in Israel follow the service."
         }
@@ -237,19 +232,18 @@
     },
     {
       "id": "blessings",
-      "numeral": "06",
       "title": "Father Blessings Feast",
       "tag": "a gift for every child",
       "text": "Gifts, smiles and a very special visitor for the children.",
       "colour": "#7A1238",
       "items": [
         {
-          "file": "blessings-feast",
+          "image": "/images/pictures/blessings-feast.jpg",
           "title": "Father's Blessings Arrive",
           "caption": "A minister waits by the stage with gifts for the children at the Blessings Feast."
         },
         {
-          "file": "blessings-gifts",
+          "image": "/images/pictures/blessings-gifts.jpg",
           "title": "A Gift for Every Child",
           "caption": "Children line up in their best dresses to receive their presents."
         }

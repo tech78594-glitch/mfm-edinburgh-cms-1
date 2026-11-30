@@ -1,12 +1,28 @@
-// Cloudflare Workers config for the static MFM Edinburgh site.
-// The site is plain HTML/CSS/JS built by `npm run build` into dist/, so no Astro adapter is needed:
-// Cloudflare serves dist/ as static assets. Having this file also stops `wrangler deploy` from
-// trying to run `astro add cloudflare`, which failed on astro 7.3.8.
+// Cloudflare Workers config for MFM Edinburgh.
+// - dist/ (built by `npm run build`) is served as static assets; no Astro adapter needed.
+//   Having this file also stops `wrangler deploy` from trying to run `astro add cloudflare`, which failed on astro 7.3.8.
+// - worker/index.js runs only for /api/* (live YouTube check, D1 database API) and /oauth/* (content editor sign-in).
+// Bindings live here, not in the dashboard: each deploy applies this file.
 {
   "name": "mfm-edinburgh-cms-1",
+  "main": "./worker/index.js",
   "compatibility_date": "2026-11-28",
+
+  // D1 database for /api/content/* and /api/testimonies. Switched off for now, because a deploy fails while the
+  // ID below is a placeholder. To switch it on: create the database (Cloudflare dashboard → Storage & Databases →
+  // D1 → mfm-edinburgh), paste its ID below, then remove the "//" from the start of the next 7 lines.
+   "d1_databases": [
+     {
+       "binding": "DB",
+       "database_name": "mfm-edinburgh",
+       "database_id": "b3d5fcd6-cbe3-4fbc-b383-c8bdf6c84a06"
+     }
+   ],
+
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/oauth/*"]
   }
 }

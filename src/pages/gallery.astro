@@ -229,7 +229,7 @@ const arrow = 'M23.999,8H5.481c5.009-2.91,6.349-7.311,6.416-7.548L9.976-0.102C9.
   .gx { background: var(--ink); color: var(--white); overflow-x: clip; }
 
   /* ───── 1. Headline and photo strip ───── */
-  .ts { --ts-bg: #EBD3F1; --ts-ink: #2a0b3a; position: relative; background: var(--ts-bg); color: var(--ts-ink); padding-bottom: clamp(72px, 9vw, 150px); }
+  .ts { --ts-bg: #E9C6DD; --ts-ink: #0d0628; --ts-pale: #eed9e7; position: relative; background: var(--ts-bg); color: var(--ts-ink); padding-bottom: clamp(72px, 9vw, 150px); }
   .ts :global(.crumb), .ts :global(.crumb a) { color: var(--ts-ink); }
   .ts :global(.media-switch) { background: rgba(42, 11, 58, .06); border-color: rgba(42, 11, 58, .18); }
   .ts :global(.media-switch a) { color: var(--ts-ink); }
@@ -237,7 +237,7 @@ const arrow = 'M23.999,8H5.481c5.009-2.91,6.349-7.311,6.416-7.548L9.976-0.102C9.
   .ts :global(.media-switch a[aria-current="page"]) { background: var(--ts-ink); color: var(--white); }
   .ts-top { display: flex; flex-direction: column; gap: 20px; padding-top: clamp(28px, 2vw, 48px); }
   .ts-hero { text-align: center; padding-block: clamp(40px, 6vw, 110px) clamp(32px, 4vw, 72px); }
-  .ts-title { margin: 0 auto; max-width: 11ch; font-family: var(--font-sans); font-weight: 700; text-transform: uppercase; letter-spacing: -.05em; line-height: .92; font-size: clamp(3rem, 1rem + 7.4vw, 8.5rem); color: var(--ts-ink); }
+  .ts-title { margin: 0 auto; max-width: 11ch; font-family: var(--font-sans); font-weight: 700; text-transform: uppercase; letter-spacing: -.05em; line-height: .92; font-size: clamp(3rem, 8vw, 9rem); line-height: .96; color: var(--ts-ink); }
   .ts-sub { margin-top: 1.1em; font-size: clamp(.875rem, .8rem + .3vw, 1.0625rem); font-weight: 600; letter-spacing: .02em; }
   .ts-slider { position: relative; }
   .ts-wave { position: absolute; left: 0; right: 0; top: 0; z-index: 2; width: 100%; height: 6.25vw; margin-top: -.6vw; fill: var(--ts-bg); pointer-events: none; }
@@ -246,17 +246,18 @@ const arrow = 'M23.999,8H5.481c5.009-2.91,6.349-7.311,6.416-7.548L9.976-0.102C9.
   .ts-viewport.is-ready { overflow: hidden; }
   .ts-viewport:focus-visible { box-shadow: inset 0 0 0 3px var(--plum); }
   .ts-track { --per: 3; display: flex; will-change: transform; }
-  .ts-slide { flex: 0 0 calc(100% / var(--per)); height: clamp(340px, 40vw, 780px); padding-inline: .52vw; }
+  /* Sizes from the supplied slider: 33.33% wide, 40vw tall (min 41.88em at 1vw), .52em gaps */
+  .ts-slide { flex: 0 0 calc(100% / var(--per)); height: clamp(340px, 41.88vw, 900px); padding-inline: .52vw; }
   .ts-photo { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(42, 11, 58, .1); cursor: zoom-in; }
   .ts-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; pointer-events: none; }
   .ts-viewport.is-dragging .ts-photo { cursor: grabbing; }
   .ts-controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; justify-content: center; gap: 16px; margin-bottom: -28px; }
-  .ts-control { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; width: 56px; height: 56px; border: 1px solid var(--ts-ink); border-radius: 50%; background: var(--ts-bg); color: var(--ts-ink); cursor: pointer; -webkit-mask-image: -webkit-radial-gradient(white, black); transition: color .35s, transform .2s; }
+  .ts-control { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; width: clamp(48px, 3.33vw, 64px); height: clamp(48px, 3.33vw, 64px); border: 1px solid var(--ts-ink); border-radius: 50%; background: var(--ts-bg); color: var(--ts-ink); cursor: pointer; -webkit-mask-image: -webkit-radial-gradient(white, black); transition: color .35s, transform .2s; }
   .ts-control:active { transform: scale(.9); }
   .ts-control__fill { position: absolute; top: 0; right: 0; width: 100%; height: 100%; margin: -100% -100% 0 0; border-radius: 50%; background: var(--ts-ink); transition: margin .45s cubic-bezier(.2, .7, .2, 1); }
   .ts-control:hover, .ts-control:focus-visible { color: var(--ts-bg); }
   .ts-control:hover .ts-control__fill, .ts-control:focus-visible .ts-control__fill { margin: 0; }
-  .ts-control svg { position: relative; z-index: 1; width: 22px; height: 18px; fill: currentColor; }
+  .ts-control svg { position: relative; z-index: 1; width: 1.5em; height: 1.3em; fill: currentColor; }
   .flip { transform: rotate(180deg); }
   /* The cursor that turns into "DRAG" over the strip (mouse only) */
   .ts-cursor { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; opacity: 0; transition: opacity .3s; }
@@ -265,14 +266,14 @@ const arrow = 'M23.999,8H5.481c5.009-2.91,6.349-7.311,6.416-7.548L9.976-0.102C9.
   .ts-cursor__dot { width: 6px; height: 6px; background: var(--ts-ink); }
   .ts-cursor__ring { width: 52px; height: 52px; border: 1px solid var(--ts-ink); overflow: hidden; }
   .ts-cursor__ring span { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ts-bg); opacity: 0; transition: opacity .25s; }
-  .ts-cursor.is-large .ts-cursor__dot { width: 132px; height: 132px; background: #f3e2f7; }
-  .ts-cursor.is-large .ts-cursor__ring { width: 132px; height: 132px; background: var(--ts-ink); }
+  .ts-cursor.is-large .ts-cursor__dot { width: 8.23vw; height: 8.23vw; min-width: 110px; min-height: 110px; background: var(--ts-pale); }
+  .ts-cursor.is-large .ts-cursor__ring { width: 8.23vw; height: 8.23vw; min-width: 110px; min-height: 110px; background: var(--ts-ink); }
   .ts-cursor.is-large .ts-cursor__ring span { opacity: 1; }
   .ts-cursor.is-ring .ts-cursor__dot { opacity: 0; }
-  .ts-cursor.is-ring .ts-cursor__ring { width: 84px; height: 84px; border-color: #f3e2f7; }
+  .ts-cursor.is-ring .ts-cursor__ring { width: 6vw; height: 6vw; min-width: 80px; min-height: 80px; border-color: var(--ts-pale); }
   .ts.has-cursor .ts-viewport, .ts.has-cursor .ts-photo, .ts.has-cursor .ts-control { cursor: none; }
   @media (max-width: 767px) {
-    .ts-slide { height: min(118vw, 560px); padding-inline: 1.5vw; }
+    .ts-slide { height: min(120vw, 620px); padding-inline: .92vw; }
     .ts-wave { height: 8vw; }
   }
 
@@ -424,7 +425,7 @@ const arrow = 'M23.999,8H5.481c5.009-2.91,6.349-7.311,6.416-7.548L9.976-0.102C9.
   const ts = document.querySelector<HTMLElement>('[data-ts]');
   if (ts) {
     const strip = loopSlider(ts.querySelector('[data-ts-viewport]')!, ts.querySelector('[data-ts-track]')!, {
-      perView: () => (innerWidth < 768 ? 1.18 : 3), center: true, speed: 500,
+      perView: () => (innerWidth < 768 ? 1 : 3), center: true, speed: 400, // Splide: perPage 3 (1 on phones), loop, focus centre
     });
     ts.querySelector('[data-ts-prev]')?.addEventListener('click', () => strip?.prev());
     ts.querySelector('[data-ts-next]')?.addEventListener('click', () => strip?.next());

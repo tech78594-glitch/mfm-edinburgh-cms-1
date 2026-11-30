@@ -9,6 +9,7 @@
 //      columns    – three columns of photos moving at different speeds
 //      crossfade  – full-screen photos dissolve into one another with a slow zoom
 //      split      – two photos slide in from either side and meet in the middle
+//      journal    – an open book: double pages fold shut and stack to each side (drag, swipe or use the buttons)
 //  • Every photo appears once, opens full size, and is listed in "All photos".
 // Without JavaScript, or with reduced motion, everything is shown still.
 import Base from '../layouts/Base.astro';
@@ -16,7 +17,8 @@ import Icon from '../components/Icon.astro';
 import MediaSwitch from '../components/MediaSwitch.astro';
 import data from '../data/pictures.json';
 
-import { picturesData } from '../lib/pictures.js';
+import { picturesData, journalSpreads } from '../lib/pictures.js';
+import JournalSpread from '../components/JournalSpread.astro';
 // All content comes from src/data/pictures.json (edited in the admin page). See src/lib/pictures.js for the defaults
 // that fill in anything an editor leaves out (chapter number, spread word, colour, parallax style, photo sizes).
 const { opening, chapters } = picturesData(data);
@@ -171,6 +173,13 @@ const columns = (items) => [0, 1, 2].map((k) => items.filter((_, i) => i % 3 ===
                 </li>
               ))}
             </ul>
+          )}
+
+          {c.style === 'journal' && (
+            <div class="container jr">
+              <JournalSpread spreads={journalSpreads(c)} title={c.title} label={`${c.title}: photo journal`} />
+              <p class="jr__hint">Drag or swipe to turn the pages · press a page to open its photo</p>
+            </div>
           )}
 
           {c.style === 'columns' && (
@@ -336,6 +345,8 @@ const columns = (items) => [0, 1, 2].map((k) => items.filter((_, i) => i % 3 ===
 
   /* ---------- Chapter opener: spread-letter word ---------- */
   .pc { position: relative; border-top: 1px dashed rgba(29, 27, 32, .18); padding-bottom: clamp(64px, 2rem + 6vw, 160px); }
+  .jr { display: flex; flex-direction: column; gap: 12px; padding-bottom: clamp(48px, 2rem + 4vw, 120px); }
+  .jr__hint { text-align: center; font-size: .9375rem; color: var(--slate); }
   .pc-open { padding-block: clamp(56px, 2rem + 5vw, 128px) clamp(24px, 1rem + 2vw, 48px); display: flex; flex-direction: column; gap: clamp(12px, .5rem + 1vw, 24px); }
   .pc-open__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
   .pc-open__no { font-size: .875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }

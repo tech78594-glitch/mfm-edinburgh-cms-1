@@ -7,8 +7,8 @@ The changing parts of the website are edited in the browser at **`/admin/`**
 |---|---|
 | **Home slideshow** | The posters on the home page: add, remove, reorder, or give a slide dates so it only shows for a season |
 | **Social media & uploaded videos** | Posts from YouTube, TikTok, Facebook and Instagram, and short uploaded videos. They show on the Gallery page, and videos also show on the Videos page (in the "Clips & social" tab) |
-| **Pictures page** | The opening photos and the chapters of the lookbook: photos, titles, captions, the scroll animation for each chapter, and seasonal chapters |
-| **Gallery page** | Photo albums. The Pictures page photos appear in the Gallery automatically, as their own album |
+| **Pictures page** | The opening photos and the chapters of the lookbook: photos, titles, captions, the scroll animation for each chapter (including "Journal", an open book whose pages turn), and seasonal chapters |
+| **Gallery page** | The 10 photos in the sliding strip at the top, the photo that grows from a circle to full screen, the big headline lines, and the photo albums with their giant words. The Pictures page chapters appear in the Gallery automatically as albums, and every photo is shown only once |
 | **Testimonies** | Testimonies, grouped by month |
 
 The page layouts, colours and animations stay as they are; the editor only changes the content.

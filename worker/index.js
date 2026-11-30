@@ -7,6 +7,7 @@
 //   /oauth/callback       and GITHUB_CLIENT_SECRET secrets (see EDITING.md); otherwise editors sign in with a token.
 //   /api/content/:key   – page content stored in the D1 database (needs the DB binding in wrangler.jsonc)
 //   /api/testimonies    – POST from the testimony form, saved to the D1 database (needs the DB binding)
+//   /api/news           – news posts from the D1 database, read at build time (needs the DB binding)
 
 // ───────────── Live YouTube check ─────────────
 const CHANNELS = {
@@ -171,7 +172,7 @@ export default {
     }
 
     // The D1 routes below need the DB binding (wrangler.jsonc → d1_databases)
-    if (!env.DB && (url.pathname.startsWith('/api/content/') || url.pathname.replace(/\/$/, '') === '/api/testimonies')) {
+    if (!env.DB && (url.pathname.startsWith('/api/content/') || ['/api/testimonies', '/api/news'].includes(url.pathname.replace(/\/$/, '')))) {
       return json({ error: 'The database is not connected yet' }, 503, h);
     }
 
@@ -184,6 +185,14 @@ export default {
       return new Response(row.data, { headers: {
         ...h, 'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'public, max-age=60', 'Last-Modified': new Date(row.updated_at + 'Z').toUTCString(),
+      } });
+    }
+
+    // GET /api/news  ->  all news posts, newest first (read by scripts/pull-d1.mjs at build time)
+    if (url.pathname.replace(/\/$/, '') === '/api/news' && request.method === 'GET') {
+      const { results } = await env.DB.prepare('SELECT slug, title, date, summary, image, body FROM news ORDER BY date DESC').all();
+      return new Response(JSON.stringify(results), { headers: {
+        ...h, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60',
       } });
     }
 

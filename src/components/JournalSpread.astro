@@ -1,0 +1,334 @@
+---
+// Journal spread carousel: an open book whose double pages fold shut and stack to each side as you move
+// through them. A plain-JavaScript version of the supplied React "JournalSpreadCarousel" (same page maths,
+// styling and handwriting font), fitted to this site: no React, photos open in the Pictures page viewer.
+//
+// spreads: [{ label, image, alt, no, paper, prints: [{ src, x, y, w, rotate, caption, tape, no }],
+//             notes: [{ x, y, w, title, body, rotate, style: 'card' | 'ink' }] }]
+// x / y / w are percentages of the whole spread. `no` is the photo's number in the page viewer.
+import '../styles/journal-font.css';
+const { spreads = [], title = 'Journal', meta, autoPlay = 2600, label } = Astro.props;
+const n = spreads.length;
+const pagesLabel = meta ?? `${n * 2} Pages`;
+const icon = { fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', viewBox: '0 0 24 24', 'aria-hidden': 'true' };
+---
+<div class="jsc-root" tabindex="0" role="region" aria-roledescription="carousel" aria-label={label || title} data-jsc data-autoplay={autoPlay || 0}>
+  <div class="jsc-top">
+    <div class="jsc-group">
+      <button type="button" class="jsc-chip" aria-pressed="true" aria-label="Book view" data-jsc-view="book">
+        <svg {...icon}><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>
+      </button>
+      <button type="button" class="jsc-chip" aria-pressed="false" aria-label="Grid of all pages" data-jsc-view="grid">
+        <svg {...icon}><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+      </button>
+    </div>
+    <div class="jsc-head">
+      <h3 class="jsc-title">{title}</h3>
+      <div class="jsc-meta">
+        <svg {...icon}><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>
+        {pagesLabel}
+      </div>
+    </div>
+    <div class="jsc-group">
+      <button type="button" class="jsc-chip" aria-label="See all photos" data-sheet-open>
+        <svg {...icon}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>
+      </button>
+      <button type="button" class="jsc-chip" aria-label="Open this page's photo full size" data-jsc-open>
+        <svg {...icon}><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="jsc-stage" data-jsc-stage>
+    <div class="jsc-floor" aria-hidden="true"></div>
+    <div class="jsc-view">
+      <div class="jsc-scene">
+        {spreads.map((s, i) => (
+          <div class="jsc-item" data-i={i} data-no={s.no ?? s.prints?.[0]?.no} role="group" aria-roledescription="spread" aria-label={`${s.label ?? `Spread ${i + 1}`}, ${i + 1} of ${n}`} aria-hidden={i !== 0 ? 'true' : 'false'}>
+            {s.alt && <span class="jsc-sr">{s.alt}</span>}
+            {['l', 'r'].map((side) => (
+              <div class="jsc-page" data-side={side}>
+                <div class="jsc-sheet" style={s.paper ? `background:${s.paper}` : undefined}>
+                  {s.image && <img class="jsc-bg" src={s.image} alt="" draggable="false" decoding="async" loading="lazy" style={s.imagePosition ? `object-position:${s.imagePosition}` : undefined} />}
+                  {(s.prints || []).map((p) => (
+                    <figure class="jsc-print" data-tape={p.tape ? '' : undefined} data-no={p.no} style={`left:${p.x}%;top:${p.y}%;width:${p.w}%;transform:rotate(${p.rotate ?? 0}deg)`}>
+                      <img src={p.src} alt="" draggable="false" decoding="async" loading="lazy" />
+                      {p.caption && <figcaption>{p.caption}</figcaption>}
+                    </figure>
+                  ))}
+                  {(s.notes || []).map((t) => (
+                    <div class="jsc-note" data-style={t.style ?? 'card'} style={`left:${t.x}%;top:${t.y}%;width:${t.w}%;transform:rotate(${t.rotate ?? 0}deg)`}>
+                      {t.title && <b>{t.title}</b>}
+                      {t.body && <span>{t.body}</span>}
+                    </div>
+                  ))}
+                </div>
+                <div class="jsc-gutter"></div>
+                <div class="jsc-shade"></div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+    <ul role="list" class="jsc-grid" data-jsc-grid hidden>
+      {spreads.map((s, i) => (
+        <li>
+          <button type="button" data-jsc-go={i} aria-label={`Go to ${s.label ?? `spread ${i + 1}`}`}>
+            <span class="jsc-thumb" style={s.paper ? `background:${s.paper}` : undefined}>
+              {s.image ? <img src={s.image} alt="" loading="lazy" /> : (s.prints || []).slice(0, 2).map((p) => <img class="jsc-thumb__print" src={p.src} alt="" loading="lazy" />)}
+            </span>
+            <span class="jsc-thumb__label">{s.label ?? `Spread ${i + 1}`}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="jsc-bar">
+    <button type="button" class="jsc-btn" aria-label="Previous page" data-jsc-step="-1"><svg {...icon}><path d="M15 18l-6-6 6-6" /></svg></button>
+    <button type="button" class="jsc-btn" aria-label="Share this page" data-jsc-share><svg {...icon}><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" /></svg></button>
+    <button type="button" class="jsc-btn" aria-label="Open this page's photo full size" data-jsc-open><svg {...icon}><path d="M12 5v14M5 12h14" /></svg></button>
+    <button type="button" class="jsc-btn" aria-label="Next page" data-jsc-step="1"><svg {...icon}><path d="M9 18l6-6-6-6" /></svg></button>
+  </div>
+
+  <p class="jsc-sr" aria-live="polite" data-jsc-live></p>
+</div>
+
+<style>
+  .jsc-root{position:relative;width:100%;height:min(calc(100svh - 120px),860px);min-height:520px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;
+    background:radial-gradient(120% 80% at 50% 35%,#4a3a66 0%,#3a2d55 55%,#2a2140 100%);color:#f4f2ee;border-radius:var(--r-panel);
+    font-family:ui-rounded,'SF Pro Rounded',system-ui,-apple-system,'Segoe UI',sans-serif;outline:none;user-select:none;-webkit-user-select:none;container-type:inline-size}
+  .jsc-root:focus-visible{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+  .jsc-top{position:relative;padding:max(14px,1.6cqi) max(14px,1.8cqi) 0;display:flex;justify-content:space-between;align-items:flex-start;z-index:3}
+  .jsc-group{display:flex;gap:max(8px,.8cqi)}
+  .jsc-chip{display:grid;place-items:center;width:clamp(40px,3.4cqi,46px);height:clamp(40px,3.4cqi,46px);border-radius:50%;border:0;padding:0;cursor:pointer;color:#f4f2ee;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:background .2s}
+  .jsc-chip:hover{background:rgba(255,255,255,.16)}
+  .jsc-chip[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)}
+  .jsc-chip svg{width:46%;height:46%}
+  .jsc-head{position:absolute;left:50%;top:max(40px,4.4cqi);transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none}
+  .jsc-title{margin:0;font-family:'JSC Hand',cursive;font-weight:600;font-size:clamp(28px,3.4cqi,52px);letter-spacing:0;line-height:1.1;color:#f4f2ee}
+  .jsc-meta{display:inline-flex;align-items:center;gap:.45em;margin-top:.35em;font-size:clamp(12px,1cqi,14px);font-weight:600;opacity:.82}
+  .jsc-meta svg{width:1.15em;height:1.15em}
+  .jsc-stage{position:relative;margin-top:clamp(64px,7cqi,104px);touch-action:pan-y;cursor:grab}
+  .jsc-stage[data-drag]{cursor:grabbing}
+  .jsc-floor{position:absolute;left:50%;top:50%;width:calc(var(--jsc-w) * 1.55);height:calc(var(--jsc-h) * .62);transform:translate(-50%,calc(var(--jsc-h) * .2));background:#1b1530;opacity:.55;filter:blur(calc(var(--jsc-w) * .03));border-radius:calc(var(--jsc-w) * .04);pointer-events:none}
+  .jsc-view{position:absolute;inset:0;perspective:calc(var(--jsc-w) * 2.3);perspective-origin:50% 46%}
+  .jsc-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+  .jsc-item{position:absolute;left:0;top:0;transform-style:preserve-3d;visibility:hidden}
+  .jsc-page{position:absolute;top:calc(var(--jsc-h) * -.5);width:calc(var(--jsc-w) * .5);height:var(--jsc-h);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#efebe3;box-shadow:0 1px 0 rgba(255,255,255,.35) inset}
+  .jsc-page[data-side=l]{left:calc(var(--jsc-w) * -.5);transform-origin:100% 50%;border-radius:calc(var(--jsc-w) * .034) 0 0 calc(var(--jsc-w) * .034)}
+  .jsc-page[data-side=r]{left:0;transform-origin:0 50%;border-radius:0 calc(var(--jsc-w) * .034) calc(var(--jsc-w) * .034) 0}
+  .jsc-sheet{position:absolute;top:0;width:var(--jsc-w);height:var(--jsc-h);pointer-events:none}
+  .jsc-page[data-side=l]>.jsc-sheet{left:0}
+  .jsc-page[data-side=r]>.jsc-sheet{left:calc(var(--jsc-w) * -.5)}
+  .jsc-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block}
+  .jsc-gutter{position:absolute;inset:0}
+  .jsc-page[data-side=l] .jsc-gutter{background:linear-gradient(90deg,rgba(255,255,255,0) 82%,rgba(20,18,30,.08) 93%,rgba(20,18,30,.26))}
+  .jsc-page[data-side=r] .jsc-gutter{background:linear-gradient(270deg,rgba(255,255,255,0) 82%,rgba(20,18,30,.08) 93%,rgba(20,18,30,.26))}
+  .jsc-shade{position:absolute;inset:0;background:#141729;opacity:var(--jsc-s,0)}
+  .jsc-print{position:absolute;margin:0;background:#fbfaf6;padding:3.5% 3.5% 0;box-shadow:0 .4em 1em rgba(18,16,30,.28),0 .1em .2em rgba(18,16,30,.2);font-size:calc(var(--jsc-w) * .01)}
+  .jsc-print img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:4/5;object-fit:cover}
+  .jsc-print figcaption{font-family:'JSC Hand',cursive;font-weight:600;color:#2a2c3e;text-align:center;font-size:calc(var(--jsc-w) * .024);line-height:1;padding:.32em 0 .4em}
+  .jsc-print[data-tape]{padding:0;background:none}
+  .jsc-print[data-tape]::before{content:'';position:absolute;left:50%;top:-6%;width:46%;height:11%;transform:translateX(-50%) rotate(-3deg);background:rgba(236,226,196,.78);box-shadow:0 1px 2px rgba(0,0,0,.12);z-index:1}
+  .jsc-print[data-tape] figcaption{position:absolute;left:0;right:0;bottom:-1.1em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+  .jsc-note{position:absolute;font-family:'JSC Hand',cursive;font-weight:600;line-height:1.02;color:#272a3f}
+  .jsc-note[data-style=card]{background:#f6f1e6;padding:.7em .85em .8em;box-shadow:0 .3em .9em rgba(18,16,30,.25);clip-path:polygon(0 3%,7% 0,18% 2%,31% 0,46% 2%,60% 0,74% 2%,88% 0,100% 2%,99% 100%,84% 98%,69% 100%,52% 98%,37% 100%,21% 98%,6% 100%,1% 97%)}
+  .jsc-note[data-style=ink]{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45),0 0 12px rgba(0,0,0,.25)}
+  .jsc-note b{display:block;font-weight:600;font-size:calc(var(--jsc-w) * .048);margin-bottom:.12em}
+  .jsc-note span{display:block;font-size:calc(var(--jsc-w) * .028)}
+  .jsc-bar{display:flex;justify-content:center;gap:clamp(12px,1.4cqi,20px);padding:clamp(14px,1.8cqi,28px) 0 clamp(22px,3cqi,44px);position:relative;z-index:2}
+  .jsc-btn{display:grid;place-items:center;width:clamp(44px,3.6cqi,52px);height:clamp(44px,3.6cqi,52px);border-radius:50%;border:0;padding:0;cursor:pointer;color:#2a2140;background:#fff;box-shadow:0 4px 14px rgba(10,12,28,.28);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+  .jsc-btn:hover{transform:translateY(-2px)}
+  .jsc-btn:active{transform:scale(.94)}
+  .jsc-btn svg{width:44%;height:44%}
+  .jsc-chip:focus-visible,.jsc-btn:focus-visible,.jsc-grid button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .jsc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  /* Grid view: every spread as a thumbnail */
+  .jsc-grid{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px;align-content:start;padding:8px clamp(14px,3cqi,48px) 16px;overflow:auto;background:inherit;cursor:auto}
+  .jsc-grid[hidden]{display:none}
+  .jsc-grid button{display:flex;flex-direction:column;gap:8px;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:left;font:inherit}
+  .jsc-thumb{position:relative;display:flex;align-items:center;justify-content:center;gap:6%;aspect-ratio:5/4;border-radius:10px;overflow:hidden;background:#efebe3;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+  .jsc-thumb::after{content:'';position:absolute;inset:0 calc(50% - 1px);background:rgba(20,18,30,.25)}
+  .jsc-thumb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .jsc-thumb .jsc-thumb__print{position:static;width:36%;height:auto;aspect-ratio:4/5;border:4px solid #fbfaf6}
+  .jsc-thumb__label{font-family:'JSC Hand',cursive;font-size:1.375rem}
+  .jsc-grid button:hover .jsc-thumb{outline:2px solid rgba(255,255,255,.7)}
+  @media (prefers-reduced-motion:reduce){.jsc-btn,.jsc-chip{transition:none}}
+</style>
+
+<script>
+  // Page maths from the supplied component (pose, settle, duration, easing)
+  const OPEN = 5, SIDE = 80, FOLD = 174;
+  const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
+  const spreadAspect = (sw: number, sh: number) => (sw < 640 && sh > sw ? 0.86 : 1.25);
+  const spreadWidth = (sw: number, sh: number) => {
+    if (sw <= 0 || sh <= 0) return 0;
+    const narrow = sw < 640;
+    return Math.round(Math.min(sw * (narrow ? 0.84 : 0.54), sh * 0.9 * spreadAspect(sw, sh), 980));
+  };
+  const poseFor = (p: number, w: number) => {
+    const d = Math.abs(p), a = d < 1 ? d : 1, s = p < 0 ? -1 : 1, out = d > 1 ? d - 1 : 0;
+    const x = s * (a * (w * 0.5 + w * 0.03) + out * w * 0.055);
+    const z = -(a * w * 0.42 + out * w * 0.06);
+    const fold = a * a;
+    const left = p > 0 ? OPEN + (FOLD - OPEN) * fold : OPEN + (SIDE - OPEN) * a;
+    const right = p < 0 ? -(OPEN + (FOLD - OPEN) * fold) : -(OPEN + (SIDE - OPEN) * a);
+    const shade = (deg: number) => clamp((Math.abs(deg) - OPEN) / 95, 0, 0.62);
+    return { x, z, left, right, shadeLeft: shade(left), shadeRight: shade(right), opacity: clamp(7.2 - d, 0, 1), hidden: d > 7.2 };
+  };
+  const settle = (pos: number, v: number, n: number) => clamp(Math.round(pos + clamp(v * 0.18, -1.5, 1.5)), 0, Math.max(0, n - 1));
+  const durationFor = (steps: number) => (steps <= 0 ? 0 : Math.round(560 * Math.sqrt(Math.min(steps, 12))));
+  const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+
+  document.querySelectorAll<HTMLElement>('[data-jsc]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('[data-jsc-stage]')!;
+    const items = [...root.querySelectorAll<HTMLElement>('.jsc-item')];
+    const pages = items.map((it) => [...it.querySelectorAll<HTMLElement>('.jsc-page')]);
+    const grid = root.querySelector<HTMLElement>('[data-jsc-grid]')!;
+    const live = root.querySelector<HTMLElement>('[data-jsc-live]')!;
+    const n = items.length;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let width = 0, pos = 0, target = 0, raf = 0, touched = false;
+    let tween: null | { from: number; to: number; t0: number; dur: number; ease: (t: number) => number } = null;
+    let drag: null | { id: number; x: number; from: number; lastX: number; lastT: number; v: number; moved: boolean } = null;
+
+    const paint = () => {
+      if (!width) return;
+      items.forEach((el, i) => {
+        const q = poseFor(i - pos, width);
+        if (q.hidden) { el.style.visibility = 'hidden'; return; }
+        el.style.visibility = 'visible';
+        el.style.opacity = String(q.opacity);
+        el.style.transform = `translate3d(${q.x.toFixed(2)}px,0,${q.z.toFixed(2)}px)`;
+        const [l, r] = pages[i];
+        l.style.transform = `rotateY(${q.left.toFixed(2)}deg)`; l.style.setProperty('--jsc-s', q.shadeLeft.toFixed(3));
+        r.style.transform = `rotateY(${q.right.toFixed(2)}deg)`; r.style.setProperty('--jsc-s', q.shadeRight.toFixed(3));
+      });
+    };
+    const frame = (t: number) => {
+      raf = 0;
+      if (tween) {
+        const k = tween.dur > 0 ? clamp((t - tween.t0) / tween.dur, 0, 1) : 1;
+        pos = tween.from + (tween.to - tween.from) * tween.ease(k);
+        if (k >= 1) tween = null;
+      }
+      paint();
+      if (tween) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    const announce = () => {
+      items.forEach((el, i) => el.setAttribute('aria-hidden', String(i !== target)));
+      live.textContent = items[target]?.getAttribute('aria-label') || '';
+    };
+    const go = (to: number, ease = easeInOut) => {
+      const next = clamp(to, 0, Math.max(0, n - 1));
+      if (next !== target) { target = next; announce(); }
+      tween = { from: pos, to: next, t0: performance.now(), dur: reduced.matches ? 0 : durationFor(Math.abs(next - pos)), ease };
+      kick();
+    };
+    const stop = () => { touched = true; };
+
+    // Measure once per resize; the frame loop only reads the cached width
+    new ResizeObserver(([entry]) => {
+      const { width: sw, height: sh } = entry.contentRect;
+      width = spreadWidth(sw, sh);
+      root.style.setProperty('--jsc-w', `${width}px`);
+      root.style.setProperty('--jsc-h', `${Math.round(width / spreadAspect(sw, sh))}px`);
+      paint();
+    }).observe(stage);
+
+    // Turns pages by itself until someone touches it; pauses off-screen and in a hidden tab
+    const every = Number(root.dataset.autoplay) || 0;
+    let visible = false;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(root);
+    if (every && n > 1) setInterval(() => {
+      if (touched || reduced.matches || !visible || document.hidden || drag || !grid.hidden) return;
+      go(target >= n - 1 ? 0 : target + 1);
+    }, every);
+
+    // Viewer: open the current page's photo with the Pictures page viewer
+    const openPhoto = (i = target) => {
+      const no = items[i]?.dataset.no;
+      if (!no) return;
+      document.querySelector<HTMLElement>(`[data-view="${no}"]`)?.click();
+    };
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !grid.hidden || n < 1) return;
+      stop(); tween = null;
+      drag = { id: e.pointerId, x: e.clientX, from: pos, lastX: e.clientX, lastT: e.timeStamp, v: 0, moved: false };
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!drag || drag.id !== e.pointerId || !width) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; stage.setAttribute('data-drag', ''); stage.setPointerCapture(e.pointerId); }
+      if (!drag.moved) return;
+      const dt = Math.max(1, e.timeStamp - drag.lastT);
+      drag.v = drag.v * 0.6 + (-(e.clientX - drag.lastX) / (width * 0.42) / (dt / 1000)) * 0.4;
+      drag.lastX = e.clientX; drag.lastT = e.timeStamp;
+      pos = clamp(drag.from - dx / (width * 0.42), -0.3, n - 0.7);
+      kick();
+    });
+    const up = (e: PointerEvent) => {
+      const d = drag;
+      if (!d || d.id !== e.pointerId) return;
+      drag = null; stage.removeAttribute('data-drag');
+      if (d.moved) { go(settle(pos, d.v, n), easeOut); return; }
+      const hit = (e.target as HTMLElement).closest<HTMLElement>('[data-i]');
+      const i = hit ? Number(hit.dataset.i) : target;
+      if (i === target && hit && e.type === 'pointerup') openPhoto(i); else go(i);
+    };
+    stage.addEventListener('pointerup', up);
+    stage.addEventListener('pointercancel', up);
+
+    root.addEventListener('keydown', (e) => {
+      const map: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 };
+      if (e.target !== root) return;
+      if (e.key in map) go(target + map[e.key]);
+      else if (e.key === 'Home') go(0);
+      else if (e.key === 'End') go(n - 1);
+      else if (e.key === 'Enter') openPhoto();
+      else return;
+      e.preventDefault(); stop();
+    });
+
+    // Trackpads swipe sideways; a vertical wheel is left to scroll the page
+    const wheel = { acc: 0, at: 0 };
+    stage.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      wheel.acc += e.deltaX;
+      if (Math.abs(wheel.acc) < 40 || e.timeStamp - wheel.at < 320) return;
+      touched = true; wheel.at = e.timeStamp;
+      go(target + (wheel.acc > 0 ? 1 : -1));
+      wheel.acc = 0;
+    }, { passive: true });
+
+    // Buttons
+    root.querySelectorAll<HTMLElement>('[data-jsc-step]').forEach((b) => b.addEventListener('click', () => { stop(); go(target + Number(b.dataset.jscStep)); }));
+    root.querySelectorAll<HTMLElement>('[data-jsc-open]').forEach((b) => b.addEventListener('click', () => { stop(); openPhoto(); }));
+    root.querySelector<HTMLElement>('[data-jsc-share]')?.addEventListener('click', async () => {
+      stop();
+      const url = location.href.split('#')[0] + '#' + (root.closest('section')?.id || '');
+      const title = items[target]?.getAttribute('aria-label') || document.title;
+      try {
+        if (navigator.share) await navigator.share({ title, url });
+        else { await navigator.clipboard.writeText(url); live.textContent = 'Link copied'; }
+      } catch {}
+    });
+    const views = root.querySelectorAll<HTMLElement>('[data-jsc-view]');
+    const setView = (v: string) => {
+      grid.hidden = v !== 'grid';
+      views.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.jscView === v)));
+    };
+    views.forEach((b) => b.addEventListener('click', () => { stop(); setView(b.dataset.jscView!); }));
+    root.querySelectorAll<HTMLElement>('[data-jsc-go]').forEach((b) => b.addEventListener('click', () => {
+      setView('book'); go(Number(b.dataset.jscGo)); root.focus({ preventScroll: true });
+    }));
+
+    announce();
+    paint();
+  });
+</script>

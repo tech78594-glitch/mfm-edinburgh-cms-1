@@ -1,5 +1,5 @@
 {
-  "_help": "Pictures page (scrapbook lookbook with parallax). Easiest to edit in the admin page (/admin/ → Pictures page). 'opening' holds up to six photos in the opening stack. Each chapter has a title, a spread-letter 'word', a parallax 'style' (window, horizontal, stack, columns, crossfade or split), a handwritten 'tag', a short 'text' and its photos: the first is the full-screen feature, the rest form the parallax collage. Chapters can be switched off ('show': false) or shown only between 'from' and 'until' dates (YYYY-MM-DD) for seasonal pictures. Upload photos at any size: web copies and sizes are made automatically when the site builds. Every photo should appear only once.",
+  "_help": "Pictures page (scrapbook lookbook with parallax). Easiest to edit in the admin page (/admin/ → Pictures page). 'opening' holds up to six photos in the opening stack. Each chapter has a title, a spread-letter 'word', a parallax 'style' (window, horizontal, stack, columns, crossfade, split or journal), a handwritten 'tag', a short 'text' and its photos: the first is the full-screen feature, the rest form the parallax collage. Chapters can be switched off ('show': false) or shown only between 'from' and 'until' dates (YYYY-MM-DD) for seasonal pictures. Upload photos at any size: web copies and sizes are made automatically when the site builds. Every photo should appear only once.",
   "opening": [
     {
       "image": "/images/pictures/youth-singers.jpg",
@@ -149,7 +149,7 @@
         }
       ],
       "word": "WORD",
-      "style": "stack"
+      "style": "journal"
     },
     {
       "id": "prayer",

@@ -1,5 +1,5 @@
 {
-  "_help": "Gallery albums. Put photos in public/images/gallery/ (or use any image path) and list them here. Always write 'alt' describing the photo.",
+  "_help": "Gallery albums. Put photos in public/images/gallery/ (or use any image path) and list them here. Always write 'alt' describing the photo. 'slider' holds the 10 photos in the sliding strip at the top of the Gallery page, and 'feature' the photo that grows from a circle to full screen. Photos used there are not repeated further down the page.",
   "albums": [
     {
       "title": "Our pastors",
@@ -73,5 +73,52 @@
         }
       ]
     }
-  ]
+  ],
+  "slider": [
+    {
+      "src": "/images/pictures/praise-leader.jpg",
+      "alt": "A praise leader calls the congregation to rejoice."
+    },
+    {
+      "src": "/images/pictures/praise-team-joyful-noise.jpg",
+      "alt": "The praise team ministers in front of the Joyful Noise flower wall."
+    },
+    {
+      "src": "/images/pictures/choir-ministration.jpg",
+      "alt": "The choir ministers in song while a minister leads from the lectern."
+    },
+    {
+      "src": "/images/pictures/worship-leader.jpg",
+      "alt": "A worship leader sings with eyes closed beneath the purple drapes."
+    },
+    {
+      "src": "/images/pictures/congregation-rejoicing.jpg",
+      "alt": "Members on their feet, singing and clapping in praise."
+    },
+    {
+      "src": "/images/pictures/preaching-with-fire.jpg",
+      "alt": "Our Regional Overseer brings the word with passion from the pulpit."
+    },
+    {
+      "src": "/images/pictures/standing-in-prayer.jpg",
+      "alt": "Members pray with Matthew 21:22 on the screen."
+    },
+    {
+      "src": "/images/pictures/joyful-song.jpg",
+      "alt": "A minister of song worships in front of the “Joyful” floral display."
+    },
+    {
+      "src": "/images/pictures/testimony-time.jpg",
+      "alt": "A sister shares what God has done, with a minister beside her."
+    },
+    {
+      "src": "/images/pictures/standing-together.jpg",
+      "alt": "Guests and members stand side by side in prayer."
+    }
+  ],
+  "feature": {
+    "src": "/images/pictures/joyful-noise-concert.jpg",
+    "alt": "The choir leads the church in “Yahweh, the mighty God” at the Joyful Noise concert.",
+    "caption": "Welcome home"
+  }
 }

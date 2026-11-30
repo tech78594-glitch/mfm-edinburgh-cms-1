@@ -2,7 +2,7 @@
 // editors only have to add photos, titles and captions. Used by the Pictures, Gallery and Home pages.
 import { img, inSeason, slugify } from './images.js';
 
-export const STYLES = ['window', 'horizontal', 'stack', 'columns', 'crossfade', 'split'];
+export const STYLES = ['window', 'horizontal', 'stack', 'columns', 'crossfade', 'split', 'journal'];
 const COLOURS = ['#891CB5', '#C8005F', '#570B75', '#B5321F', '#9C6A1E', '#2E6B8F'];
 
 /** One photo: either an uploaded "image" (any size) or an older "file" name in /images/pictures/ */
@@ -47,4 +47,41 @@ export function picturesData(data) {
       };
     });
   return { opening, chapters };
+}
+
+/**
+ * Journal spreads for a chapter with the "journal" style: an open book of double pages.
+ * Photos alternate between a full-bleed spread (one photo across both pages) and a spread of two pinned
+ * polaroids, with handwritten notes from the titles and captions. Every photo is used once.
+ */
+export function journalSpreads(c) {
+  const out = [];
+  const items = c.items;
+  const PAPER = ['#efe7da', '#ece6f1', '#f1e9df'];
+  let i = 0, k = 0;
+  while (i < items.length) {
+    const left = items.length - i;
+    if (k % 2 === 0 || left === 1) {
+      const p = items[i++];
+      const first = out.length === 0;
+      out.push({
+        label: p.title, alt: p.caption, image: p.lg, no: p.no,
+        notes: [first
+          ? { x: 6, y: 8, w: 38, rotate: -3, style: 'card', title: c.title, body: c.tag || p.caption }
+          : { x: 56, y: 66, w: 38, rotate: 2, style: 'ink', title: p.title, body: p.caption }],
+      });
+    } else {
+      const [a, b] = [items[i++], items[i++]];
+      out.push({
+        label: `${a.title} & ${b.title}`, alt: `${a.caption} ${b.caption}`, paper: PAPER[k % PAPER.length], no: a.no,
+        prints: [
+          { src: a.sm, x: 7, y: 11, w: 31, rotate: -4, caption: a.title, no: a.no },
+          { src: b.sm, x: 58, y: 16, w: 31, rotate: 3, caption: b.title, tape: true, no: b.no },
+        ],
+        notes: [{ x: 33, y: 64, w: 30, rotate: -2, style: 'card', title: a.title, body: a.caption }],
+      });
+    }
+    k++;
+  }
+  return out;
 }

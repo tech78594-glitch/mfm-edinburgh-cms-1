@@ -30,6 +30,15 @@ Every save is kept in the history on GitHub, so any change can be undone.
 - **Seasonal content:** slides, chapters and posts with "Show from" or "Show until" dates switch on and off by themselves. The site rebuilds every morning.
 - **Monthly testimonies:** the Testimonies page leads with the current month's testimonies, and earlier months move into "Earlier testimonies". You can add next month's testimonies early; they appear when the month starts.
 
+## Other languages
+
+The globe button in the header (or "Language" in the menu on small phones) lets visitors read the site in about 50 languages. These include Scottish Gaelic, Polish, Romanian, French, Spanish, Arabic, Yoruba, Igbo, Hausa, Twi and Swahili. Google Translate translates each page automatically, and the visitor's choice is remembered until they press "Show original".
+
+- Nothing from Google loads for visitors who stay in English.
+- Machine translation can get Bible verses, names and church terms wrong. The English pages remain the official version.
+- To change the list of languages, edit `src/data/languages.json`.
+- Text marked `translate="no"` (the church name, addresses, phone numbers and emails) is never translated.
+
 ## Good practice
 
 - **Photos:** use JPG or PNG. iPhone HEIC photos don't work: set the iPhone camera to "Most Compatible", or send yourself the photo by email first, which converts it to JPG.

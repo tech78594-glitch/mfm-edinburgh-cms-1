@@ -3,6 +3,7 @@ import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Announcement from '../components/Announcement.astro';
+import LanguagePicker from '../components/LanguagePicker.astro';
 import site from '../data/site.json';
 
 const {
@@ -46,5 +47,6 @@ const ogImage = new URL(image, site.url);
   <Header />
   <main id="main"><slot /></main>
   <Footer />
+  <LanguagePicker />
 </body>
 </html>

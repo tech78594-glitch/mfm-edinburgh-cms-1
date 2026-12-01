@@ -41,7 +41,7 @@ const phone = site.phones[0];
   <div class="site-header__bar container">
     <a class="brand" href="/">
       <span class="brand__badge"><img src="/images/mfm-logo.png" alt="" width="44" height="44" /></span>
-      <span class="brand__name">MFM Edinburgh</span>
+      <span class="brand__name" translate="no">MFM Edinburgh</span>
     </a>
 
     <nav class="main-nav" aria-label="Main">
@@ -53,6 +53,10 @@ const phone = site.phones[0];
     </nav>
 
     <div class="site-header__actions">
+      <button class="lang-btn" type="button" aria-haspopup="dialog" aria-label="Language: English. Change language" translate="no" data-lang-open>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span class="lang-btn__code" data-lang-code>EN</span>
+      </button>
       <a class="btn-contact" href="/contact/" aria-current={isCurrent('/contact/') ? 'page' : undefined}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
         <span class="btn-contact__label">Contact Us</span>
@@ -82,11 +86,15 @@ const phone = site.phones[0];
       </ul>
     </nav>
     <div class="site-menu__foot">
+      <button class="lang-menu-btn" type="button" aria-haspopup="dialog" translate="no" data-lang-open>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span>Language: <b data-lang-current>English</b></span>
+      </button>
       <a class="btn-contact btn-contact--block" href={tel(phone)}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
         Call {phone}
       </a>
-      <p>{site.address.line1}<br />{site.address.line2} {site.address.postcode}</p>
+      <p translate="no">{site.address.line1}<br />{site.address.line2} {site.address.postcode}</p>
     </div>
   </div>
 </div>
@@ -136,6 +144,20 @@ const phone = site.phones[0];
   }
   .btn-contact:hover { background: #CFA24E; }
   .btn-contact:active { transform: translateY(1px); }
+  /* Language button (globe + current language code) */
+  .lang-btn {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 12px; border-radius: var(--r-pill);
+    border: 1.5px solid rgba(255, 255, 255, .45); background: none; color: var(--white); font: inherit; font-weight: 700; font-size: .9375rem; cursor: pointer;
+    transition: background-color .15s ease;
+  }
+  .lang-btn:hover { background: rgba(255, 255, 255, .14); }
+  .lang-btn:focus-visible, .lang-menu-btn:focus-visible { outline: 3px solid var(--fire-yellow); outline-offset: 2px; }
+  @media (max-width: 479px) { .lang-btn { display: none; } }
+  .lang-menu-btn {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 0 18px; border-radius: var(--r-pill);
+    border: 1.5px solid rgba(255, 255, 255, .45); background: none; color: var(--white); font: inherit; font-size: 1.0625rem; cursor: pointer; text-align: left;
+  }
+  .lang-menu-btn:hover { background: rgba(255, 255, 255, .12); }
   .menu-btn {
     width: 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center;
     border: 0; border-radius: 12px; background: transparent; color: var(--white); cursor: pointer;

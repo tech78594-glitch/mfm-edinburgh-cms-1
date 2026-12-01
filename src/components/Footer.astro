@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
           <span class="site-footer__badge"><img src="/images/mfm-logo.png" alt="" width="44" height="44" loading="lazy" /></span>
           <span>MFM Edinburgh</span>
         </a>
-        <address>{a.line1}<br />{a.line2} {a.postcode}</address>
+        <address translate="no">{a.line1}<br />{a.line2} {a.postcode}</address>
       </div>
       <nav aria-labelledby="f-church">
         <h2 id="f-church">Church</h2>
@@ -41,8 +41,8 @@ const year = new Date().getFullYear();
       <div>
         <h2>Contact</h2>
         <ul role="list">
-          {site.phones.map((p) => <li><a href={tel(p)}>{p}</a></li>)}
-          <li><a href={`mailto:${site.emails[0]}`}>{site.emails[0]}</a></li>
+          {site.phones.map((p) => <li><a href={tel(p)} translate="no">{p}</a></li>)}
+          <li><a href={`mailto:${site.emails[0]}`} translate="no">{site.emails[0]}</a></li>
           <li><a class="site-footer__yt" href={videos.channels.edinburgh.url} rel="noopener"><Icon name="youtube" size={20} /> {videos.channels.edinburgh.handle}</a></li>
         </ul>
       </div>

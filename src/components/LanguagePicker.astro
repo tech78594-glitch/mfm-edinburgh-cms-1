@@ -1,0 +1,223 @@
+---
+// Language picker: a searchable list of languages from src/data/languages.json.
+// Pages are translated automatically by Google Translate, but only after a visitor picks a language:
+// nothing from Google loads for anyone reading in English. The choice is remembered (Google's own
+// "googtrans" cookie) so every page opens in that language until "Show original" is pressed.
+// Names, addresses and anything marked translate="no" (or class "notranslate") are left as they are.
+import languages from '../data/languages.json';
+const groups = languages.groups;
+const all = groups.flatMap((g) => g.languages);
+const meta = Object.fromEntries(all.map((l) => [l.code, { name: l.name, native: l.native, rtl: !!l.rtl }]));
+const globe = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>';
+---
+<dialog class="lang-dlg notranslate" translate="no" aria-labelledby="lang-title" data-lang-dialog data-langs={JSON.stringify(meta)}>
+  <div class="lang-dlg__head">
+    <h2 class="lang-dlg__title" id="lang-title">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={globe} />
+      Choose a language
+    </h2>
+    <button type="button" class="lang-dlg__close" aria-label="Close" data-lang-close>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <p class="lang-dlg__note">Pages are translated automatically by Google Translate, so some words may not be exact. When you choose a language, the page’s text is sent to Google to be translated.</p>
+  <label class="lang-search">
+    <span class="visually-hidden">Search languages</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+    <input type="search" placeholder="Search languages" autocomplete="off" data-lang-search />
+  </label>
+  <div class="lang-list" data-lang-list>
+    <button type="button" class="lang-opt lang-opt--en" data-lang="en" lang="en" data-search="english original">
+      <span class="lang-opt__native">English</span><span class="lang-opt__name">Original</span>
+    </button>
+    {groups.map((g) => (
+      <section class="lang-group" data-lang-group>
+        <h3 class="lang-group__title">{g.title}</h3>
+        <ul role="list">
+          {g.languages.map((l) => (
+            <li>
+              <button type="button" class="lang-opt" data-lang={l.code} lang={l.code} dir={l.rtl ? 'rtl' : undefined} data-search={`${l.name} ${l.native} ${l.code}`.toLowerCase()}>
+                <span class="lang-opt__native">{l.native}</span><span class="lang-opt__name" lang="en" dir="ltr">{l.name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="lang-empty" hidden data-lang-empty>No language matches that search.</p>
+  </div>
+  <p class="lang-fail" hidden data-lang-fail>
+    The translation couldn’t load here. <a data-lang-fail-link target="_blank" rel="noopener">Open this page in Google Translate<span class="visually-hidden"> (opens in a new tab)</span></a>
+  </p>
+</dialog>
+
+<div class="lang-bar notranslate" translate="no" role="status" hidden data-lang-bar>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={globe} />
+  <span>Translated by Google into <b data-lang-bar-name></b></span>
+  <button type="button" data-lang="en">Show original</button>
+  <button type="button" data-lang-open>Change</button>
+</div>
+<div id="gt-element" hidden></div>
+
+<style>
+  .lang-dlg { width: min(720px, calc(100vw - 24px)); max-height: min(86vh, 860px); padding: 0; border: 0; border-radius: 24px; background: var(--white); color: var(--ink); box-shadow: 0 30px 80px rgba(20, 6, 30, .45); overflow: hidden; }
+  .lang-dlg[open] { display: flex; flex-direction: column; }
+  .lang-dlg::backdrop { background: rgba(20, 10, 28, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .lang-dlg__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 20px 4px 28px; }
+  .lang-dlg__title { display: flex; align-items: center; gap: 12px; margin: 0; font-family: var(--font-serif); font-size: 1.75rem; color: var(--plum); }
+  .lang-dlg__close { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--lilac, #F7F0FA); color: var(--plum); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .lang-dlg__close:hover { background: var(--plum); color: var(--white); }
+  .lang-dlg__note { margin: 4px 28px 14px; font-size: .9375rem; color: var(--slate); }
+  .lang-search { position: relative; display: flex; align-items: center; margin: 0 28px 12px; }
+  .lang-search svg { position: absolute; left: 16px; color: var(--slate); pointer-events: none; }
+  .lang-search input { width: 100%; min-height: 50px; padding: 0 16px 0 46px; border: 1.5px solid var(--line); border-radius: var(--r-pill); font: inherit; font-size: 1.0625rem; color: var(--ink); background: var(--white); }
+  .lang-search input:focus-visible { outline: 3px solid var(--purple); outline-offset: 1px; border-color: var(--purple); }
+  .lang-list { overflow: auto; padding: 6px 28px 28px; display: flex; flex-direction: column; gap: 18px; overscroll-behavior: contain; }
+  .lang-group__title { margin: 0 0 8px; font-size: .8125rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--purple); }
+  .lang-group ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .lang-opt { width: 100%; min-height: 56px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--white); color: var(--ink); font: inherit; text-align: start; cursor: pointer; transition: border-color .15s, background-color .15s; }
+  .lang-opt:hover { border-color: var(--purple); background: #FBF6FD; }
+  .lang-opt:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+  .lang-opt[aria-current="true"] { border-color: var(--plum); background: var(--plum); color: var(--white); }
+  .lang-opt[aria-current="true"] .lang-opt__name { color: #E8D6F1; }
+  .lang-opt__native { font-weight: 700; font-size: 1.0625rem; line-height: 1.2; }
+  .lang-opt__name { font-size: .875rem; color: var(--slate); }
+  .lang-opt--en { flex-direction: row; align-items: center; justify-content: space-between; }
+  .lang-empty, .lang-fail { margin: 0; color: var(--slate); }
+  .lang-fail { margin: 0 28px 20px; padding: 12px 16px; border-radius: 12px; background: #FFF4E0; color: var(--ink); }
+  .lang-fail a { color: var(--plum); font-weight: 700; }
+
+  @media (max-width: 560px) {
+    .lang-dlg { border-radius: 20px; max-height: 90vh; }
+    .lang-dlg__head { padding: 14px 12px 0 18px; }
+    .lang-dlg__title { font-size: 1.25rem; gap: 8px; white-space: nowrap; }
+    .lang-dlg__note { margin: 4px 18px 10px; font-size: .875rem; }
+    .lang-search { margin: 0 18px 10px; }
+    .lang-list { padding: 4px 18px 20px; gap: 14px; }
+    .lang-group ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lang-opt { min-height: 52px; padding: 6px 10px; }
+    .lang-opt__native { font-size: 1rem; }
+  }
+  .lang-bar { position: fixed; left: 16px; bottom: 16px; z-index: 45; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; max-width: calc(100vw - 32px); padding: 10px 12px 10px 16px; border-radius: 18px; background: var(--ink); color: var(--white); font-size: .9375rem; box-shadow: 0 12px 30px rgba(0, 0, 0, .3); }
+  .lang-bar[hidden] { display: none; }
+  .lang-bar button { min-height: 36px; padding: 0 14px; border-radius: var(--r-pill); border: 1.5px solid rgba(255, 255, 255, .6); background: none; color: var(--white); font: inherit; font-weight: 700; cursor: pointer; }
+  .lang-bar button:hover { background: var(--white); color: var(--ink); }
+
+  /* Hide Google Translate's own toolbar, tooltips and highlighting; keep the page where it was */
+  :global(.skiptranslate > iframe), :global(iframe.skiptranslate), :global(.goog-te-banner-frame), :global(#goog-gt-tt), :global(.goog-te-balloon-frame), :global(.VIpgJd-ZVi9od-ORHb-OEVmcd), :global(.VIpgJd-ZVi9od-aZ2wEe-wOHMyf), :global(.VIpgJd-yAWNEb-L7lbkb) { display: none !important; }
+  :global(body) { top: 0 !important; }
+  :global(.goog-text-highlight), :global(font[style]) { background: none !important; box-shadow: none !important; }
+  :global(#gt-element) { display: none; }
+</style>
+
+<script>
+  type Lang = { name: string; native: string; rtl: boolean };
+  const dlg = document.querySelector<HTMLDialogElement>('[data-lang-dialog]');
+  if (dlg) {
+    const langs: Record<string, Lang> = JSON.parse(dlg.dataset.langs || '{}');
+    const codes = Object.keys(langs);
+    const bar = document.querySelector<HTMLElement>('[data-lang-bar]')!;
+    const search = dlg.querySelector<HTMLInputElement>('[data-lang-search]')!;
+    let opener: HTMLElement | null = null;
+
+    const current = () => {
+      const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/;]+\/([^;]+)/);
+      const c = m ? decodeURIComponent(m[1]) : 'en';
+      return langs[c] ? c : 'en';
+    };
+    // Google reads the "googtrans" cookie; set it for this host (and its parent domain where allowed)
+    const hosts = () => {
+      const h = location.hostname, parts = h.split('.');
+      return ['', h, parts.length > 2 ? '.' + parts.slice(-2).join('.') : '.' + h];
+    };
+    const setLang = (code: string) => {
+      const expire = code === 'en' ? ';expires=Thu, 01 Jan 1970 00:00:00 GMT' : ';max-age=31536000';
+      hosts().forEach((d) => { document.cookie = `googtrans=${code === 'en' ? '' : `/en/${code}`};path=/${d ? `;domain=${d}` : ''}${expire};SameSite=Lax`; });
+    };
+
+    let loading = false;
+    const loadGoogle = (code: string) => {
+      if (loading) return;
+      loading = true;
+      (window as any).mfmTranslateInit = () => {
+        const g = (window as any).google;
+        new g.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false, includedLanguages: codes.join(',') }, 'gt-element');
+      };
+      const s = document.createElement('script');
+      s.src = 'https://translate.google.com/translate_a/element.js?cb=mfmTranslateInit';
+      s.async = true;
+      s.onerror = () => fail(code);
+      document.head.append(s);
+    };
+    const fail = (code: string) => {
+      const p = dlg.querySelector<HTMLElement>('[data-lang-fail]')!;
+      p.querySelector<HTMLAnchorElement>('[data-lang-fail-link]')!.href = `https://translate.google.com/translate?sl=en&tl=${encodeURIComponent(code)}&u=${encodeURIComponent(location.href)}`;
+      p.hidden = false;
+      if (!dlg.open) dlg.showModal();
+    };
+
+    const paint = (code: string) => {
+      const l = langs[code];
+      document.querySelectorAll<HTMLElement>('[data-lang-code]').forEach((el) => { el.textContent = code === 'en' ? 'EN' : code.split('-')[0].toUpperCase(); });
+      document.querySelectorAll<HTMLElement>('[data-lang-current]').forEach((el) => { el.textContent = l ? l.native : 'English'; });
+      document.querySelectorAll<HTMLElement>('[data-lang-open]').forEach((el) => { if (el.closest('[data-lang-bar]')) return; el.setAttribute('aria-label', `Language: ${l ? `${l.native} (${l.name})` : 'English'}. Change language`); });
+      dlg.querySelectorAll<HTMLElement>('[data-lang]').forEach((b) => b.setAttribute('aria-current', String(b.dataset.lang === code)));
+      bar.hidden = code === 'en';
+      if (l) bar.querySelector('[data-lang-bar-name]')!.textContent = l.native;
+    };
+
+    const choose = (code: string) => {
+      const was = current();
+      dlg.close();
+      if (code === was) return;
+      setLang(code);
+      // Back to English, or from one translation to another: reload so the page starts clean
+      if (code === 'en' || was !== 'en' || loading) { location.reload(); return; }
+      paint(code);
+      loadGoogle(code);
+    };
+
+    document.addEventListener('click', (e) => {
+      const t = e.target as Element;
+      const open = t.closest<HTMLElement>('[data-lang-open]');
+      if (open) {
+        opener = open;
+        document.querySelector<HTMLElement>('[data-menu] [data-menu-close]')?.click(); // close the menu panel if open
+        search.value = ''; filter('');
+        dlg.showModal();
+        dlg.querySelector<HTMLElement>('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+      const pick = t.closest<HTMLElement>('[data-lang]');
+      if (pick) { choose(pick.dataset.lang!); return; }
+      if (t.closest('[data-lang-close]') || t === dlg) dlg.close();
+    });
+    dlg.addEventListener('close', () => opener?.focus());
+
+    const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
+    const filter = (q: string) => {
+      const n = norm(q.trim());
+      let any = false;
+      dlg.querySelectorAll<HTMLElement>('[data-lang-group]').forEach((g) => {
+        let shown = 0;
+        g.querySelectorAll<HTMLElement>('li').forEach((li) => {
+          const b = li.querySelector<HTMLElement>('[data-search]')!;
+          const ok = !n || norm(b.dataset.search!).includes(n);
+          li.hidden = !ok; if (ok) shown++;
+        });
+        g.hidden = !shown; if (shown) any = true;
+      });
+      dlg.querySelector<HTMLElement>('.lang-opt--en')!.hidden = !!n && !'english original'.includes(n);
+      dlg.querySelector<HTMLElement>('[data-lang-empty]')!.hidden = any || !n || !dlg.querySelector<HTMLElement>('.lang-opt--en')!.hidden;
+    };
+    search.addEventListener('input', () => filter(search.value));
+    search.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { const first = dlg.querySelector<HTMLElement>('.lang-list li:not([hidden]) [data-lang], .lang-opt--en:not([hidden])'); if (first) { e.preventDefault(); choose(first.dataset.lang!); } }
+    });
+
+    // Every page: if a language was chosen earlier, translate this page too
+    const code = current();
+    paint(code);
+    if (code !== 'en') loadGoogle(code);
+  }
+</script>

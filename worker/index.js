@@ -18,21 +18,25 @@ const CHANNELS = {
 const CACHE_SECONDS = 60;      // around service times: streams start and end, so check every minute
 const QUIET_SECONDS = 15 * 60; // the rest of the week: nothing is usually live, so check far less often
 // UK-time windows when a stream is likely (day 0 = Sunday; minutes after midnight). Generous on purpose.
+// A 4th value 'first' limits a window to the first such day of the month.
+// Only Sunday, Wednesday Manna Water and the first-Saturday Power Must Change Hands are checked every minute;
+// remove the "//" from a line below to check that service every minute too.
 const BUSY = [
-  [0, 8 * 60 + 45, 15 * 60 + 45],  // Sunday: Pentecostal Hour, Worship Service, monthly prayer day
-//  [2, 18 * 60 + 45, 20 * 60 + 15], // Tuesday: Spiritual Clinic
-  [3, 15 * 60 + 45, 18 * 60],      // Wednesday: Manna Water (MFM Ministries)
-//  [5, 17 * 60 + 45, 19 * 60 + 30], // Friday: Intercessory Prayer
-//  [5, 22 * 60 + 45, 24 * 60],      // Friday night: Deliverance Vigil …
-//  [6, 0, 2 * 60 + 30],             // … until Saturday 2:30am
-  [6, 8 * 60 + 45, 13 * 60 + 30],  // Saturday: Power Must Change Hands, Deliverance Programme
+  [0, 8 * 60 + 45, 15 * 60 + 45],           // Sunday: Pentecostal Hour, Worship Service, monthly prayer day
+  [3, 15 * 60 + 45, 18 * 60],               // Wednesday: Manna Water (MFM Ministries)
+  [6, 8 * 60 + 45, 12 * 60 + 30, 'first'],  // First Saturday: Power Must Change Hands (9:00–12:00)
+  // [2, 18 * 60 + 45, 20 * 60 + 15],       // Tuesday: Spiritual Clinic
+  // [5, 17 * 60 + 45, 19 * 60 + 30],       // Friday: Intercessory Prayer
+  // [5, 22 * 60 + 45, 24 * 60],            // Friday night: Deliverance Vigil …
+  // [6, 0, 2 * 60 + 30],                   // … until Saturday 2:30am
+  // [6, 8 * 60 + 45, 13 * 60 + 30],        // Every Saturday: Deliverance Programme (3rd Saturday, every two months)
 ];
 const DAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 function busyNow(date = new Date()) {
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
     .formatToParts(date).map((x) => [x.type, x.value]));
-  const day = DAYS[p.weekday], mins = Number(p.hour) * 60 + Number(p.minute);
-  return BUSY.some(([d, a, b]) => d === day && mins >= a && mins < b);
+  const day = DAYS[p.weekday], mins = Number(p.hour) * 60 + Number(p.minute), first = Number(p.day) <= 7;
+  return BUSY.some(([d, a, b, only]) => d === day && mins >= a && mins < b && (only !== 'first' || first));
 }
 // Ask YouTube for the English page and skip the EU cookie-consent interstitial
 const YT_HEADERS = {

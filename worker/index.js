@@ -2,7 +2,8 @@
 // (see "run_worker_first" in wrangler.jsonc). Every other request is served straight from dist/ as a free static asset.
 //
 //   /api/youtube        – is MFM Edinburgh (or MFM Ministries) live right now, and the newest uploads.
-//                         Asked by the Videos page every minute; YouTube is checked at most once a minute.
+//                         YouTube is checked at most once a minute around service times, every 15 minutes
+//                         otherwise; the reply says when the Videos page should ask again ("next", seconds).
 //   /oauth/auth         – "Sign in with GitHub" for the content editor (/admin/). Needs the GITHUB_CLIENT_ID
 //   /oauth/callback       and GITHUB_CLIENT_SECRET secrets (see EDITING.md); otherwise editors sign in with a token.
 //   /api/content/:key   – page content stored in the D1 database (needs the DB binding in wrangler.jsonc)
@@ -14,7 +15,25 @@ const CHANNELS = {
   edinburgh: { id: 'UC1s9pVF23PCw5VrhTAuHJiQ', url: 'https://www.youtube.com/@MFMEDINBURGH', latest: true },
   worldwide: { id: 'UCMd5fYoenMlMJQ6-Bt6gsRw', url: 'https://www.youtube.com/@MFMMinistries', latest: false },
 };
-const CACHE_SECONDS = 60;
+const CACHE_SECONDS = 60;      // around service times: streams start and end, so check every minute
+const QUIET_SECONDS = 15 * 60; // the rest of the week: nothing is usually live, so check far less often
+// UK-time windows when a stream is likely (day 0 = Sunday; minutes after midnight). Generous on purpose.
+const BUSY = [
+  [0, 8 * 60 + 45, 15 * 60 + 45],  // Sunday: Pentecostal Hour, Worship Service, monthly prayer day
+  [2, 18 * 60 + 45, 20 * 60 + 15], // Tuesday: Spiritual Clinic
+  [3, 15 * 60 + 45, 18 * 60],      // Wednesday: Manna Water (MFM Ministries)
+  [5, 17 * 60 + 45, 19 * 60 + 30], // Friday: Intercessory Prayer
+  [5, 22 * 60 + 45, 24 * 60],      // Friday night: Deliverance Vigil …
+  [6, 0, 2 * 60 + 30],             // … until Saturday 2:30am
+  [6, 8 * 60 + 45, 13 * 60 + 30],  // Saturday: Power Must Change Hands, Deliverance Programme
+];
+const DAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+function busyNow(date = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(date).map((x) => [x.type, x.value]));
+  const day = DAYS[p.weekday], mins = Number(p.hour) * 60 + Number(p.minute);
+  return BUSY.some(([d, a, b]) => d === day && mins >= a && mins < b);
+}
 // Ask YouTube for the English page and skip the EU cookie-consent interstitial
 const YT_HEADERS = {
   'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36',
@@ -66,7 +85,8 @@ async function youtube(request, ctx) {
   const key = new Request(new URL('/api/youtube', request.url).toString());
   const hit = await cache.match(key);
   if (hit) return hit;
-  const out = { checked: new Date().toISOString(), channels: {} };
+  const ttl = busyNow() ? CACHE_SECONDS : QUIET_SECONDS;
+  const out = { checked: new Date().toISOString(), next: ttl, channels: {} };
   let failures = 0;
   await Promise.all(Object.entries(CHANNELS).map(async ([name, ch]) => {
     const entry = { url: ch.url, live: null };
@@ -81,7 +101,8 @@ async function youtube(request, ctx) {
     out.channels[name] = entry;
   }));
   if (failures === Object.keys(CHANNELS).length) out.error = 'YouTube could not be reached';
-  const res = jsonCached(out, 200, out.error ? 15 : CACHE_SECONDS);
+  if (out.error) out.next = Math.min(ttl, 120);
+  const res = jsonCached(out, 200, out.next);
   ctx.waitUntil(cache.put(key, res.clone()));
   return res;
 }

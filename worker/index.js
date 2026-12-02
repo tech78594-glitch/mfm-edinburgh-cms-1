@@ -20,11 +20,11 @@ const QUIET_SECONDS = 15 * 60; // the rest of the week: nothing is usually live,
 // UK-time windows when a stream is likely (day 0 = Sunday; minutes after midnight). Generous on purpose.
 const BUSY = [
   [0, 8 * 60 + 45, 15 * 60 + 45],  // Sunday: Pentecostal Hour, Worship Service, monthly prayer day
-  [2, 18 * 60 + 45, 20 * 60 + 15], // Tuesday: Spiritual Clinic
+//  [2, 18 * 60 + 45, 20 * 60 + 15], // Tuesday: Spiritual Clinic
   [3, 15 * 60 + 45, 18 * 60],      // Wednesday: Manna Water (MFM Ministries)
-  [5, 17 * 60 + 45, 19 * 60 + 30], // Friday: Intercessory Prayer
-  [5, 22 * 60 + 45, 24 * 60],      // Friday night: Deliverance Vigil …
-  [6, 0, 2 * 60 + 30],             // … until Saturday 2:30am
+//  [5, 17 * 60 + 45, 19 * 60 + 30], // Friday: Intercessory Prayer
+//  [5, 22 * 60 + 45, 24 * 60],      // Friday night: Deliverance Vigil …
+//  [6, 0, 2 * 60 + 30],             // … until Saturday 2:30am
   [6, 8 * 60 + 45, 13 * 60 + 30],  // Saturday: Power Must Change Hands, Deliverance Programme
 ];
 const DAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };

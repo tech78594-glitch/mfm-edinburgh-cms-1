@@ -1,0 +1,5 @@
+# Keep search engines and bots away from the API and sign-in routes (they run the Worker)
+User-agent: *
+Disallow: /api/
+Disallow: /oauth/
+Disallow: /admin/

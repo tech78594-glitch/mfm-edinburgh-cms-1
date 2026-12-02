@@ -198,12 +198,19 @@ const SHOW = 6;
         li.appendChild(b); grid.prepend(li);
       });
     };
+    // How long until the next check: the Worker says ("next": a minute around service times, 15 minutes
+    // otherwise). Its replies are browser-cached for that long too, so reloading the page costs nothing.
+    let wait = 60, lastPoll = 0, apiMissing = false;
     const poll = async () => {
-      if (document.hidden) return;
+      if (document.hidden || apiMissing) return;
+      lastPoll = Date.now();
       try {
         const r = await fetch(live.dataset.api, { headers: { Accept: 'application/json' } });
-        if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw 0;
+        // No Worker here (e.g. GitHub Pages): stop asking and rely on the timing rules alone
+        if (r.status === 404 || !(r.headers.get('content-type') || '').includes('json')) { apiMissing = true; throw 0; }
+        if (!r.ok) throw 0;
         const d = await r.json();
+        wait = Math.max(30, Math.min(Number(d.next) || 60, 15 * 60));
         if (d.error) throw 0;
         apiOk = true;
         const ed = d.channels?.edinburgh, ww = d.channels?.worldwide;
@@ -213,11 +220,11 @@ const SHOW = 6;
         if (ed?.latest?.length) addNew(ed.latest);
       } catch { apiOk = false; }
     };
-    const tick = () => { if (!apiOk) update(); poll(); };
+    // The timing rules run every minute on the visitor's device (no network); the Worker is asked only when due
+    setInterval(() => { if (!apiOk) update(); if (Date.now() - lastPoll >= wait * 1000) poll(); }, 60 * 1000);
     update();
     poll();
-    setInterval(tick, 60 * 1000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastPoll >= wait * 1000) poll(); });
   }
 
   // Tabs (arrow keys move between channels)

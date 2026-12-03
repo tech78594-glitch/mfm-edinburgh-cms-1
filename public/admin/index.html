@@ -13,7 +13,10 @@
   <script>
     window.CMS_MANUAL_INIT = true;
   </script>
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <!-- Pinned to one release and checked with a fingerprint (integrity), so a changed or tampered copy on the
+       download server will not run with editors' GitHub sign-in. To update: change the version and the hash
+       (see EDITING.md). -->
+  <script src="https://unpkg.com/@sveltia/cms@5.2.0/dist/sveltia-cms.js" integrity="sha384-exqgRNOZ05hPzBbkkBymSA/beIgKyQvtZ1V/mpLHECq5xKF7FP0Ds0RSkuuCqlnu" crossorigin="anonymous"></script>
   <script>
     // On Cloudflare the site's own Worker provides "Sign in with GitHub" (/oauth/auth).
     // On GitHub Pages there is no Worker, so sign in with a GitHub access token instead.

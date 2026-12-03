@@ -1,4 +1,5 @@
 ---
+import { safeUrl } from '../lib/format.js';
 // Governance policies — look: a calm document library. Charity facts card, a red "report a concern" strip,
 // how the church is run, then policies grouped with a sticky contents list, live search and expandable cards.
 // Content lives in src/data/governance.json. Sits under About us.
@@ -34,7 +35,7 @@ const sg = g.contacts.safeguarding_name;
           <div><dt>Registered</dt><dd>{c.registered}</dd></div>
           <div><dt>Financial year end</dt><dd>{c.year_end}</dd></div>
         </dl>
-        <a class="link-arrow" href={c.oscr_url} rel="noopener" target="_blank">View us on the Scottish Charity Register <Icon name="external" size={16} /><span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="link-arrow" href={safeUrl(c.oscr_url)} rel="noopener" target="_blank">View us on the Scottish Charity Register <Icon name="external" size={16} /><span class="visually-hidden"> (opens in a new tab)</span></a>
       </aside>
     </div>
   </section>
@@ -118,7 +119,7 @@ const sg = g.contacts.safeguarding_name;
                   <div class="gv-policy__foot">
                     <span class="muted">{p.reviewed ? `Last reviewed ${p.reviewed}` : 'Awaiting trustee approval'}</span>
                     <div class="cluster">
-                      {p.pdf && <a class="btn btn--sm btn--primary" href={p.pdf} download><Icon name="arrow" size={16} /> Download full policy (PDF)</a>}
+                      {safeUrl(p.pdf) && <a class="btn btn--sm btn--primary" href={safeUrl(p.pdf)} download><Icon name="arrow" size={16} /> Download full policy (PDF)</a>}
                       <a class="btn btn--sm btn--soft" href={mail(`Request: ${p.title} policy`)}><Icon name="mail" size={16} /> Request a copy</a>
                     </div>
                   </div>

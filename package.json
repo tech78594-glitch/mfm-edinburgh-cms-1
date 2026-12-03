@@ -12,6 +12,6 @@
     "d1": "node scripts/pull-d1.mjs --force"
   },
   "dependencies": {
-    "astro": "7.3.8"
+    "astro": "7.4.14"
   }
 }

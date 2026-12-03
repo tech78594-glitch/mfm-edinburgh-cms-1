@@ -47,7 +47,7 @@ const YT_HEADERS = {
 
 const jsonCached = (data, status = 200, maxAge = CACHE_SECONDS) => new Response(JSON.stringify(data), {
   status,
-  headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': `public, max-age=${maxAge}`, 'access-control-allow-origin': '*' },
+  headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': `public, max-age=${maxAge}`, 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff' },
 });
 
 const decode = (s = '') => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\\u0026/g, '&').trim();
@@ -94,7 +94,7 @@ async function youtube(request, ctx) {
   let failures = 0;
   await Promise.all(Object.entries(CHANNELS).map(async ([name, ch]) => {
     const entry = { url: ch.url, live: null };
-    try { entry.live = await liveNow(ch.id); } catch (e) { entry.error = String(e.message || e); failures++; }
+    try { entry.live = await liveNow(ch.id); } catch (e) { console.error('YouTube live check', e); entry.error = 'unavailable'; failures++; }
     if (ch.latest) {
       try {
         entry.latest = await latestUploads(ch.id);
@@ -115,15 +115,21 @@ async function youtube(request, ctx) {
 // ---- GitHub sign-in for the admin page (same message format as Decap/Sveltia CMS authenticators) ----
 function oauthPage(provider, state, content) {
   const msg = `authorization:${provider}:${state}:${JSON.stringify(content)}`;
+  // \u003c-escape so no text in the message (e.g. an error from GitHub) can close the <script> early
+  const safe = JSON.stringify(msg).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   return new Response(`<!doctype html><html><body><p>Signing you in…</p><script>
 (() => {
-  const msg = ${JSON.stringify(msg)};
+  const msg = ${safe};
   window.addEventListener('message', ({ data, origin }) => {
     if (data === 'authorizing:${provider}' && origin === location.origin) window.opener?.postMessage(msg, origin);
   });
   window.opener?.postMessage('authorizing:${provider}', location.origin);
 })();
-</script></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+</script></body></html>`, { headers: {
+    'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff',
+    'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY',
+    'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+  } });
 }
 
 async function oauth(request, env, path) {
@@ -174,7 +180,7 @@ function cors(request, url) {
 
 function json(body, status, headers) {
   return new Response(JSON.stringify(body), {
-    status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...headers },
+    status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store', ...headers },
   });
 }
 
@@ -182,7 +188,7 @@ export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     if (pathname === '/api/youtube') {
-      try { return await youtube(request, ctx); } catch (e) { return jsonCached({ error: String(e.message || e) }, 200, 15); }
+      try { return await youtube(request, ctx); } catch (e) { console.error('YouTube route', e); return jsonCached({ error: 'unavailable' }, 200, 15); }
     }
     if (pathname === '/oauth/auth' || pathname === '/oauth/callback') return oauth(request, env, pathname);
 
@@ -201,6 +207,19 @@ export default {
       return json({ error: 'The database is not connected yet' }, 503, h);
     }
 
+    try {
+      return await database(request, env, url, h);
+    } catch (e) {
+      console.error('D1 route failed', e); // detail stays in the Cloudflare logs, not in the reply
+      return json({ error: 'Something went wrong. Please try again later.' }, 500, h);
+    }
+  },
+};
+
+const FORM_MAX_BYTES = 32 * 1024; // a long testimony is ~5,000 characters; refuse anything far bigger
+const EMAIL = /^[^\s@<>]{1,64}@[^\s@<>]{1,190}\.[a-z]{2,}$/i;
+
+async function database(request, env, url, h) {
     // GET /api/content/site  ->  the JSON stored for that page
     const m = url.pathname.match(/^\/api\/content\/([a-z]+)\/?$/);
     if (m && request.method === 'GET') {
@@ -223,6 +242,17 @@ export default {
 
     // POST /api/testimonies  <-  the testimony form (fields: name, email, testimony, may_publish)
     if (url.pathname.replace(/\/$/, '') === '/api/testimonies' && request.method === 'POST') {
+      // Only the church's own pages may post here (browsers always send Origin with a cross-site POST)
+      const origin = request.headers.get('Origin');
+      if (origin && !ALLOWED_ORIGINS.includes(origin) && origin !== url.origin) return json({ ok: false, error: 'Not allowed' }, 403, h);
+      const len = Number(request.headers.get('Content-Length'));
+      if (!len || len > FORM_MAX_BYTES) return json({ ok: false, error: len ? 'Too long' : 'Length required' }, len ? 413 : 411, h);
+      // Optional rate limit (wrangler.jsonc → ratelimits → FORM_LIMIT): a few sends per minute per visitor
+      if (env.FORM_LIMIT) {
+        const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+        const { success } = await env.FORM_LIMIT.limit({ key: ip });
+        if (!success) return json({ ok: false, error: 'Too many testimonies sent. Please wait a minute and try again.' }, 429, h);
+      }
       let f;
       try { f = await request.formData(); } catch { return json({ ok: false, error: 'Bad form' }, 400, h); }
       if (f.get('website')) return json({ ok: true }, 200, h); // hidden spam trap, if added to the form
@@ -231,6 +261,7 @@ export default {
       const message = String(f.get('testimony') || '').trim().slice(0, 5000);
       const consent = f.get('may_publish') ? 1 : 0;
       if (!name || !message) return json({ ok: false, error: 'Name and testimony are required' }, 400, h);
+      if (email && !EMAIL.test(email)) return json({ ok: false, error: 'Please check the email address' }, 400, h);
       await env.DB.prepare('INSERT INTO testimony_submissions (name, email, message, consent) VALUES (?, ?, ?, ?)')
         .bind(name, email, message, consent).run();
       return json({ ok: true }, 200, h);
@@ -238,5 +269,4 @@ export default {
 
     if (url.pathname.startsWith('/api/')) return json({ error: 'Not found' }, 404, h);
     return env.ASSETS.fetch(request);
-  },
-};
+}

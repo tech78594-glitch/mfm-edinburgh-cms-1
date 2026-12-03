@@ -61,3 +61,10 @@ export function getNews() {
     }))
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
+
+/** JSON for a <script type="application/json"> tag: escapes < > & and line separators so text from the
+ *  data files or the database (e.g. a caption containing "</script>") can never end the tag early. */
+export function scriptJson(v) {
+  return JSON.stringify(v).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+}

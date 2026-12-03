@@ -1,0 +1,21 @@
+# Security headers for every page and file, applied by Cloudflare (GitHub Pages ignores this file).
+# - frame-ancestors / X-Frame-Options: other websites can't show these pages inside a frame (stops click-jacking)
+# - nosniff: browsers use each file as the type it is sent as
+# - Referrer-Policy: other sites only see our domain, not the full page address
+# - Permissions-Policy: the site never asks for camera, microphone, location, payment or USB access
+# - HSTS: browsers always use https for this site
+# A full script allow-list (script-src) isn't set because the page embeds YouTube, TikTok, Facebook,
+# Instagram and Google Translate; see EDITING.md before tightening it.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests
+
+/admin/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+  Cache-Control: no-store
+  X-Robots-Tag: noindex

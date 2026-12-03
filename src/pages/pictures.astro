@@ -1,4 +1,5 @@
 ---
+import { scriptJson } from '../lib/format.js';
 // Pictures — a scrapbook lookbook with editorial parallax.
 //  • Opening: a stack of six photos bursts open around the title (lookbook style).
 //  • Each chapter opens with a spread-letter word (letters drift at different speeds, or the word slides
@@ -296,7 +297,7 @@ const columns = (items) => [0, 1, 2].map((k) => items.filter((_, i) => i % 3 ===
       <button type="button" class="v-btn v-btn--next" data-v-next aria-label="Next photo"><Icon name="next" /></button>
     </div>
   </dialog>
-  <script type="application/json" id="pictures-data" set:html={JSON.stringify(all.map((p) => ({ src: p.lg, w: p.w, h: p.h, title: p.title, caption: p.caption, chapter: p.chapter })))}></script>
+  <script type="application/json" id="pictures-data" set:html={scriptJson(all.map((p) => ({ src: p.lg, w: p.w, h: p.h, title: p.title, caption: p.caption, chapter: p.chapter })))}></script>
 </Base>
 
 <style>

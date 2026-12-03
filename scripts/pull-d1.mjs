@@ -58,7 +58,9 @@ async function main() {
         `summary: ${JSON.stringify(p.summary || '')}`,
         `image: ${JSON.stringify(p.image || '')}`,
         '---', ''].join('\n');
-      await writeFile(`src/data/news/${p.slug}.md`, fm + (p.body || '').trim() + '\n');
+      // Markdown only: '<' is escaped so raw HTML (scripts, event handlers) in the database can't reach the page
+      const body = String(p.body || '').trim().replace(/</g, '&lt;');
+      await writeFile(`src/data/news/${p.slug}.md`, fm + body + '\n');
       keep.add(`${p.slug}.md`);
     }
     // News lives in D1 now: a post deleted from the news table is removed from this build too

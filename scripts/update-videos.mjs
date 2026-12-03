@@ -22,6 +22,7 @@ function collect(node, out) {
     // Skip upcoming premieres/livestreams: they can't be watched yet. Keep streams that are live right now.
     const scheduled = meta.includes('Scheduled') || badges.some((t) => /upcoming|premiere/i.test(t));
     const live = !scheduled && (badges.includes('LIVE') || JSON.stringify(v).includes('LIVE_NOW'));
+    if (!/^[\w-]{11}$/.test(v.contentId || '')) continue; // only well-formed YouTube video IDs
     out.push({ id: v.contentId, title: clean(md.title?.content || ''), length, scheduled, live });
     return;
   }

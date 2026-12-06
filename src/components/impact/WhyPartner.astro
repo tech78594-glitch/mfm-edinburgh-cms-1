@@ -1,0 +1,28 @@
+---
+// Why partner with MFM Edinburgh: eight reasons.
+import Icon from '../Icon.astro';
+import { impact } from '../../lib/programmes.js';
+const w = impact.why;
+---
+<section class="section section--lilac why" aria-labelledby="why-title">
+  <div class="container why__grid">
+    <div class="stack" style="--gap:16px">
+      <span class="eyebrow">Why partner with MFM Edinburgh</span>
+      <h2 class="h2" id="why-title">{w.title}</h2>
+      <p class="lead">{w.text}</p>
+    </div>
+    <ul role="list" class="why__list">
+      {w.points.map((pt) => <li><span class="why__tick" aria-hidden="true"><Icon name="check" size={18} /></span>{pt}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .why__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: var(--space-l); align-items: start; }
+  .why .h2 { color: var(--plum); }
+  .why__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .why__list li { display: flex; gap: 12px; align-items: flex-start; padding: 18px; border-radius: var(--r-card); background: var(--white); border: 1px solid var(--line); font-weight: 600; line-height: 1.4; }
+  .why__tick { flex: none; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--plum); color: var(--fire-yellow); }
+  @media (max-width: 900px) { .why__grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .why__list { grid-template-columns: minmax(0, 1fr); } }
+</style>

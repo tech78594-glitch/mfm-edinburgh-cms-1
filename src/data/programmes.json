@@ -1,0 +1,312 @@
+{
+  "_help": "Community impact content (from the Community Impact document) for the About page and the seven programme pages at /programmes/. Each programme has its own page; photos come from the church’s picture library.",
+  "pdf": "/documents/mfm-edinburgh-community-impact.pdf",
+  "headline": "20 Years of Service. Transforming Lives. Building Generations.",
+  "summary": "An established African-led Scottish charity serving Edinburgh with hope, compassion and opportunity. We are now seeking strategic partners to deepen our impact for the next generation.",
+  "stats": [
+    {
+      "value": "20",
+      "label": "years of community service in Edinburgh"
+    },
+    {
+      "value": "100+",
+      "label": "African and Caribbean young people supported (annual report, year to March 2025)"
+    },
+    {
+      "value": "7",
+      "label": "strategic programmes for lasting social change"
+    },
+    {
+      "value": "SC047721",
+      "label": "Scottish Registered Charity"
+    }
+  ],
+  "who": {
+    "title": "A beacon of hope for Edinburgh for twenty years",
+    "paragraphs": [
+      "We believe a community’s strength is measured by the opportunity, dignity and support available to its most vulnerable members. Our work reaches far beyond the walls of our church.",
+      "Over two decades we have supported families, nurtured young leaders, tackled poverty, promoted emotional wellbeing and built bridges across cultures."
+    ],
+    "pull": "We are not simply responding to today’s challenges. We are investing in tomorrow’s possibilities.",
+    "serve": "Disadvantaged families · young people · ethnic minority communities · refugees · older people · anyone facing social or economic hardship",
+    "guides": "Our Christian faith inspires our service. Our programmes rest on inclusion, equality, dignity and respect, and are open to everyone irrespective of faith, ethnicity, nationality or circumstance."
+  },
+  "why": {
+    "title": "Twenty years of service. A lifetime of possibilities.",
+    "text": "We agree clear objectives, measurable outcomes, sound financial controls and transparent reporting with every funding partner.",
+    "points": [
+      "Twenty years of established community service",
+      "Deep roots in diverse and underrepresented communities",
+      "Registered Scottish charitable status",
+      "Proven community engagement and partnership working",
+      "Responsible governance and financial accountability",
+      "Culturally informed, community-centred approaches",
+      "A clear strategic vision for sustainable impact",
+      "Commitment to inclusion, equality and human dignity"
+    ]
+  },
+  "partner": {
+    "title": "Together, we can turn compassion into action and hope into lasting transformation.",
+    "text": "We invite charitable trusts, foundations, corporate organisations, government agencies, philanthropists and community partners to join the next chapter of our journey. Your support can help a young person find their potential, a family regain stability, an isolated person find companionship and a refugee experience belonging.",
+    "ways": [
+      "Grant funding",
+      "Corporate sponsorship",
+      "Strategic partnerships",
+      "Professional volunteering",
+      "Equipment donations",
+      "Philanthropic investment"
+    ],
+    "motto": "Inspired by faith. United in service. Committed to transforming lives."
+  },
+  "programmes": [
+    {
+      "slug": "building-for-generations",
+      "name": "MFM Building for Generations",
+      "title": "Preserving a place of hope",
+      "tagline": "Creating a legacy of opportunity.",
+      "intro": "A safe, accessible and sustainable home for worship, mentoring, education and practical support: a community asset that brings people together and reduces isolation.",
+      "items": [
+        "Conserve the building and its architectural heritage",
+        "Essential structural repairs and improvements",
+        "Better access for disabled people, older people and young families",
+        "Safe, welcoming community spaces",
+        "Kitchen and accessible toilet facilities",
+        "Environmentally responsible, sustainable upgrades",
+        "Flexible rooms for learning, mentoring and wellbeing"
+      ],
+      "support": "expands community activity, improves accessibility and builds an enduring asset where hope and dignity are protected for generations.",
+      "photo": {
+        "src": "/images/pictures/congregation-listening.jpg",
+        "alt": "A full church hall of members and guests listening during a service"
+      },
+      "photos": [
+        {
+          "src": "/images/pictures/congregation-and-guests.jpg",
+          "alt": "Members and guests seated together in the church hall"
+        },
+        {
+          "src": "/images/pictures/front-row.jpg",
+          "alt": "Older members of the congregation seated at the front of the hall"
+        }
+      ],
+      "number": "01",
+      "art": "/images/programmes/building-for-generations-art.png"
+    },
+    {
+      "slug": "youth-academy",
+      "name": "MFM Youth Academy",
+      "title": "Raising confident young people",
+      "tagline": "Developing tomorrow’s leaders.",
+      "intro": "Many young people face poverty, racial inequality, educational disadvantage and a lack of role models. We nurture them academically, socially, emotionally and professionally, supporting 100+ African and Caribbean young people in the year to March 2025.",
+      "stat": {
+        "value": "100+",
+        "label": "African and Caribbean young people supported in the year to March 2025"
+      },
+      "items": [
+        "One-to-one and group mentoring",
+        "Leadership and confidence building",
+        "Educational support and progression",
+        "Careers, employability and enterprise",
+        "Role models and intergenerational learning",
+        "Crime prevention and antisocial behaviour awareness",
+        "Mental wellbeing and healthy relationships",
+        "Constructive recreation",
+        "Transitions to college, university and work"
+      ],
+      "support": "reaches more young people through structured mentoring with schools, universities, Police Scotland and employers, building confident, independent citizens.",
+      "photo": {
+        "src": "/images/pictures/youth-fellowship.jpg",
+        "alt": "Young men of the church standing together at a youth fellowship"
+      },
+      "photos": [
+        {
+          "src": "/images/pictures/young-prayer-leader.jpg",
+          "alt": "A young member leading prayer from the front of the hall"
+        },
+        {
+          "src": "/images/pictures/young-men-praying.jpg",
+          "alt": "Two young men praying during a service"
+        }
+      ],
+      "number": "02",
+      "art": "/images/programmes/youth-academy-art.png"
+    },
+    {
+      "slug": "food-and-family-support",
+      "name": "MFM Community Food and Family Support",
+      "title": "Restoring dignity, tackling hardship",
+      "tagline": "Strengthening families.",
+      "intro": "Poverty affects confidence, relationships, education and mental health. We meet immediate need and help families move towards stability, always with compassion, confidentiality and respect.",
+      "items": [
+        "Food provision and community meals",
+        "Support for low-income families",
+        "Practical help in financial hardship",
+        "Cost-of-living awareness and support",
+        "Budgeting and financial literacy",
+        "Single parents, widows and isolated people",
+        "Signposting to welfare, employment and debt advice",
+        "Activities that reduce isolation"
+      ],
+      "support": "extends practical help, strengthens referral pathways and prevents prolonged hardship. No family should face hardship alone.",
+      "photo": {
+        "src": "/images/pictures/blessings-feast.jpg",
+        "alt": "The church hall prepared for the Love Feast, a community celebration meal"
+      },
+      "photos": [
+        {
+          "src": "/images/pictures/community-guests.jpg",
+          "alt": "Community guests sharing at the front of the hall"
+        },
+        {
+          "src": "/images/pictures/testimony-time.jpg",
+          "alt": "A couple sharing a testimony of God’s provision"
+        }
+      ],
+      "number": "03",
+      "art": "/images/programmes/food-and-family-support-art.png"
+    },
+    {
+      "slug": "mind-and-wellbeing",
+      "name": "MFM Mind and Wellbeing",
+      "title": "Breaking the silence",
+      "tagline": "Restoring hope. Strengthening emotional resilience.",
+      "intro": "Ethnic minority and migrant communities face stigma, cultural misunderstanding and language barriers to help. We create culturally sensitive spaces that complement, not replace, professional care.",
+      "items": [
+        "Mental health awareness and stigma reduction",
+        "Wellbeing workshops and conversations",
+        "Tackling loneliness and isolation",
+        "Peer support and befriending",
+        "Resilience and stress management",
+        "Support through bereavement and life changes",
+        "Counselling through qualified partners",
+        "Referral to specialist services",
+        "Culturally sensitive approaches"
+      ],
+      "support": "expands early, preventative help and links communities with professional services, so no one suffers in silence.",
+      "photo": {
+        "src": "/images/pictures/standing-in-prayer.jpg",
+        "alt": "Members standing quietly in prayer during a service"
+      },
+      "photos": [
+        {
+          "src": "/images/pictures/sharing-testimony.jpg",
+          "alt": "A member sharing her story while the pastor prays with her"
+        },
+        {
+          "src": "/images/pictures/mountain-moving-prayers.jpg",
+          "alt": "The congregation standing together in prayer"
+        }
+      ],
+      "number": "04",
+      "art": "/images/programmes/mind-and-wellbeing-art.png"
+    },
+    {
+      "slug": "digital-futures",
+      "name": "MFM Digital Futures",
+      "status": "Development ambition",
+      "title": "Bridging the digital divide",
+      "tagline": "Unlocking talent. Preparing communities for tomorrow.",
+      "intro": "Digital inclusion is now essential to work, services and independence. Building on our education and mentoring, we aim to make sure no one is left behind as AI reshapes the economy.",
+      "items": [
+        "Digital literacy and computer skills",
+        "Coding for young people",
+        "AI awareness and responsible use",
+        "Digital employability and careers",
+        "Online safety and fraud prevention",
+        "Help for older people and families",
+        "Access to online services and jobs",
+        "Tech-enabled enterprise",
+        "Partnerships with tech professionals and educators"
+      ],
+      "support": "funds training, equipment and specialist tutors, so technology becomes a pathway to inclusion. Talent is everywhere; opportunity is not.",
+      "photo": {
+        "src": "/images/pictures/guests-taking-notes.jpg",
+        "alt": "Guests seated in rows taking notes during a teaching session"
+      },
+      "photos": [
+        {
+          "src": "/images/pictures/teaching-revelation.jpg",
+          "alt": "A teacher speaking to a seated audience in the church hall"
+        },
+        {
+          "src": "/images/pictures/word-of-exhortation.jpg",
+          "alt": "A minister teaching from the front of the hall"
+        }
+      ],
+      "number": "05",
+      "art": "/images/programmes/digital-futures-art.png"
+    },
+    {
+      "slug": "community-without-barriers",
+      "name": "MFM Community Without Barriers",
+      "title": "Building bridges",
+      "tagline": "Celebrating diversity. Strengthening belonging.",
+      "intro": "As an African-led organisation rooted in Edinburgh, we work with public bodies, law enforcement, refugee organisations and faith partners so that people can belong without giving up their identity.",
+      "items": [
+        "Refugee and migrant integration",
+        "Racial equality and anti-discrimination",
+        "Intercultural and interfaith engagement",
+        "Dialogue and social cohesion",
+        "Support for the socially excluded",
+        "Knowing services, rights and responsibilities",
+        "Engagement with public institutions",
+        "Leadership in underrepresented communities",
+        "Celebrating cultural diversity",
+        "Partnerships to remove barriers"
+      ],
+      "support": "builds trust, challenges prejudice and widens opportunity. Our differences should never become barriers.",
+      "photo": {
+        "src": "/images/pictures/standing-together.jpg",
+        "alt": "People of many backgrounds standing together in the church hall"
+      },
+      "photos": [
+        {
+          "src": "/images/pictures/congregation-rejoicing.jpg",
+          "alt": "Members of the congregation rejoicing together"
+        },
+        {
+          "src": "/images/pictures/dancing-in-the-aisle.jpg",
+          "alt": "Members dancing joyfully in the aisle"
+        }
+      ],
+      "number": "06",
+      "art": "/images/programmes/community-without-barriers-art.png"
+    },
+    {
+      "slug": "sustainable-futures",
+      "name": "MFM Sustainable Futures",
+      "title": "Strengthening the institution behind the impact",
+      "tagline": "Empowering volunteers. Sustaining community impact.",
+      "intro": "Lasting change needs strong governance, financial sustainability and accountability. Investing in our organisation protects the services communities will need tomorrow.",
+      "items": [
+        "Volunteer recruitment and training",
+        "Trustee development and governance",
+        "Financial management and internal controls",
+        "Fundraising and income diversification",
+        "Leadership and succession planning",
+        "Safeguarding",
+        "Monitoring, evaluation and impact",
+        "Digital transformation",
+        "Partnership working",
+        "Long-term resilience"
+      ],
+      "support": "delivers better services, stronger accountability, skilled volunteers, more diverse income and clearer impact measurement. Strong communities need strong institutions.",
+      "photo": {
+        "src": "/images/pictures/choir-rehearsal.jpg",
+        "alt": "Volunteer choir members rehearsing in the church hall"
+      },
+      "photos": [
+        {
+          "src": "/images/pictures/we-thank-you-lord.jpg",
+          "alt": "The praise team of volunteers leading worship"
+        },
+        {
+          "src": "/images/pictures/preaching-daniel.jpg",
+          "alt": "A minister preaching from the lectern"
+        }
+      ],
+      "number": "07",
+      "art": "/images/programmes/sustainable-futures-art.png"
+    }
+  ]
+}

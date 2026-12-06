@@ -1,0 +1,16 @@
+---
+// Fades elements marked data-reveal up as they scroll into view. Skipped with reduced motion; without
+// JavaScript everything is simply visible.
+---
+<style is:global>
+  [data-reveal] { transition: opacity .7s ease var(--d, 0ms), transform .7s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms); }
+  .js-reveal [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(24px); }
+  @media (prefers-reduced-motion: reduce) { [data-reveal] { transition: none; } .js-reveal [data-reveal]:not(.is-in) { opacity: 1; transform: none; } }
+</style>
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+  }
+</script>

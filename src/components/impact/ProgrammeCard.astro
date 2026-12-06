@@ -1,0 +1,46 @@
+---
+// A programme card: photo, number, name, title and tagline, linking to the programme's page.
+import Icon from '../Icon.astro';
+const { p, wide = false, headingLevel = 3 } = Astro.props;
+const H = `h${headingLevel}`;
+---
+<li class:list={['pcard', { 'pcard--wide': wide }]}>
+  <a class="pcard__link" href={p.href}>
+    <span class="pcard__media">
+      {p.hero && <img src={p.hero.sm} alt="" width={p.hero.w} height={p.hero.h} loading="lazy" decoding="async" />}
+      <span class="pcard__no" aria-hidden="true">{p.number}</span>
+      {p.status && <span class="pcard__status">{p.status}</span>}
+    </span>
+    <span class="pcard__body">
+      <span class="pcard__name">{p.name}</span>
+      <H class="pcard__title">{p.title}</H>
+      <span class="pcard__tag">{p.tagline}</span>
+      <span class="pcard__more">Discover the programme <Icon name="arrow" size={18} /></span>
+    </span>
+  </a>
+</li>
+
+<style>
+  .pcard { display: flex; }
+  .pcard__link { display: flex; flex-direction: column; width: 100%; border-radius: var(--r-panel); overflow: hidden; background: var(--white); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-card); border: 1px solid var(--line); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s; }
+  .pcard__link:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+  .pcard__link:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
+  .pcard__media { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--plum); }
+  .pcard__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+  .pcard__link:hover .pcard__media img { transform: scale(1.06); }
+  .pcard__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(87, 11, 117, 0) 45%, rgba(87, 11, 117, .55)); }
+  .pcard__no { position: absolute; left: 18px; bottom: 12px; z-index: 1; font-family: var(--font-serif); font-weight: 700; font-size: 2.75rem; line-height: 1; color: var(--white); text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+  .pcard__status { position: absolute; right: 14px; top: 14px; z-index: 1; padding: 5px 12px; border-radius: var(--r-pill); background: var(--fire-yellow); color: var(--ink); font-size: .8125rem; font-weight: 700; }
+  .pcard__body { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 24px; flex: 1; }
+  .pcard__name { font-size: .8125rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--purple); }
+  .pcard__title { font-family: var(--font-serif); font-size: clamp(1.375rem, 1.1rem + .6vw, 1.75rem); line-height: 1.15; color: var(--plum); }
+  .pcard__tag { color: var(--slate); }
+  .pcard__more { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--purple); }
+  .pcard__link:hover .pcard__more { color: var(--plum); }
+  @media (min-width: 900px) {
+    .pcard--wide .pcard__link { flex-direction: row; }
+    .pcard--wide .pcard__media { flex: 1.2; aspect-ratio: auto; min-height: 300px; }
+    .pcard--wide .pcard__body { flex: 1; justify-content: center; padding: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pcard__link, .pcard__media img { transition: none; } }
+</style>

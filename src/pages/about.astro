@@ -2,6 +2,16 @@
 // About — Figma: "About – Desktop (1440)". Look: heritage (portrait ring, logo-colour name cards, fire timeline).
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import ProgrammeCard from '../components/impact/ProgrammeCard.astro';
+import WhyPartner from '../components/impact/WhyPartner.astro';
+import PartnerCta from '../components/impact/PartnerCta.astro';
+import Reveal from '../components/impact/Reveal.astro';
+import { programmes, impact } from '../lib/programmes.js';
+import { picture } from '../lib/pictures.js';
+// Community impact (from the Community Impact document, src/data/programmes.json)
+const who = impact.who;
+const impactPhoto = picture({ image: '/images/pictures/congregation-and-guests.jpg' });
+const servePhoto = picture({ image: '/images/pictures/community-guests.jpg' });
 const beliefs = [
   'The Scriptures are the inspired Word of God, the only basis for our faith and fellowship',
   'The fall of mankind, requiring redemption through the Blood of Jesus Christ',
@@ -59,6 +69,65 @@ const vision = [
     </div>
   </section>
 
+  <!-- Community impact: from the Community Impact document -->
+  <section class="ci on-dark" id="community-impact" aria-labelledby="ci-title">
+    <div class="container ci__grid">
+      <div class="stack ci__copy" style="--gap:18px" data-reveal>
+        <span class="eyebrow">Our community impact · 20 years of transforming lives</span>
+        <h2 class="ci__title" id="ci-title">20 years of service.<br /><span>Transforming lives.</span><br />Building generations.</h2>
+        <p class="lead">{impact.summary}</p>
+        <div class="ci__actions">
+          <a class="btn btn--accent" href="#programmes">Explore our seven programmes <Icon name="arrow" size={20} /></a>
+          <a class="btn btn--ghost" href="#partner">Partner with us</a>
+        </div>
+      </div>
+      <figure class="ci__photo" data-reveal>
+        <img src={impactPhoto.lg} alt="Members and guests of MFM Edinburgh gathered together in the church hall" width={impactPhoto.w} height={impactPhoto.h} loading="lazy" decoding="async" />
+        <a class="ci__doc" href={impact.pdf} download>
+          <span class="ci__doc-icon" aria-hidden="true">PDF</span>
+          <span><strong>Community Impact document</strong><span>Download the full document · 392 KB</span></span>
+        </a>
+      </figure>
+    </div>
+    <div class="container">
+      <dl class="ci__stats">
+        {impact.stats.map((st, i) => <div data-reveal style={`--d:${i * 90}ms`}><dt>{st.label}</dt><dd>{st.value}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="beacon-title">
+    <div class="container beacon">
+      <div class="stack" style="--gap:18px" data-reveal>
+        <span class="eyebrow">Who we are in the community</span>
+        <h2 class="h2 beacon__title" id="beacon-title">{who.title}</h2>
+        {who.paragraphs.map((t, i) => <p class:list={[{ lead: i === 0 }]}>{t}</p>)}
+        <p class="beacon__pull">{who.pull}</p>
+      </div>
+      <div class="beacon__side" data-reveal>
+        <img class="beacon__img" src={servePhoto.sm} alt="Community guests sharing at the front of the church hall" width={servePhoto.w} height={servePhoto.h} loading="lazy" decoding="async" />
+        <div class="beacon__card"><h3><Icon name="heart" size={22} /> Who we serve</h3><p>{who.serve}</p></div>
+        <div class="beacon__card"><h3><Icon name="star" size={22} /> What guides us</h3><p>{who.guides}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="programmes" aria-labelledby="programmes-title">
+    <div class="container stack" style="--gap:32px">
+      <div class="section-head progs-head" data-reveal>
+        <div><span class="eyebrow">Our seven strategic programmes</span><h2 class="h2" id="programmes-title">A clear framework for deeper impact and wider reach</h2></div>
+        <p>Each programme builds on twenty years of community work and sets out where partner investment will make the greatest difference.</p>
+      </div>
+      <ul role="list" class="progs">
+        {programmes.map((p, i) => <ProgrammeCard p={p} wide={i === programmes.length - 1} />)}
+      </ul>
+      <p class="progs-all"><a class="btn btn--primary" href="/programmes/">See all programmes <Icon name="arrow" size={20} /></a></p>
+    </div>
+  </section>
+
+  <WhyPartner />
+  <PartnerCta />
+
   <section class="section" style="padding-top:0" aria-labelledby="name-title">
     <div class="container">
       <div class="section-head"><div><span class="eyebrow">Our name</span><h2 class="h2" id="name-title">Mountain. Fire. Miracles.</h2></div></div>
@@ -104,6 +173,7 @@ const vision = [
       <a class="btn btn--dark" href="/services/#plan">Plan your visit</a>
     </div>
   </section>
+  <Reveal />
 </Base>
 
 <style>
@@ -139,6 +209,43 @@ const vision = [
   .beliefs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); column-gap: 32px; }
   .beliefs li { display: flex; gap: 16px; padding-block: 18px; border-top: 1px solid var(--line); }
   .beliefs span { font-family: var(--font-serif); font-weight: 700; font-size: 1.5rem; color: var(--magenta-ink); line-height: 1.2; min-width: 34px; }
+  /* Community impact */
+  .ci { position: relative; overflow: hidden; padding-block: var(--space-xl) var(--space-l); background: linear-gradient(135deg, #2d0840 0%, var(--plum) 55%, #6d1494 100%); color: var(--white); }
+  .ci::after { content: ''; position: absolute; left: -10%; bottom: -40%; width: 60vw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(250, 181, 17, .16), transparent 65%); pointer-events: none; }
+  .ci__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-l); align-items: center; }
+  .ci__title { font-family: var(--font-serif); font-size: clamp(2.25rem, 1.3rem + 3.4vw, 4.5rem); line-height: 1.04; color: var(--white); }
+  .ci__title span { color: var(--fire-yellow); font-style: italic; }
+  .ci__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .ci__photo { position: relative; margin: 0; }
+  .ci__photo > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-panel); box-shadow: 0 30px 70px rgba(0, 0, 0, .4); }
+  .ci__photo::before { content: ''; position: absolute; inset: -14px 14px 14px -14px; border: 2px solid rgba(250, 181, 17, .55); border-radius: var(--r-panel); z-index: -1; }
+  .ci__doc { position: absolute; left: clamp(-24px, -2vw, -12px); bottom: -22px; display: flex; align-items: center; gap: 14px; max-width: 90%; padding: 14px 20px 14px 14px; border-radius: var(--r-card); background: var(--white); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-lift); transition: transform .25s; }
+  .ci__doc:hover { transform: translateY(-3px); }
+  .ci__doc:focus-visible { outline: 3px solid var(--fire-yellow); outline-offset: 3px; }
+  .ci__doc-icon { flex: none; width: 48px; height: 56px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: var(--magenta-ink); color: var(--white); font-weight: 700; font-size: .875rem; letter-spacing: .06em; }
+  .ci__doc strong { display: block; font-family: var(--font-serif); font-size: 1.125rem; color: var(--plum); }
+  .ci__doc span span { font-size: .875rem; color: var(--slate); }
+  .ci__stats { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: clamp(56px, 6vw, 96px); border-top: 1px solid rgba(255, 255, 255, .2); }
+  .ci__stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; padding: 26px 24px 8px 0; }
+  .ci__stats div + div { padding-left: 24px; border-left: 1px solid rgba(255, 255, 255, .2); }
+  .ci__stats dd { margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem); line-height: 1; color: var(--fire-yellow); }
+  .ci__stats dt { color: var(--lilac); font-size: .9375rem; line-height: 1.45; }
+  @media (max-width: 900px) { .ci__grid { grid-template-columns: minmax(0, 1fr); } .ci__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ci__stats div:nth-child(3) { padding-left: 0; border-left: 0; } }
+  .beacon { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-l); align-items: start; }
+  .beacon__title { color: var(--plum); }
+  .beacon__pull { margin-top: 6px; padding-left: 20px; border-left: 5px solid var(--fire-orange); font-family: var(--font-serif); font-size: clamp(1.25rem, 1rem + .9vw, 1.75rem); line-height: 1.3; font-weight: 700; color: var(--plum); }
+  .beacon__side { display: flex; flex-direction: column; gap: 16px; }
+  .beacon__img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-panel); box-shadow: var(--shadow-card); }
+  .beacon__card { padding: 22px 24px; border-radius: var(--r-card); background: var(--lilac); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+  .beacon__card h3 { display: flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-size: 1.375rem; color: var(--plum); }
+  .beacon__card h3 :global(svg) { color: var(--magenta-ink); }
+  @media (max-width: 900px) { .beacon { grid-template-columns: minmax(0, 1fr); } }
+  .progs-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px; }
+  .progs-head .h2 { color: var(--plum); max-width: 18ch; }
+  .progs-head p { max-width: 46ch; color: var(--slate); font-size: 1.0625rem; }
+  .progs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: clamp(18px, 2vw, 28px); }
+  .progs > :global(.pcard--wide) { grid-column: 1 / -1; }
+  .progs-all { display: flex; justify-content: center; }
   .cta__inner { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding-block: var(--space-l); }
   .cta h2 { color: var(--ink); max-width: 22em; }
   @media (max-width: 900px) { .about-hero__grid, .split { grid-template-columns: minmax(0, 1fr); gap: 36px; } .leader { max-width: 520px; } .portrait { order: -1; } .portrait__ring { width: min(300px, 80%); } }

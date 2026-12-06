@@ -1,0 +1,178 @@
+---
+// One page per strategic programme (content: src/data/programmes.json, from the Community Impact document).
+// Look: a full-width photo hero with the church's plum overlay, the programme's illustration, what it offers,
+// the church's own photos, "Your support", then partner and next/previous programme links.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PartnerCta from '../../components/impact/PartnerCta.astro';
+import Reveal from '../../components/impact/Reveal.astro';
+import { programmes, impact } from '../../lib/programmes.js';
+
+export function getStaticPaths() {
+  return programmes.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const prev = programmes.find((x) => x.slug === p.prev.slug);
+const next = programmes.find((x) => x.slug === p.next.slug);
+---
+<Base title={`${p.name}: ${p.title}`} description={`${p.tagline} ${p.intro}`} image={p.hero?.lg}>
+  <section class="ph on-dark" aria-labelledby="page-title">
+    {p.hero && <img class="ph__img" src={p.hero.lg} alt="" width={p.hero.w} height={p.hero.h} fetchpriority="high" decoding="async" />}
+    <div class="container ph__inner">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/about/">About us</a> / <a href="/programmes/">Our programmes</a> / <span aria-current="page">{p.name.replace(/^MFM /, '')}</span></nav>
+      <div class="ph__copy">
+        <span class="eyebrow">Programme {p.number} of {String(p.total).padStart(2, '0')} · {p.name}</span>
+        <h1 class="h1" id="page-title">{p.title}</h1>
+        <p class="ph__tag">{p.tagline}</p>
+        {p.status && <span class="ph__status">{p.status}</span>}
+        <div class="ph__actions">
+          <a class="btn btn--accent" href="#partner">Partner with us <Icon name="arrow" size={20} /></a>
+          <a class="btn btn--ghost" href="/programmes/">All seven programmes</a>
+        </div>
+      </div>
+      <nav class="ph__steps" aria-label="The seven programmes">
+        <ol role="list">
+          {programmes.map((x) => <li><a href={x.href} aria-current={x.slug === p.slug ? 'page' : undefined} title={x.name}><span class="visually-hidden">{x.name}</span><span aria-hidden="true">{x.number}</span></a></li>)}
+        </ol>
+      </nav>
+    </div>
+    {p.hero && <p class="ph__credit">{p.hero.alt}</p>}
+  </section>
+
+  <section class="section" aria-labelledby="about-title">
+    <div class="container pi">
+      <div class="stack" style="--gap:18px" data-reveal>
+        <span class="eyebrow">About the programme</span>
+        <h2 class="h2 pi__title" id="about-title">{p.tagline}</h2>
+        <p class="lead">{p.intro}</p>
+        {p.stat && (
+          <p class="pi__stat"><strong>{p.stat.value}</strong><span>{p.stat.label}</span></p>
+        )}
+      </div>
+      <figure class="pi__art" data-reveal>
+        <img src={p.art} alt="" width="1200" height="900" loading="lazy" decoding="async" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="offer-title">
+    <div class="container stack" style="--gap:28px">
+      <div class="section-head"><div><span class="eyebrow">What we do</span><h2 class="h2 po__h" id="offer-title">How {p.name.replace(/^MFM /, '')} makes a difference</h2></div></div>
+      <ol role="list" class="po">
+        {p.items.map((it, i) => (
+          <li class="po__item" data-reveal style={`--d:${(i % 3) * 70}ms`}>
+            <span class="po__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="po__text">{it}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {p.gallery.length > 0 && (
+    <section class="section" aria-label="Photos from MFM Edinburgh">
+      <div class="container pg">
+        {p.gallery.map((g, i) => (
+          <figure class:list={['pg__fig', `pg__fig--${i}`]} data-reveal>
+            <img src={g.lg} alt={g.alt} width={g.w} height={g.h} loading="lazy" decoding="async" />
+            <figcaption>{g.alt}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section section--plum on-dark ps" aria-labelledby="support-title">
+    <div class="container ps__inner" data-reveal>
+      <Icon name="heart" size={44} />
+      <h2 class="visually-hidden" id="support-title">Your support</h2>
+      <p class="ps__text"><span>Your support</span> {p.support}</p>
+    </div>
+  </section>
+
+  <PartnerCta focus={p.name} />
+
+  <nav class="section pn" aria-label="More programmes">
+    <div class="container pn__grid">
+      {[['Previous programme', prev, 'arrow-left'], ['Next programme', next, 'arrow']].map(([label, x, icon]) => (
+        <a class:list={['pn__card', { 'pn__card--next': icon === 'arrow' }]} href={x.href}>
+          {x.hero && <img src={x.hero.sm} alt="" width={x.hero.w} height={x.hero.h} loading="lazy" />}
+          <span class="pn__body">
+            <span class="pn__label">{icon === 'arrow-left' && <Icon name="arrow-left" size={18} />}{label}{icon === 'arrow' && <Icon name="arrow" size={18} />}</span>
+            <span class="pn__name">{x.number} · {x.name}</span>
+            <span class="pn__title">{x.title}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <p class="container pn__pdf"><a href={impact.pdf} download><Icon name="arrow" size={18} /> Download the full Community Impact document (PDF)</a></p>
+  </nav>
+  <Reveal />
+</Base>
+
+<style>
+  /* Hero */
+  .ph { position: relative; isolation: isolate; min-height: min(88vh, 820px); display: flex; align-items: flex-end; overflow: hidden; background: var(--plum); color: var(--white); }
+  .ph__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .ph::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(45, 8, 64, .94) 0%, rgba(87, 11, 117, .82) 42%, rgba(87, 11, 117, .25) 100%), linear-gradient(0deg, rgba(29, 27, 32, .55), rgba(29, 27, 32, 0) 50%); }
+  .ph__inner { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 56px); padding-block: clamp(28px, 3vw, 48px) clamp(40px, 5vw, 80px); }
+  .ph__copy { display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
+  .ph .h1 { font-size: clamp(2.375rem, 1.4rem + 3.8vw, 5rem); text-wrap: balance; }
+  .ph__tag { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem); color: var(--fire-yellow); }
+  .ph__status { align-self: flex-start; padding: 6px 14px; border-radius: var(--r-pill); background: var(--fire-yellow); color: var(--ink); font-weight: 700; font-size: .9375rem; }
+  .ph__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .ph__steps ol { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ph__steps a { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .5); color: var(--white); font-weight: 700; text-decoration: none; transition: background-color .2s, color .2s; }
+  .ph__steps a:hover { background: rgba(255, 255, 255, .16); }
+  .ph__steps a[aria-current='page'] { background: var(--fire-yellow); border-color: var(--fire-yellow); color: var(--ink); }
+  @media (max-width: 480px) { .ph__steps ol { gap: 6px; } .ph__steps a { width: 42px; height: 42px; font-size: .9375rem; } }
+  .ph__credit { position: absolute; right: var(--gutter); bottom: 14px; max-width: 34ch; font-size: .8125rem; color: rgba(255, 255, 255, .8); text-align: right; }
+  @media (max-width: 700px) { .ph__credit { display: none; } .ph::before { background: linear-gradient(0deg, rgba(45, 8, 64, .96) 30%, rgba(87, 11, 117, .6) 100%); } }
+
+  /* Intro */
+  .pi { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-l); align-items: center; }
+  .pi__title { color: var(--plum); }
+  .pi__stat { display: flex; align-items: center; gap: 18px; margin-top: 8px; padding: 18px 22px; border-radius: var(--r-card); background: var(--lilac); border-left: 6px solid var(--magenta-ink); }
+  .pi__stat strong { font-family: var(--font-serif); font-size: clamp(2.5rem, 2rem + 2vw, 3.75rem); line-height: 1; color: var(--magenta-ink); }
+  .pi__stat span { font-weight: 600; color: var(--ink); }
+  .pi__art { margin: 0; padding: clamp(16px, 2vw, 28px); border-radius: var(--r-panel); background: #F5F2EA; box-shadow: var(--shadow-card); }
+  .pi__art img { width: 100%; height: auto; border-radius: calc(var(--r-panel) - 8px); }
+
+  /* What we do */
+  .po__h { color: var(--plum); }
+  .po { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .po__item { display: flex; gap: 16px; align-items: flex-start; padding: 22px; border-radius: var(--r-card); background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
+  .po__no { flex: none; font-family: var(--font-serif); font-weight: 700; font-size: 1.625rem; line-height: 1; color: var(--magenta-ink); min-width: 40px; }
+  .po__text { font-size: 1.125rem; font-weight: 600; line-height: 1.4; color: var(--ink); }
+
+  /* Photos */
+  .pg { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 32px); align-items: start; }
+  .pg__fig { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .pg__fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-panel); box-shadow: var(--shadow-lift); }
+  .pg__fig--1 { margin-top: clamp(32px, 6vw, 96px); }
+  .pg__fig figcaption { color: var(--slate); font-size: .9375rem; }
+  @media (max-width: 700px) { .pg { grid-template-columns: minmax(0, 1fr); } .pg__fig--1 { margin-top: 0; } }
+
+  /* Your support */
+  .ps__inner { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; max-width: 900px; }
+  .ps__inner :global(svg) { color: var(--fire-yellow); }
+  .ps__text { font-family: var(--font-serif); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); line-height: 1.25; color: var(--white); }
+  .ps__text span { color: var(--fire-yellow); font-style: italic; }
+
+  /* Next / previous */
+  .pn__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .pn__card { display: flex; align-items: stretch; min-height: 140px; border-radius: var(--r-panel); overflow: hidden; border: 1px solid var(--line); background: var(--white); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-card); transition: transform .3s, box-shadow .3s; }
+  .pn__card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .pn__card:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
+  .pn__card img { width: 38%; object-fit: cover; }
+  .pn__card--next { flex-direction: row-reverse; text-align: right; }
+  .pn__body { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 20px 24px; flex: 1; }
+  .pn__card--next .pn__body { align-items: flex-end; }
+  .pn__label { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--purple); }
+  .pn__name { font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
+  .pn__title { font-family: var(--font-serif); font-size: 1.375rem; line-height: 1.2; color: var(--plum); }
+  .pn__pdf { margin-top: 24px; text-align: center; }
+  .pn__pdf a { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--purple); }
+  @media (max-width: 700px) { .pn__grid { grid-template-columns: minmax(0, 1fr); } }
+
+</style>

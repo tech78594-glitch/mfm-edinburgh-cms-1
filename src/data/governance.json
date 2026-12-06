@@ -5,7 +5,7 @@
     "number": "SC047721",
     "registered": "8 September 2017",
     "form": "Charitable company, registered with Companies House",
-    "company_number": "",
+    "company_number": "SC560369",
     "year_end": "31 March",
     "oscr_url": "https://www.oscr.org.uk/about-charities/search-the-register/charity-details?number=SC047721",
     "purposes": [
@@ -23,10 +23,22 @@
     "email": "info@mfmedinburgh.org"
   },
   "structure": [
-    { "title": "Board of trustees", "text": "The trustees, who are also the directors of the charitable company, are legally responsible for the church. They meet regularly, approve the budget and annual accounts, adopt and review these policies, and make sure the church acts within its governing document and the law." },
-    { "title": "Pastoral leadership", "text": "The pastor and ministers lead worship, teaching and pastoral care, and report to the trustees on the life and work of the church. MFM Edinburgh is part of the worldwide Mountain of Fire and Miracles Ministries family." },
-    { "title": "Workers and volunteers", "text": "Ministry leaders, choir, ushers, children’s and youth workers serve under clear role descriptions, are recruited safely and receive training appropriate to their role." },
-    { "title": "Accountability", "text": "Annual accounts and a trustees’ report are filed with the Office of the Scottish Charity Regulator (OSCR) every year, and are shared with members on request." }
+    {
+      "title": "Board of trustees",
+      "text": "The trustees, who are also the directors of the charitable company, are legally responsible for the church. They meet regularly, approve the budget and annual accounts, adopt and review these policies, and make sure the church acts within its governing document and the law."
+    },
+    {
+      "title": "Pastoral leadership",
+      "text": "The pastor and ministers lead worship, teaching and pastoral care, and report to the trustees on the life and work of the church. MFM Edinburgh is part of the worldwide Mountain of Fire and Miracles Ministries family."
+    },
+    {
+      "title": "Workers and volunteers",
+      "text": "Ministry leaders, choir, ushers, children’s and youth workers serve under clear role descriptions, are recruited safely and receive training appropriate to their role."
+    },
+    {
+      "title": "Accountability",
+      "text": "Annual accounts and a trustees’ report are filed with the Office of the Scottish Charity Regulator (OSCR) every year, and are shared with members on request."
+    }
   ],
   "policies": [
     {
@@ -41,7 +53,9 @@
         "Any concern is reported to the Safeguarding Coordinator straight away and passed to Police Scotland or social work where needed. We never investigate allegations ourselves.",
         "Records are kept confidentially and securely, and the policy is reviewed every year by the trustees."
       ],
-      "status": "draft", "reviewed": "", "pdf": ""
+      "status": "draft",
+      "reviewed": "",
+      "pdf": ""
     },
     {
       "id": "photography",
@@ -55,7 +69,9 @@
         "Slides containing personal or financial details are not shown in published photos or videos.",
         "Photos are stored securely and only used for church purposes."
       ],
-      "status": "draft", "reviewed": "", "pdf": ""
+      "status": "draft",
+      "reviewed": "",
+      "pdf": ""
     },
     {
       "id": "data-protection",
@@ -69,7 +85,9 @@
         "Testimonies sent through the website are only published with your permission.",
         "If you are unhappy with how we handle your data, you can complain to the Information Commissioner’s Office (ICO)."
       ],
-      "status": "draft", "reviewed": "", "pdf": ""
+      "status": "draft",
+      "reviewed": "",
+      "pdf": ""
     },
     {
       "id": "finance",
@@ -83,7 +101,9 @@
         "Annual accounts are independently examined and filed with OSCR.",
         "Gift Aid is claimed only for eligible gifts with a valid declaration."
       ],
-      "status": "draft", "reviewed": "", "pdf": ""
+      "status": "draft",
+      "reviewed": "",
+      "pdf": ""
     },
     {
       "id": "conflicts",
@@ -96,7 +116,9 @@
         "No trustee benefits from the charity unless the governing document and the law allow it.",
         "Trustees follow a code of conduct based on OSCR’s guidance for charity trustees."
       ],
-      "status": "draft", "reviewed": "", "pdf": ""
+      "status": "draft",
+      "reviewed": "",
+      "pdf": ""
     },
     {
       "id": "complaints",
@@ -109,7 +131,9 @@
         "If you are not satisfied, you can ask for your complaint to be reviewed by the trustees.",
         "Concerns about how the charity is run can also be raised with the Office of the Scottish Charity Regulator (OSCR)."
       ],
-      "status": "draft", "reviewed": "", "pdf": ""
+      "status": "draft",
+      "reviewed": "",
+      "pdf": ""
     },
     {
       "id": "whistleblowing",
@@ -122,7 +146,9 @@
         "Anyone raising a genuine concern in good faith will be protected from retaliation.",
         "Crimes are reported to Police Scotland, and serious charity matters to OSCR."
       ],
-      "status": "draft", "reviewed": "", "pdf": ""
+      "status": "draft",
+      "reviewed": "",
+      "pdf": ""
     },
     {
       "id": "equality",
@@ -134,7 +160,9 @@
         "We do not tolerate bullying, harassment or unlawful discrimination, in line with the Equality Act 2010.",
         "We make reasonable adjustments so people can take part, and welcome suggestions on how we can do better."
       ],
-      "status": "draft", "reviewed": "", "pdf": ""
+      "status": "draft",
+      "reviewed": "",
+      "pdf": ""
     },
     {
       "id": "health-safety",
@@ -147,7 +175,9 @@
         "Fire exits are kept clear and evacuation procedures are explained to ushers and workers.",
         "Electrical equipment, heaters and sound equipment are checked and used safely."
       ],
-      "status": "draft", "reviewed": "", "pdf": ""
+      "status": "draft",
+      "reviewed": "",
+      "pdf": ""
     }
   ]
 }

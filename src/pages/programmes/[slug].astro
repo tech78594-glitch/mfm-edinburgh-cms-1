@@ -19,7 +19,7 @@ const next = programmes.find((x) => x.slug === p.next.slug);
   <section class="ph on-dark" aria-labelledby="page-title">
     {p.hero && <img class="ph__img" src={p.hero.lg} alt="" width={p.hero.w} height={p.hero.h} fetchpriority="high" decoding="async" />}
     <div class="container ph__inner">
-      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/community/">Community support</a> / <a href="/community/#our-impact">Our Impact</a> / <span aria-current="page">{p.name.replace(/^MFM /, '')}</span></nav>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/community/">Our Impact</a> / <span aria-current="page">{p.name.replace(/^MFM /, '')}</span></nav>
       <div class="ph__copy">
         <span class="eyebrow">Programme {p.number} of {String(p.total).padStart(2, '0')} · {p.name}</span>
         <h1 class="h1" id="page-title">{p.title}</h1>

@@ -14,14 +14,18 @@ const cover = picture({ image: '/images/pictures/congregation-and-guests.jpg' })
 const why = impact.why;
 const pt = impact.partner;
 const subject = encodeURIComponent('Partnership enquiry');
+// page: true when this is the whole page (main heading and breadcrumb)
+const { page = false } = Astro.props;
+const Title = page ? 'h1' : 'h2';
 ---
 <!-- Cover -->
 <section class="im-cover on-dark" id="our-impact" aria-labelledby="our-impact-title">
   <div class="container im-cover__inner">
+    {page && <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Our Impact</span></nav>}
     <div class="im-cover__grid">
       <div class="stack" style="--gap:20px">
         <span class="eyebrow eyebrow--gold">Seven strategic programmes</span>
-        <h2 class="display" id="our-impact-title">Our <em>Impact</em></h2>
+        <Title class="display" id="our-impact-title">Our <em>Impact</em></Title>
         <p class="im-cover__sub">A clear framework for deeper impact and wider reach</p>
         <p class="lead">Each programme builds on twenty years of community work and sets out where partner investment will make the greatest difference.</p>
         <div class="im-cover__actions">

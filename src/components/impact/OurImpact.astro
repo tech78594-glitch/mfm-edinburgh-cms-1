@@ -1,15 +1,13 @@
 ---
-// Our impact: the church's seven strategic programmes (content: src/data/programmes.json, from the
-// Community Impact document). Look: an impact report. Deep plum cover with big outlined figures,
-// zig-zag programmes with offset colour-block photos (each links to its own page), why partner, and
-// ways to partner. Sits under Community support.
-import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import CommunitySwitch from '../components/CommunitySwitch.astro';
-import site from '../data/site.json';
-import { tel } from '../lib/format.js';
-import { programmes, impact } from '../lib/programmes.js';
-import { picture } from '../lib/pictures.js';
+// "Our Impact" section of the Community support page: the church's seven strategic programmes
+// (content: src/data/programmes.json, from the Community Impact document). Look: an impact report. Deep
+// plum cover with big outlined figures, zig-zag programmes with offset colour-block photos (each links to
+// its own page), why partner, and ways to partner. No PDF download here.
+import Icon from '../Icon.astro';
+import site from '../../data/site.json';
+import { tel } from '../../lib/format.js';
+import { programmes, impact } from '../../lib/programmes.js';
+import { picture } from '../../lib/pictures.js';
 
 const accents = ['var(--purple)', 'var(--magenta-ink)', 'var(--gold)', 'var(--fire-red)', 'var(--plum)'];
 const cover = picture({ image: '/images/pictures/congregation-and-guests.jpg' });
@@ -17,84 +15,79 @@ const why = impact.why;
 const pt = impact.partner;
 const subject = encodeURIComponent('Partnership enquiry');
 ---
-<Base title="Our impact" description="MFM Edinburgh's seven strategic programmes for lasting social change in Edinburgh: buildings, youth, food and family support, wellbeing, digital skills, belonging and a strong, sustainable charity." image={cover.lg}>
-  <!-- Cover -->
-  <section class="im-cover on-dark" aria-labelledby="page-title">
-    <div class="container im-cover__inner">
-      <div class="im-cover__top">
-        <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/community/">Community support</a> / <span aria-current="page">Our impact</span></nav>
-        <CommunitySwitch current="impact" />
-      </div>
-      <div class="im-cover__grid">
-        <div class="stack" style="--gap:20px">
-          <span class="eyebrow eyebrow--gold">Our impact · Seven strategic programmes</span>
-          <h1 class="display" id="page-title">A clear framework for deeper impact and <em>wider reach</em></h1>
-          <p class="lead">Each programme builds on twenty years of community work and sets out where partner investment will make the greatest difference.</p>
-          <div class="im-cover__actions">
-            <a class="btn btn--accent" href="#programmes">Explore the programmes <Icon name="arrow" size={20} /></a>
-            <a class="btn btn--ghost" href="#partner">Partner with us</a>
-          </div>
+<!-- Cover -->
+<section class="im-cover on-dark" id="our-impact" aria-labelledby="our-impact-title">
+  <div class="container im-cover__inner">
+    <div class="im-cover__grid">
+      <div class="stack" style="--gap:20px">
+        <span class="eyebrow eyebrow--gold">Seven strategic programmes</span>
+        <h2 class="display" id="our-impact-title">Our <em>Impact</em></h2>
+        <p class="im-cover__sub">A clear framework for deeper impact and wider reach</p>
+        <p class="lead">Each programme builds on twenty years of community work and sets out where partner investment will make the greatest difference.</p>
+        <div class="im-cover__actions">
+          <a class="btn btn--accent" href="#programmes">Explore the programmes <Icon name="arrow" size={20} /></a>
+          <a class="btn btn--ghost" href="#partner">Partner with us</a>
         </div>
-        <figure class="im-cover__photo">
-          <img src={cover.lg} alt="Members and guests of MFM Edinburgh gathered together in the church hall" width={cover.w} height={cover.h} />
-        </figure>
       </div>
-      <ul role="list" class="im-stats">
-        {impact.stats.map((st) => <li><span class="im-stats__value">{st.value}</span><span class="im-stats__label">{st.label}</span></li>)}
-      </ul>
+      <figure class="im-cover__photo">
+        <img src={cover.lg} alt="Members and guests of MFM Edinburgh gathered together in the church hall" width={cover.w} height={cover.h} />
+      </figure>
     </div>
-  </section>
+    <ul role="list" class="im-stats">
+      {impact.stats.map((st) => <li><span class:list={['im-stats__value', { 'im-stats__value--long': String(st.value).length > 5 }]}>{st.value}</span><span class="im-stats__label">{st.label}</span></li>)}
+    </ul>
+  </div>
+</section>
 
-  <!-- The seven programmes -->
-  <section class="section" id="programmes" aria-labelledby="areas-title">
-    <div class="container">
-      <div class="section-head"><div><span class="eyebrow">Our seven strategic programmes</span><h2 class="h2" id="areas-title">Where partnership will make the greatest difference</h2></div></div>
-      <ol class="im-areas">
-        {programmes.map((p, i) => (
-          <li class:list={['im-area', { 'im-area--flip': i % 2 === 1 }]} style={`--accent:${accents[i % accents.length]}`} id={p.slug}>
-            <figure class="im-area__media">
-              <a href={p.href} tabindex="-1" aria-hidden="true"><img src={p.hero.sm} alt="" width={p.hero.w} height={p.hero.h} loading="lazy" decoding="async" /></a>
-            </figure>
-            <div class="im-area__copy">
-              <span class="im-area__no" aria-hidden="true">{p.number}</span>
-              <span class="im-area__tag">{p.name}</span>
-              <h3 class="im-area__title"><a href={p.href}>{p.title}</a></h3>
-              <p class="im-area__tagline">{p.tagline}{p.status && <span class="im-area__status">{p.status}</span>}</p>
-              <p>{p.intro}</p>
-              <ul role="list" class="im-area__points">{p.items.slice(0, 4).map((it) => <li><Icon name="check" size={18} /> {it}</li>)}</ul>
-              <a class="link-arrow im-area__more" href={p.href}>Discover {p.name.replace(/^MFM /, '')}{p.items.length > 4 && ` · ${p.items.length - 4} more ways`} <Icon name="arrow" size={18} /></a>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+<!-- The seven programmes -->
+<section class="section" id="programmes" aria-labelledby="areas-title">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Our seven strategic programmes</span><h2 class="h2" id="areas-title">Where partnership will make the greatest difference</h2></div></div>
+    <ol class="im-areas">
+      {programmes.map((p, i) => (
+        <li class:list={['im-area', { 'im-area--flip': i % 2 === 1 }]} style={`--accent:${accents[i % accents.length]}`} id={p.slug}>
+          <figure class="im-area__media">
+            <a href={p.href} tabindex="-1" aria-hidden="true"><img src={p.hero.sm} alt="" width={p.hero.w} height={p.hero.h} loading="lazy" decoding="async" /></a>
+          </figure>
+          <div class="im-area__copy">
+            <span class="im-area__no" aria-hidden="true">{p.number}</span>
+            <span class="im-area__tag">{p.name}</span>
+            <h3 class="im-area__title"><a href={p.href}>{p.title}</a></h3>
+            <p class="im-area__tagline">{p.tagline}{p.status && <span class="im-area__status">{p.status}</span>}</p>
+            <p>{p.intro}</p>
+            <ul role="list" class="im-area__points">{p.items.slice(0, 4).map((it) => <li><Icon name="check" size={18} /> {it}</li>)}</ul>
+            <a class="link-arrow im-area__more" href={p.href}>Discover {p.name.replace(/^MFM /, '')}{p.items.length > 4 && ` · ${p.items.length - 4} more ways`} <Icon name="arrow" size={18} /></a>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
 
-  <!-- Why partner -->
-  <section class="section section--lilac" aria-labelledby="year-title">
-    <div class="container">
-      <div class="section-head"><div><span class="eyebrow">Why partner with MFM Edinburgh</span><h2 class="h2" id="year-title">{why.title}</h2></div><p class="im-why__text">{why.text}</p></div>
-      <ol class="im-why">
-        {why.points.map((w, i) => <li><span class="im-why__no">{String(i + 1).padStart(2, '0')}</span><p>{w}</p></li>)}
-      </ol>
-    </div>
-  </section>
+<!-- Why partner -->
+<section class="section section--lilac" aria-labelledby="year-title">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Why partner with MFM Edinburgh</span><h2 class="h2" id="year-title">{why.title}</h2></div><p class="im-why__text">{why.text}</p></div>
+    <ol class="im-why">
+      {why.points.map((w, i) => <li><span class="im-why__no">{String(i + 1).padStart(2, '0')}</span><p>{w}</p></li>)}
+    </ol>
+  </div>
+</section>
 
-  <!-- Partner with us -->
-  <section class="section im-join" id="partner" aria-labelledby="join-title">
-    <div class="container">
-      <div class="section-head"><div><span class="eyebrow">Partner with us</span><h2 class="h2" id="join-title">{pt.title}</h2></div></div>
-      <p class="im-join__intro">{pt.text}</p>
-      <ul role="list" class="im-ways">{pt.ways.map((w) => <li>{w}</li>)}</ul>
-      <ul role="list" class="grid" style="--min:260px;--gap:20px">
-        <li class="im-join__card"><span class="im-join__icon" style="--c:var(--purple)"><Icon name="mail" /></span><h3>Start a conversation</h3><p>Tell us about your organisation and the programme you’d like to support.</p><a class="link-arrow" href={`mailto:${site.emails[0]}?subject=${subject}`}>Email {site.emails[0]} <Icon name="arrow" size={18} /></a></li>
-        <li class="im-join__card"><span class="im-join__icon" style="--c:var(--gold);--fg:var(--ink)"><Icon name="phone" /></span><h3>Call us</h3><p>Speak with the church office about partnership or volunteering.</p><a class="link-arrow" href={tel(site.phones[0])}>{site.phones[0]} <Icon name="arrow" size={18} /></a></li>
-        <li class="im-join__card"><span class="im-join__icon" style="--c:var(--magenta-ink)"><Icon name="heart" /></span><h3>Give</h3><p>Every gift helps a young person, a family or a neighbour in need.</p><a class="link-arrow" href="/give/">Give online <Icon name="arrow" size={18} /></a></li>
-      </ul>
-      <p class="im-join__more">{pt.motto} · Scottish Charity SC047721 · Company No. SC560369</p>
-    </div>
-  </section>
-</Base>
+<!-- Partner with us -->
+<section class="section im-join" id="partner" aria-labelledby="join-title">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Partner with us</span><h2 class="h2" id="join-title">{pt.title}</h2></div></div>
+    <p class="im-join__intro">{pt.text}</p>
+    <ul role="list" class="im-ways">{pt.ways.map((w) => <li>{w}</li>)}</ul>
+    <ul role="list" class="grid" style="--min:260px;--gap:20px">
+      <li class="im-join__card"><span class="im-join__icon" style="--c:var(--purple)"><Icon name="mail" /></span><h3>Start a conversation</h3><p>Tell us about your organisation and the programme you’d like to support.</p><a class="link-arrow" href={`mailto:${site.emails[0]}?subject=${subject}`}>Email {site.emails[0]} <Icon name="arrow" size={18} /></a></li>
+      <li class="im-join__card"><span class="im-join__icon" style="--c:var(--gold);--fg:var(--ink)"><Icon name="phone" /></span><h3>Call us</h3><p>Speak with the church office about partnership or volunteering.</p><a class="link-arrow" href={tel(site.phones[0])}>{site.phones[0]} <Icon name="arrow" size={18} /></a></li>
+      <li class="im-join__card"><span class="im-join__icon" style="--c:var(--magenta-ink)"><Icon name="heart" /></span><h3>Give</h3><p>Every gift helps a young person, a family or a neighbour in need.</p><a class="link-arrow" href="/give/">Give online <Icon name="arrow" size={18} /></a></li>
+    </ul>
+    <p class="im-join__more">{pt.motto} · Scottish Charity SC047721 · Company No. SC560369</p>
+  </div>
+</section>
 
 <style>
   /* Cover */
@@ -102,6 +95,7 @@ const subject = encodeURIComponent('Partnership enquiry');
   .im-cover__inner { display: flex; flex-direction: column; gap: clamp(28px, 1rem + 2.5vw, 56px); }
   .im-cover__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
   .im-cover__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 1rem + 3vw, 72px); align-items: center; }
+  .im-cover__sub { font-family: var(--font-serif); font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); line-height: 1.2; color: var(--white); }
   .im-cover .display em { font-style: italic; color: var(--fire-yellow); }
   .im-cover .lead { color: #E8D6F1; max-width: 34em; }
   .im-cover__photo { margin: 0; position: relative; }
@@ -111,6 +105,8 @@ const subject = encodeURIComponent('Partnership enquiry');
   .im-stats li { display: flex; flex-direction: column; gap: 8px; padding: 24px 24px 4px 0; }
   .im-stats li + li { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.14); }
   .im-stats__value { font-family: var(--font-serif); font-weight: 700; font-size: clamp(3rem, 2rem + 3vw, 5rem); line-height: 1; color: transparent; -webkit-text-stroke: 2px var(--fire-yellow); }
+  .im-stats li { min-width: 0; }
+  .im-stats__value--long { font-size: clamp(2.25rem, 1.2rem + 2.4vw, 3.75rem); }
   .im-stats__label { color: #E8D6F1; max-width: 18em; }
 
   /* Areas */

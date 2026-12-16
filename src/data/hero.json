@@ -1,5 +1,5 @@
 {
-  "_help": "Home page slideshow. Easiest to edit in the admin page (/admin/ → Home slideshow). Each slide needs an image, a title and 'alt' text describing the picture (type out any words on it). Optional: 'badge' (small label), 'show' false to hide it, and 'from'/'until' dates (YYYY-MM-DD) to show it only for a season.",
+  "_help": "Home page slideshow. Easiest to edit in the admin page (/admin/ → Home slideshow). Each slide needs an image, a title and 'alt' text describing the picture (type out any words on it). Optional: 'badge' (small label), 'show' false to hide it, and 'from'/'until' dates (YYYY-MM-DD) to show it only for a season. A slide with no image is shown as words on a plum background; put *stars* around a word to highlight it.",
   "seconds_per_slide": 7,
   "slides": [
     {
@@ -10,9 +10,18 @@
       "title": "A house of prayer in the heart of Leith",
       "text": "Spirit-filled worship, sound Bible teaching and prayer that changes things. Whoever you are and whatever you are facing, you are welcome here.",
       "button_text": "Plan your visit",
-      "button_link": "services.html#plan",
+      "button_link": "/services/#plan",
       "button2_text": "Watch a service",
-      "button2_link": "videos.html"
+      "button2_link": "/videos/"
+    },
+    {
+      "eyebrow": "Community support",
+      "title": "No one should face hard times *alone*",
+      "text": "Whatever you are facing, you do not have to face it alone. Our help is free, confidential and open to everyone, whatever your faith.",
+      "button_text": "Get support",
+      "button_link": "/community/",
+      "button2_text": "Our impact",
+      "button2_link": "/community/#our-impact"
     },
     {
       "image": "/images/hero/70-days-fasting-prayer-2026.jpg",
@@ -21,9 +30,9 @@
       "title": "Dry bones shall live again",
       "text": "“O ye dry bones, hear the word of the Lord.” Ezekiel 37:4. Join the church family as we seek God together in fasting and prayer.",
       "button_text": "See prayer times",
-      "button_link": "services.html",
+      "button_link": "/services/",
       "button2_text": "Upcoming events",
-      "button2_link": "events.html"
+      "button2_link": "/events/"
     },
     {
       "image": "/images/hero/2026-theme-youth-throne.jpg",
@@ -32,9 +41,9 @@
       "title": "Our Year of Great Deliverance & Fresh Glory",
       "text": "Genesis 45:7 · 1 Chronicles 11:14 · Psalm 18:50 · Job 29:20 · Luke 4:18",
       "button_text": "Join us on Sunday",
-      "button_link": "services.html#plan",
+      "button_link": "/services/#plan",
       "button2_text": "What we believe",
-      "button2_link": "about.html#beliefs"
+      "button2_link": "/about/#beliefs"
     },
     {
       "image": "/images/hero/2026-theme-youth-crown.jpg",
@@ -43,7 +52,7 @@
       "title": "Singles & Youth Prayer Day",
       "text": "First Sunday of every month, 13:00 – 15:00. Young people and singles, come and pray with us.",
       "button_text": "See all programmes",
-      "button_link": "services.html#monthly",
+      "button_link": "/services/#monthly",
       "button2_text": "",
       "button2_link": ""
     }

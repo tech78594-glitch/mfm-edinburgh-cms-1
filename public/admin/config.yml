@@ -50,16 +50,18 @@ collections:
             hint: Drag slides to change their order. The first slide shows first.
             fields:
               - name: image
-                label: Poster or photo
+                label: Poster or photo (optional)
                 widget: image
-                hint: Wide images work best (about 1600 × 900). JPG or PNG, not HEIC.
+                required: false
+                hint: 'Wide images work best (about 1600 × 900). JPG or PNG, not HEIC. Leave empty for a words-only slide on the plum background.'
               - name: alt
                 label: Describe the image
                 widget: text
+                required: false
                 hint: For people who can’t see the picture. Type out any words that appear on the poster.
               - { name: badge, label: Small label (optional), widget: string, required: false, hint: 'e.g. “2026 · Year of Great Deliverance & Fresh Glory”' }
               - { name: eyebrow, label: Line above the title (optional), widget: string, required: false }
-              - { name: title, label: Title, widget: string }
+              - { name: title, label: Title, widget: string, hint: 'Put *stars* around a word to highlight it, e.g. No one should face hard times *alone*' }
               - { name: text, label: Text (optional), widget: text, required: false }
               - { name: button_text, label: Main button text (optional), widget: string, required: false }
               - { name: button_link, label: Main button link, widget: string, required: false, hint: 'A page such as /services/ or a full https:// address' }

@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import CommunitySwitch from '../components/CommunitySwitch.astro';
+import OurImpact from '../components/impact/OurImpact.astro';
 import site from '../data/site.json';
 import c from '../data/community.json';
 import { tel, safeUrl } from '../lib/format.js';
@@ -18,7 +19,7 @@ const accent = {
 const urgent = c.services.find((g) => g.group === 'Urgent help')?.items ?? [];
 const mail = `mailto:${site.emails[0]}?subject=${encodeURIComponent('Community support')}`;
 ---
-<Base title="Community support" description="Free, confidential support from MFM Edinburgh: prayer and counsel, hospital and home visits, bereavement support, help for newcomers, and links to trusted local services in Edinburgh.">
+<Base title="Community support and our impact" description="Free, confidential support from MFM Edinburgh, links to trusted local services in Edinburgh, and Our Impact: the church's seven strategic programmes for lasting social change.">
   <div class="cs">
     <!-- Hero -->
     <section class="cs-hero" aria-labelledby="page-title">
@@ -26,8 +27,8 @@ const mail = `mailto:${site.emails[0]}?subject=${encodeURIComponent('Community s
         <div class="stack cs-hero__copy" style="--gap:22px">
           <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Community support</span></nav>
           <CommunitySwitch current="support" />
-          <span class="eyebrow">Community support</span>
-          <h1 class="display" id="page-title">No one should face hard times <em>alone</em></h1>
+          <span class="eyebrow">Here for you</span>
+          <h1 class="display" id="page-title">Community <em>support</em></h1>
           <p class="lead">{c.intro}</p>
           <div class="cluster">
             <a class="btn btn--primary" href={tel(site.phones[0])}><Icon name="phone" size={20} /> Call {site.phones[0]}</a>
@@ -109,17 +110,8 @@ const mail = `mailto:${site.emails[0]}?subject=${encodeURIComponent('Community s
       </div>
     </section>
 
-    <!-- Impact teaser -->
-    <section class="cs-impact on-dark" aria-labelledby="impact-teaser-title">
-      <div class="container cs-impact__inner">
-        <div class="stack" style="--gap:10px">
-          <span class="eyebrow eyebrow--gold">Our impact</span>
-          <h2 class="h2" id="impact-teaser-title">See how the church serves Leith and the city</h2>
-          <p>Prayer, children and young people, a welcome for newcomers, care for families and music that lifts the community.</p>
-        </div>
-        <a class="btn btn--accent" href="/impact/">Read about our impact <Icon name="arrow" size={20} /></a>
-      </div>
-    </section>
+    <!-- Our Impact: the seven strategic programmes -->
+    <OurImpact />
 
     <!-- Volunteer -->
     <section class="cs-serve" aria-labelledby="serve-title">

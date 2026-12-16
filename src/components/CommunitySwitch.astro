@@ -1,10 +1,10 @@
 ---
-// Community support / Our impact switch (Our impact sits under Community support).
+// Jumps between the two parts of the Community support page: support, and Our Impact.
 const { current = 'support' } = Astro.props;
 ---
 <nav class="community-switch" aria-label="Community sections">
   <a href="/community/" aria-current={current === 'support' ? 'page' : undefined}>Community support</a>
-  <a href="/impact/" aria-current={current === 'impact' ? 'page' : undefined}>Our impact</a>
+  <a href="/community/#our-impact">Our Impact</a>
 </nav>
 
 <style>

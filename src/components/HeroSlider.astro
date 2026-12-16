@@ -11,8 +11,9 @@ import { safeUrl } from '../lib/format.js';
 import { img, inSeason } from '../lib/images.js';
 // Slides are edited in the admin page (or src/data/hero.json). A slide shows when "show" isn't switched off
 // and today is between its optional "from" and "until" dates (the site rebuilds every day).
-const slides = (hero.slides || []).filter((s) => s.title && safeUrl(s.image) && inSeason(s))
-  .map((s) => ({ ...s, image: img(s.image)?.src || s.image }));
+// A slide without an image is a text-only slide (plum background, large centred words).
+const slides = (hero.slides || []).filter((s) => s.title && (!s.image || safeUrl(s.image)) && inSeason(s))
+  .map((s) => ({ ...s, image: s.image ? img(s.image)?.src || s.image : '' }));
 // Never leave the home page without a slideshow: if every slide is out of season, show the first one
 if (!slides.length && hero.slides?.[0]) slides.push(hero.slides[0]);
 const seconds = Math.max(4, Number(hero.seconds_per_slide) || 7);
@@ -21,20 +22,20 @@ const seconds = Math.max(4, Number(hero.seconds_per_slide) || 7);
   <h1 class="visually-hidden">MFM Edinburgh: a house of prayer in the heart of Leith</h1>
   <div class="hero-slider__track" aria-live="off">
     {slides.map((s, i) => (
-      <div class:list={['hero-slide', { 'is-active': i === 0 }]} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
-        <img class="hero-slide__bg" src={s.image} alt="" aria-hidden="true" loading={i ? 'lazy' : 'eager'} />
+      <div class:list={['hero-slide', { 'is-active': i === 0, 'hero-slide--text': !s.image }]} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
+        {s.image && <img class="hero-slide__bg" src={s.image} alt="" aria-hidden="true" loading={i ? 'lazy' : 'eager'} />}
         <div class="container hero-slide__inner">
           <div class="hero-slide__copy">
             {s.badge && <span class="tag">{s.badge}</span>}
             {s.eyebrow && <span class="eyebrow">{s.eyebrow}</span>}
-            <h2 class="h1 hero-slide__title">{s.title}</h2>
+            <h2 class="h1 hero-slide__title">{s.title.split(/\*([^*]+)\*/).map((part, k) => (k % 2 ? <em>{part}</em> : part))}</h2>
             {s.text && <p class="lead">{s.text}</p>}
             <div class="cluster">
               {s.button_text && safeUrl(s.button_link) && <a class="btn btn--accent" href={safeUrl(s.button_link)}>{s.button_text} <Icon name="arrow" size={20} /></a>}
               {s.button2_text && safeUrl(s.button2_link) && <a class="btn btn--ghost" href={safeUrl(s.button2_link)}>{s.button2_text}</a>}
             </div>
           </div>
-          <figure class="hero-slide__media"><img src={s.image} alt={s.alt || s.title} loading={i ? 'lazy' : 'eager'} /></figure>
+          {s.image && <figure class="hero-slide__media"><img src={s.image} alt={s.alt || s.title} loading={i ? 'lazy' : 'eager'} /></figure>}
         </div>
       </div>
     ))}
@@ -73,6 +74,14 @@ const seconds = Math.max(4, Number(hero.seconds_per_slide) || 7);
 
   .hero-slide__inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 1rem + 2.2vw, 56px); align-items: center; padding-block: clamp(40px, 1.5rem + 3vw, 88px) 176px; min-height: clamp(600px, 420px + 22vw, 800px); }
   .hero-slide__copy { display: flex; flex-direction: column; gap: 20px; }
+  /* Text-only slide: no picture, just the words on the church's plum */
+  .hero-slide--text { background: radial-gradient(80% 110% at 80% 0%, #8a1fb3 0%, var(--plum) 50%, #3A0750 100%); }
+  .hero-slide--text::before { background: none !important; }
+  .hero-slide--text .hero-slide__inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .hero-slide--text .hero-slide__copy { align-items: center; max-width: 900px; }
+  .hero-slide--text .hero-slide__title { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem); line-height: 1.02; text-wrap: balance; }
+  .hero-slide--text .hero-slide__title em { font-style: italic; color: var(--fire-yellow); }
+  .hero-slide--text .cluster { justify-content: center; }
   .hero-slide__copy .tag { align-self: flex-start; }
   .hero-slide__copy .lead { max-width: 34em; }
 

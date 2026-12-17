@@ -15,15 +15,6 @@
       "button2_link": "/videos/"
     },
     {
-      "eyebrow": "We are here for you",
-      "title": "No one should face hard times *alone*",
-      "text": "Whatever you are facing, you do not have to face it alone. Our help is free, confidential and open to everyone, whatever your faith.",
-      "button_text": "Talk to us",
-      "button_link": "/contact/",
-      "button2_text": "Our impact",
-      "button2_link": "/community/"
-    },
-    {
       "image": "/images/hero/70-days-fasting-prayer-2026.jpg",
       "alt": "MFM banner: 70 Days Fasting and Prayer 2026. Theme: Dry Bones Shall Live Again, Ezekiel 37:4.",
       "eyebrow": "70 Days Fasting and Prayer 2026",
@@ -55,6 +46,15 @@
       "button_link": "/services/#monthly",
       "button2_text": "",
       "button2_link": ""
+    },
+    {
+      "eyebrow": "We are here for you",
+      "title": "No one should face hard times *alone*",
+      "text": "Whatever you are facing, you do not have to face it alone. Our help is free, confidential and open to everyone, whatever your faith.",
+      "button_text": "Talk to us",
+      "button_link": "/contact/",
+      "button2_text": "Our impact",
+      "button2_link": "/community/"
     }
   ]
 }

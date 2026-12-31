@@ -56,7 +56,7 @@ const Title = page ? 'h1' : 'h2';
           <div class="im-area__copy">
             <span class="im-area__no" aria-hidden="true">{p.number}</span>
             <span class="im-area__tag">{p.name}</span>
-            <h3 class="im-area__title"><a href={p.href}>{p.title}</a></h3>
+            <h4 class="im-area__title"><a href={p.href}>{p.title}</a></h4>
             <p class="im-area__tagline">{p.tagline}{p.status && <span class="im-area__status">{p.status}</span>}</p>
             <p>{p.intro}</p>
             <ul role="list" class="im-area__points">{p.items.slice(0, 4).map((it) => <li><Icon name="check" size={18} /> {it}</li>)}</ul>

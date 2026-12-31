@@ -12,7 +12,18 @@
 // Set API_URL below to the Worker's address (or set CONTENT_API_URL in the build's environment).
 // If the database can't be reached, the build carries on with the files already in the repo.
 // Skipped on your own computer unless you run it yourself: `node scripts/pull-d1.mjs --force`.
+// Newest edit wins: a page's D1 copy is used only if it was saved AFTER the last change to its file in GitHub.
+// Without this, an old copy in the database silently replaced edits made to src/data/*.json in GitHub.
 import { writeFile, readdir, unlink, mkdir } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+
+/** When the repo file was last changed in git (null if git can't tell) */
+function repoDate(file) {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', file], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return out ? new Date(out) : null;
+  } catch { return null; }
+}
 
 const API_URL = 'https://mfm-edinburgh-cms-1.lightisdavid7.workers.dev/'; // ← paste your workers.dev address
 const D1_KEYS = ['site', 'events', 'services', 'give', 'governance', 'community', 'impact'];
@@ -20,10 +31,13 @@ const D1_KEYS = ['site', 'events', 'services', 'give', 'governance', 'community'
 const online = process.env.CI || process.env.WORKERS_CI || process.env.CF_PAGES || process.argv.includes('--force');
 const base = (process.env.CONTENT_API_URL || API_URL).replace(/\/+$/, '');
 
-async function getJson(path) {
+async function getJson(path, withDate = false) {
   const res = await fetch(base + path, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
-  return res.json();
+  const data = await res.json();
+  if (!withDate) return data;
+  const lm = res.headers.get('last-modified');
+  return { data, saved: lm ? new Date(lm) : null };
 }
 
 async function main() {
@@ -36,8 +50,13 @@ async function main() {
   let ok = 0;
   for (const key of D1_KEYS) {
     try {
-      const data = await getJson(`/api/content/${key}`);
+      const { data, saved } = await getJson(`/api/content/${key}`, true);
       if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error(`${key}: not a JSON object`);
+      const changed = repoDate(`src/data/${key}.json`);
+      if (changed && (!saved || saved <= changed)) {
+        console.log(`D1: kept src/data/${key}.json from the repo (changed ${changed.toISOString()}, newer than the database copy${saved ? ` from ${saved.toISOString()}` : ''})`);
+        continue;
+      }
       await writeFile(`src/data/${key}.json`, JSON.stringify(data, null, 2) + '\n');
       ok++;
     } catch (e) {

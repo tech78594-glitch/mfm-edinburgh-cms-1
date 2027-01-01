@@ -9,6 +9,7 @@ The changing parts of the website are edited in the browser at **`/admin/`**
 | **Social media & uploaded videos** | Posts from YouTube, TikTok, Facebook and Instagram, and short uploaded videos. They show on the Gallery page, and videos also show on the Videos page (in the "Clips & social" tab) |
 | **Pictures page** | The opening photos and the chapters of the lookbook: photos, titles, captions, the scroll animation for each chapter, and seasonal chapters |
 | **Gallery page** | Photo albums. The Pictures page photos appear in the Gallery automatically, as their own album |
+| **About us page** | All the words and photos on the About us page: top of the page, Who we are, Our name, Our story, mission, vision, statement of faith and the bottom banner. The Community impact and seven programmes sections come from the Our Impact data |
 | **Testimonies** | Testimonies, grouped by month |
 
 The page layouts, colours and animations stay as they are; the editor only changes the content.
@@ -101,7 +102,7 @@ Content lives in `src/data/*.json` and uploaded files in `public/images/uploads/
 | What | Where |
 |---|---|
 | Editor settings (which fields can be edited) | `public/admin/config.yml` |
-| Content | `src/data/hero.json`, `media.json`, `pictures.json`, `gallery.json`, `testimonies.json` |
+| Content | `src/data/hero.json`, `media.json`, `pictures.json`, `gallery.json`, `testimonies.json`, `about.json` |
 | Uploaded files | `public/images/uploads/` (web copies are generated into `public/images/_auto/` at build time and aren't committed) |
 | Defaults that fill in anything an editor leaves out | `src/lib/pictures.js`, `src/lib/social.js`, `src/lib/images.js` |
 | Live check, sign-in and the D1 database API | `worker/index.js` (the D1 routes switch on once the database is added in `wrangler.jsonc`) |

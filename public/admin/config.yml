@@ -1,5 +1,5 @@
 # Content editor settings (Sveltia CMS) for the MFM Edinburgh website.
-# Open https://<your site>/admin/ to edit the Home slideshow, Videos, Pictures, Gallery and Testimonies
+# Open https://<your site>/admin/ to edit the Home slideshow, Videos, Pictures, Gallery, About us and Testimonies
 # without touching any code. Each save is committed to GitHub and the site rebuilds itself.
 #
 # When this template moves to the main website, change "repo" below (and in index.html) to the new repository.
@@ -236,6 +236,114 @@ collections:
                   - { name: alt, label: Caption, widget: string, hint: 'Describe the photo in one sentence.' }
                   - { name: w, widget: hidden }
                   - { name: h, widget: hidden }
+
+      # ───────────────────────── About us page ─────────────────────────
+      - name: about
+        label: About us page
+        file: src/data/about.json
+        media_folder: /public/images/uploads/about
+        public_folder: /images/uploads/about
+        fields:
+          - { name: _help, widget: hidden }
+          - { name: seo_description, label: Search engine description, widget: text, hint: 'One or two sentences shown by Google and when the page is shared.' }
+          - name: hero
+            label: Top of the page
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Small line above the title, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: lead, label: Introduction, widget: text, required: false }
+              - { name: photo, label: Round photo, widget: image, hint: 'A photo with the faces in the middle works best (it is cropped to a circle). JPG or PNG, not HEIC.' }
+              - { name: photo_alt, label: Describe the photo, widget: string, hint: Read out to people who can’t see it. }
+              - { name: caption, label: Caption under the photo, widget: string, required: false }
+          - name: who
+            label: Who we are
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Small line above the heading, widget: string }
+              - { name: title, label: Heading, widget: string }
+              - { name: photo, label: Photo, widget: image, hint: 'JPG or PNG, not HEIC.' }
+              - { name: photo_alt, label: Describe the photo, widget: string }
+              - { name: photo_title, label: Name under the photo, widget: string }
+              - { name: photo_subtitle, label: Line under the name, widget: string, required: false }
+              - { name: lead, label: Opening sentence (larger text), widget: text, required: false }
+              - name: paragraphs
+                label: Paragraphs
+                label_singular: paragraph
+                widget: list
+                field: { name: text, label: Paragraph, widget: text }
+          - name: impact_photos
+            label: Community impact photos
+            widget: object
+            collapsed: true
+            hint: The words and numbers in the Community impact and seven programmes sections come from the Our Impact page.
+            fields:
+              - { name: main, label: Large photo, widget: image }
+              - { name: main_alt, label: Describe the large photo, widget: string }
+              - { name: serve, label: Photo beside “Who we serve”, widget: image }
+              - { name: serve_alt, label: Describe that photo, widget: string }
+          - name: name
+            label: Our name (three cards)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Small line above the heading, widget: string }
+              - { name: title, label: Heading, widget: string }
+              - name: cards
+                label: Cards
+                label_singular: card
+                widget: list
+                min: 3
+                max: 3
+                summary: '{{fields.title}}'
+                hint: 'Three cards in this order: Mountain, Fire, Miracles (their colours and icons stay the same).'
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+          - name: story
+            label: Our story (timeline)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Small line above the heading, widget: string }
+              - { name: title, label: Heading, widget: string }
+              - name: items
+                label: Timeline steps
+                label_singular: step
+                widget: list
+                summary: '{{fields.when}}'
+                fields:
+                  - { name: when, label: Year or label, widget: string, hint: 'e.g. 1989 or Today' }
+                  - { name: text, label: What happened, widget: text }
+          - { name: mission, label: Our mission, widget: text, hint: 'Quotation marks are added automatically.' }
+          - name: vision
+            label: Our vision
+            label_singular: point
+            widget: list
+            field: { name: point, label: Point, widget: string }
+          - name: beliefs
+            label: What we believe
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Small line above the heading, widget: string }
+              - { name: title, label: Heading, widget: string }
+              - name: items
+                label: Statement of faith
+                label_singular: belief
+                widget: list
+                hint: Numbered automatically in this order.
+                field: { name: belief, label: Belief, widget: text }
+          - name: cta
+            label: Orange banner at the bottom
+            widget: object
+            collapsed: true
+            fields:
+              - { name: text, label: Words, widget: string }
+              - { name: button_text, label: Button text, widget: string }
+              - { name: button_link, label: Button link, widget: string, hint: 'A page such as /services/#plan or a full https:// address' }
 
       # ───────────────────────── Testimonies ─────────────────────────
       - name: testimonies

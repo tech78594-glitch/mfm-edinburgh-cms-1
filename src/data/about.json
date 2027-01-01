@@ -1,0 +1,104 @@
+{
+  "_help": "Words and photos on the About us page. The Community impact and seven programmes sections come from the Our Impact data (src/data/programmes.json).",
+  "seo_description": "MFM Edinburgh is a non-denominational, Spirit-filled fellowship in Leith and part of Mountain of Fire and Miracles Ministries worldwide. Our story, mission, vision and beliefs.",
+  "hero": {
+    "eyebrow": "About MFM Edinburgh",
+    "title": "Preaching salvation, practising holiness, ministering deliverance",
+    "lead": "A non-denominational, Spirit-filled fellowship in Leith and part of Mountain of Fire and Miracles Ministries worldwide.",
+    "photo": "/images/general-overseer-and-wife-picture.jpg",
+    "photo_alt": "The General Overseer of Mountain of Fire and Miracles Ministries and his wife",
+    "caption": "Our General Overseer and his wife"
+  },
+  "who": {
+    "eyebrow": "Who we are",
+    "title": "Raising an army of prayer warriors",
+    "photo": "/images/regional-overseer-and-wife.jpg",
+    "photo_alt": "The Regional Overseer of MFM Edinburgh and his wife, smiling as they sit together in a service",
+    "photo_title": "Our Regional Overseer and his wife",
+    "photo_subtitle": "Mountain of Fire and Miracles Ministries, Edinburgh",
+    "lead": "We are committed to raising believers who pray with power and expose the works of darkness, ready for the end-time revival.",
+    "paragraphs": [
+      "MFM is a full gospel ministry devoted to the revival of apostolic signs, Holy Ghost fire and the unlimited power of God to deliver to the uttermost. Absolute holiness, within and without, is taught openly as the greatest safeguard and a condition for heaven.",
+      "We see aggressive prayer as an aid to spiritual focus. At MFM Prayer City, prayer continues 24 hours a day, 7 days a week. We believe sound Bible knowledge is essential for good Christian living, and that Spirit-filled praise brings the presence of God among us."
+    ]
+  },
+  "impact_photos": {
+    "main": "/images/pictures/congregation-and-guests.jpg",
+    "main_alt": "Members and guests of MFM Edinburgh gathered together in the church hall",
+    "serve": "/images/pictures/community-guests.jpg",
+    "serve_alt": "Community guests sharing at the front of the church hall"
+  },
+  "name": {
+    "eyebrow": "Our name",
+    "title": "Mountain. Fire. Miracles.",
+    "cards": [
+      {
+        "title": "Mountain",
+        "text": "The mountain top is a place of victory, above the powers of darkness, where God’s servants do exploits."
+      },
+      {
+        "title": "Fire",
+        "text": "“He shall baptize you with the Holy Ghost, and with fire” (Matthew 3:11). The baptism of fire is the best thing that can happen to anyone."
+      },
+      {
+        "title": "Miracles",
+        "text": "When you reach the mountain top and receive the fire, miracles follow."
+      }
+    ]
+  },
+  "story": {
+    "eyebrow": "Our story",
+    "title": "From a living room to every continent",
+    "items": [
+      {
+        "when": "1989",
+        "text": "Dr Daniel Kolawole Olukoya calls a Wednesday prayer meeting in his living room. 24 people attend, and verifiable miracles follow."
+      },
+      {
+        "when": "Growth",
+        "text": "The meetings move to 60 Old Yaba Road, then to 13 Olasimbo Street, Onike, Yaba — a former slum that becomes the International Headquarters."
+      },
+      {
+        "when": "1994",
+        "text": "The name Mountain of Fire and Miracles Ministries is revealed in prayer, and the church holds its first service on 24 April."
+      },
+      {
+        "when": "Today",
+        "text": "Branches on every continent — including our congregation here at 13 Bangor Road, Leith."
+      }
+    ]
+  },
+  "mission": "To spread the gospel of our Lord Jesus Christ all over the world.",
+  "vision": [
+    "Revive apostolic signs, wonders and miracles",
+    "Gather children of God who have been lost in dead churches",
+    "Train believers in the art and science of spiritual warfare",
+    "Help believers receive the Holy Ghost baptism and fire, and walk daily with the Holy Spirit",
+    "Build an aggressive, victorious end-time army for the Lord",
+    "Build heaven-bound Christians — our priority is that people make heaven",
+    "Build up prayer eagles"
+  ],
+  "beliefs": {
+    "eyebrow": "What we believe",
+    "title": "Our statement of faith",
+    "items": [
+      "The Scriptures are the inspired Word of God, the only basis for our faith and fellowship",
+      "The fall of mankind, requiring redemption through the Blood of Jesus Christ",
+      "Salvation through the redeeming work of Jesus Christ and the regenerating work of the Holy Spirit",
+      "The Baptism of the Holy Spirit (Acts 2:4; 10:44; 19:1–6)",
+      "Restitution for past wrongs where possible",
+      "The ordinances of the Lord’s Supper and Water Baptism",
+      "The Church Universal, visible and invisible",
+      "A ministry divinely called and scripturally ordained",
+      "Divine healing, as provided by the Lord Jesus Christ",
+      "The Rapture, the Marriage Supper of the Lamb and the second coming of Christ",
+      "The Millennial Reign of Christ and the Final Judgment",
+      "The New Heaven and the New Earth"
+    ]
+  },
+  "cta": {
+    "text": "Hold your peace and let the Lord fight your battle as you worship with us.",
+    "button_text": "Plan your visit",
+    "button_link": "/services/#plan"
+  }
+}

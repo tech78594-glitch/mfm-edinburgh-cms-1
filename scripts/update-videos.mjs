@@ -6,7 +6,7 @@ const FILE = new URL('../src/data/videos.json', import.meta.url);
 const data = JSON.parse(fs.readFileSync(FILE, 'utf8'));
 const KEEP = 12;
 // Worldwide channel posts the same service in several languages; keep the English uploads.
-const FOREIGN = /YORUBA|IGBO|HAUSA|HEURE|SERVICE (SPECIAL )?DE|DIMANCHE|\bDU \d|FRENCH|PORTUG|ESPA|PROGRAMME DU|ORATEUR|MANNE|POUVOIR|PRI[EÈ]RE/i;
+const FOREIGN = /YORUBA|IGBO|HAUSA|HEURE|SERVICE (SPECIAL )?DE|DIMANCHE|\bDU \d|FRENCH|PORTUG|ESPA|PROGRAMME DU|ORATEUR|MANNE|POUVOIR|PRI[EÈ]RE|R[EÉ]UNION|C[EÉ]LIBATAIRES/i;
 
 const clean = (t) => t.replace(/\|/g, ' | ').replace(/\s+/g, ' ').replace(/ \| \| /g, ' | ').trim();
 
@@ -22,7 +22,7 @@ function collect(node, out) {
     // Skip upcoming premieres/livestreams: they can't be watched yet. Keep streams that are live right now.
     const scheduled = meta.includes('Scheduled') || badges.some((t) => /upcoming|premiere/i.test(t));
     const live = !scheduled && (badges.includes('LIVE') || JSON.stringify(v).includes('LIVE_NOW'));
-    if (!/^[\w-]{11}$/.test(v.contentId || '')) continue; // only well-formed YouTube video IDs
+    if (!/^[\w-]{11}$/.test(v.contentId || '')) return; // only well-formed YouTube video IDs
     out.push({ id: v.contentId, title: clean(md.title?.content || ''), length, scheduled, live });
     return;
   }

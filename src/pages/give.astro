@@ -12,7 +12,7 @@ const rows = [
   ['Sort code', b.sort_code, true],
   ['Account number', b.account_number, true],
   ['IBAN', b.iban, true],
-  ['BIC / SWIFT', b.bic, true],
+  ['SWIFT', b.bic, true],
 ];
 const isPlaceholder = /placeholder/i.test(JSON.stringify(b)) || b.account_number === '12345678';
 ---

@@ -14,8 +14,8 @@
       "button2_text": "Watch a service",
       "button2_link": "/videos/",
       "show": true,
-      "from": "",
-      "until": ""
+      "from": "2027-01-01",
+      "until": "2027-12-31"
     },
     {
       "image": "/images/uploads/hero/1000045630.jpg",
@@ -29,8 +29,8 @@
       "button2_text": "Upcoming events",
       "button2_link": "/events/",
       "show": true,
-      "from": "",
-      "until": ""
+      "from": "2027-01-01",
+      "until": "2027-12-31"
     },
     {
       "image": "/images/hero/2026-theme-youth-throne.jpg",

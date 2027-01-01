@@ -3,58 +3,64 @@
   "seconds_per_slide": 7,
   "slides": [
     {
-      "image": "/images/hero/2026-theme-banner.jpg",
-      "alt": "MFM 2026 theme banner: My Year of Great Deliverance and Fresh Glory, with a golden crown. Genesis 45:7, 1 Chronicles 11:14, Psalm 18:50, Job 29:20, Luke 4:18–19.",
-      "badge": "2026 · Year of Great Deliverance & Fresh Glory",
+      "image": "/images/uploads/hero/pasted-image-1798804425244.png",
+      "alt": "MFM 2027 theme banner: My Year of Uncommon Signs and Unusual Wonders, with the Hand of God. Exodus 15:11, Isaiah 8:18, Acts 4:29-30.",
+      "badge": "2027 · Year of Uncommon Signs & Unusual Wonders",
       "eyebrow": "Welcome to MFM Edinburgh",
       "title": "A house of prayer in the heart of Leith",
       "text": "Spirit-filled worship, sound Bible teaching and prayer that changes things. Whoever you are and whatever you are facing, you are welcome here.",
       "button_text": "Plan your visit",
       "button_link": "/services/#plan",
       "button2_text": "Watch a service",
-      "button2_link": "/videos/"
+      "button2_link": "/videos/",
+      "show": true,
+      "from": "2027-01-01",
+      "until": "2027-12-31"
     },
     {
-      "image": "/images/hero/70-days-fasting-prayer-2026.jpg",
-      "alt": "MFM banner: 70 Days Fasting and Prayer 2026. Theme: Dry Bones Shall Live Again, Ezekiel 37:4.",
-      "eyebrow": "70 Days Fasting and Prayer 2026",
-      "title": "Dry bones shall live again",
-      "text": "“O ye dry bones, hear the word of the Lord.” Ezekiel 37:4. Join the church family as we seek God together in fasting and prayer.",
-      "button_text": "See prayer times",
-      "button_link": "/services/",
-      "button2_text": "Upcoming events",
-      "button2_link": "/events/"
-    },
-    {
-      "image": "/images/hero/2026-theme-youth-throne.jpg",
-      "alt": "MFM 2026 theme poster: a golden throne, crown and sceptre in the clouds. Our Year of Great Deliverance and Fresh Glory. Genesis 45:7, 1 Chronicles 11:14, Psalm 18:50, Job 29:20, Luke 4:18.",
-      "eyebrow": "Our 2026 theme",
-      "title": "Our Year of Great Deliverance & Fresh Glory",
-      "text": "Genesis 45:7 · 1 Chronicles 11:14 · Psalm 18:50 · Job 29:20 · Luke 4:18",
+      "image": "/images/uploads/hero/1000045629.jpg",
+      "alt": "MFM 2027 theme poster: uncommon signs and unusual wonders. Our Year of Uncommon Signs and Unusual Wonders. Exodus 15:11, Isaiah 8:18, Acts 4:29-30.",
+      "badge": "",
+      "eyebrow": "Our 2027 theme",
+      "title": "Our Year of Uncommon Signs and Unusual Wonders",
+      "text": "Exodus 15:11 · Isaiah 8:18 · Acts 4:29-30",
       "button_text": "Join us on Sunday",
       "button_link": "/services/#plan",
       "button2_text": "What we believe",
-      "button2_link": "/about/#beliefs"
+      "button2_link": "/about/#beliefs",
+      "show": true,
+      "from": "",
+      "until": ""
     },
     {
-      "image": "/images/hero/2026-theme-youth-crown.jpg",
-      "alt": "MFM Youth Church 2026 theme poster: Our Year of Great Deliverance and Fresh Glory, with a golden crown on a pillar.",
+      "image": "/images/uploads/hero/1000045630.jpg",
+      "alt": "MFM Youth Church 2027 theme poster: Our Year of Uncommon Signs and Unusual Wonders, with the Seal of God.",
+      "badge": "",
       "eyebrow": "Youth & singles",
       "title": "Singles & Youth Prayer Day",
-      "text": "First Sunday of every month, 13:00 – 15:00. Young people and singles, come and pray with us.",
+      "text": "Bi-weekly Sunday, 18:30 – 19:00. Young people and singles, come and pray with us.",
       "button_text": "See all programmes",
       "button_link": "/services/#monthly",
       "button2_text": "",
-      "button2_link": ""
+      "button2_link": "",
+      "show": true,
+      "from": "",
+      "until": ""
     },
     {
+      "image": "",
+      "alt": "",
+      "badge": "",
       "eyebrow": "We are here for you",
       "title": "No one should face hard times *alone*",
       "text": "Whatever you are facing, you do not have to face it alone. Our help is free, confidential and open to everyone, whatever your faith.",
       "button_text": "Talk to us",
       "button_link": "/contact/",
       "button2_text": "Our impact",
-      "button2_link": "/community/"
+      "button2_link": "/community/",
+      "show": true,
+      "from": "",
+      "until": ""
     }
   ]
 }
